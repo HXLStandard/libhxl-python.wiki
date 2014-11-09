@@ -8,7 +8,7 @@ The schema is itself a HXL dataset, using the following hashtags:
 
 **#x_minoccur_num** &mdash; the minimum number of times a non-empty value for the tag must appear in each row of the dataset. Defaults to no minimum.
 
-**#x_maxoccur_num** &mash; the maximum number of times a non-empty value for the tag may appear in each row of the dataset. Defaults to no maximum.
+**#x_maxoccur_num** &mdash; the maximum number of times a non-empty value for the tag may appear in each row of the dataset. Defaults to no maximum.
 
 **#x_datatype** &mdash; the type of data expected in the column under the HXL tag. Currently-allowed values are "text", "number", "url", "email", and "phone" ("date" coming soon). Defaults to no type checking.
 
