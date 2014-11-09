@@ -18,3 +18,59 @@ The `hxlvalidate` script validates a HXL dataset against a schema. The schema is
 
 **#x_caseinsenstive** &mdash; "1" if matches for patterns and enumerations should be case-insensitive.
 
+Here is a simple sample schema:
+
+<table>
+<thead>
+<tr>
+<th>#x_tag</th>
+<th>#x_minoccur_num</th>
+<th>#x_maxoccur_num</th>
+<th>#x_datatype</th>
+<th>#x_enumeration</th>
+</thead>
+<tbody>
+
+<tr>
+<td>#org</td>
+<td>1</td>
+<td></td>
+<td>text</td>
+<td></td>
+</tr>
+
+<tr>
+<td>#sector</td>
+<td>1</td>
+<td>1</td>
+<td>text</td>
+<td>WASH|Health|Education|CCCM|Protection</td>
+</tr>
+
+<tr>
+<td>#subsector</td>
+<td></td>
+<td></td>
+<td>text</td>
+<td></td>
+</tr>
+
+<tr>
+<td>#country</td>
+<td>1</td>
+<td>1</td>
+<td>text</td>
+<td>Guinea|Liberia|Sierra Leone</td>
+</tr>
+
+<tr>
+<td>#adm1</td>
+<td></td>
+<td></td>
+<td>text</td>
+<td></td>
+</tr>
+
+</tbody>
+</table>
+
