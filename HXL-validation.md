@@ -1,4 +1,8 @@
-The `hxlvalidate` script validates a HXL dataset against a schema. The schema is itself a HXL dataset, using the following tags:
+The `hxlvalidate` script validates a HXL dataset against a schema. 
+
+## Schema hashtags
+
+The schema is itself a HXL dataset, using the following hashtags:
 
 **#x_tag** (required) &mdash; the name of the tag, including the "#" character (e.g. "#sector").
 
@@ -17,6 +21,8 @@ The `hxlvalidate` script validates a HXL dataset against a schema. The schema is
 **#x_enumeration** &mdash; a list of allowed values, separated by "|" (e.g. "female|male").
 
 **#x_caseinsenstive** &mdash; "1" if matches for patterns and enumerations should be case-insensitive.
+
+## Sample schema
 
 Here is a simple sample schema:
 
@@ -73,4 +79,12 @@ Here is a simple sample schema:
 
 </tbody>
 </table>
+
+## Usage
+
+You could validate a dataset against this schema using the following command:
+
+```
+hxlvalidate --schema MYSCHEMA.csv MYDATASET.csv > errors.txt
+```
 
