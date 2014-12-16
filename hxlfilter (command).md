@@ -1,4 +1,4 @@
-The **hxlfilter** [[command line tool|command line tools]] creates a new copy of a HXL dataset including only the rows that match certain criteria.  You can use this tool to create (for example) a dataset containing only information for a specific geographical region, sector, beneficiary group, etc.
+The **hxlfilter** [[command-line tool|command line tools]] creates a new copy of a HXL dataset including only the rows that match certain criteria.  You can use this tool to create (for example) a dataset containing only information for a specific geographical region, sector, beneficiary group, etc.
 
 ## Usage
 
