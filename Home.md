@@ -1,3 +1,5 @@
 Welcome to the libhxl-python wiki!
 
-[[HXL validation]]
+* [[HXL command-line tools]]
+
+
