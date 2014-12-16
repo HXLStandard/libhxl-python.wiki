@@ -1,4 +1,4 @@
-When you install libhxl-python, the following commands are available from your regular command line (e.g. the Linux shell prompt). Most of the commands accept HXL datasets on standard input and write them to standard output, so you can combine them in a processing pipeline, like this:
+When you install [[libhxl-python|Home]], the following commands are available from your regular command line (e.g. the Linux shell prompt). Most of the commands accept HXL datasets on standard input and write them to standard output, so you can combine them in a processing pipeline, like this:
 
     hxlfilter -f adm1=Conakry my-data.csv | hxlbounds -b conakry-bounds.json
 
