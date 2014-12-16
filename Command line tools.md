@@ -10,6 +10,7 @@ To get a reminder of any command's usage, provide the "-h" option, e.g.
 
 * [[hxl2geojson|hxl2geojson (command)]] &mdash; create a GeoJSON layer from a HXL dataset containing lat/lon columns (e.g. for showing on a web map).
 * [[hxlbounds|hxlbounds (command)]] &mdash; test whether locations in a HXL dataset appear within a boundary shape (e.g. are they all in the expected country?).
+* [[hxlcount|hxlcount (command)]] &mdash; produce simple aggregate statistics from a HXL dataset.
 * [[hxlcut|hxlcut (command)]] &mdash; create a new version of a HXL dataset with some columns removed (e.g. to strip personally-identifiable information).
 * [[hxlnorm|hxlnorm (command)]] &mdash; create a new version of a HXL dataset which is fully normalised (untagged columns and extra headers removed, all compact-disaggegated data expanded).
 * [[hxlfilter|hxlfilter (command)]] &mdash; create a new version of a HXL dataset with some rows removed (e.g. those not matching a specific sector or organisation).
