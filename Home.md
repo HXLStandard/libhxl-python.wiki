@@ -5,6 +5,6 @@ Welcome to the libhxl-python wiki.
 * [[Command-line tools]]
 * [[Library]]
 * [[Cookbook]]
-* [[HXL validation]]
+* [[HXL schemas]]
 
 
