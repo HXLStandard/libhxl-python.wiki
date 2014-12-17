@@ -2,6 +2,8 @@ When you install [[libhxl-python|Home]], the following commands are available fr
 
     hxlfilter -f adm1=Conakry my-data.csv | hxlbounds -b conakry-bounds.json
 
+The [[Cookbook]] contains a collection of recipes for using these tools together to accomplish simple and complex analysis, transformation, and validation tasks on HXL-encoded datasets.
+
 To get a reminder of any command's usage, provide the "-h" option, e.g.
 
     hxlvalidate -h
