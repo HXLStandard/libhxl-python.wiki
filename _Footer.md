@@ -1,0 +1,1 @@
+Standard: http://hxlstandard.org | Mailing list: [hxlproject@googlegroups.com](https://groups.google.com/forum/#!forum/hxlproject)
