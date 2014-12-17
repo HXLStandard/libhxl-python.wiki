@@ -67,13 +67,94 @@ Starting dataset:
   </tr>
 </table>
 
-Default normalisation:
+### Example 1: default normalisation:
 
 ```
 hxlnorm my-data.csv
 ```
 
 <table>
+  <tr>
+    <th>#adm1</th>
+    <th>#agesex</th>
+    <th>#people_num</th>
+  </tr>
+  <tr>
+    <td>Coast</td>
+    <td>Females under 5</td>
+    <td>50000</td>
+  </tr>
+  <tr>
+    <td>Coast</td>
+    <td>Females 6-17</td>
+    <td>450000</td>
+  </tr>
+  <tr>
+    <td>Coast</td>
+    <td>Females 18 and over</td>
+    <td>515000</td>
+  </tr>
+  <tr>
+    <td>Coast</td>
+    <td>Males under 5</td>
+    <td>48000</td>
+  </tr>
+  <tr>
+    <td>Coast</td>
+    <td>Males 6-17</td>
+    <td>435000</td>
+  </tr>
+  <tr>
+    <td>Coast</td>
+    <td>Males 18 and over</td>
+    <td>508000</td>
+  </tr>
+  <tr>
+    <td>Mountains</td>
+    <td>Females under 5</td>
+    <td>12000</td>
+  </tr>
+  <tr>
+    <td>Mountains</td>
+    <td>Females 6-17</td>
+    <td>95000</td>
+  </tr>
+  <tr>
+    <td>Mountains</td>
+    <td>Females 18 and over</td>
+    <td>118000</td>
+  </tr>
+  <tr>
+    <td>Mountains</td>
+    <td>Males under 5</td>
+    <td>11500</td>
+  </tr>
+  <tr>
+    <td>Mountains</td>
+    <td>Males 6-17</td>
+    <td>92000</td>
+  </tr>
+  <tr>
+    <td>Mountains</td>
+    <td>Males 18 and over</td>
+    <td>498000</td>
+  </tr>
+</table>
+
+### Example 2: preserving headers
+
+Only the original headers not involved in [compact disaggregation](http://hxlstandard.org/standard/tagging/#conventions.compact) are preserved (in this case, just "District"); the others are constructed from the tags.
+
+```
+hxlnorm -H my-data.csv
+```
+
+<table>
+  <tr>
+    <th>District</th>
+    <th>Agesex</th>
+    <th>People</th>
+  </tr>
   <tr>
     <th>#adm1</th>
     <th>#agesex</th>
