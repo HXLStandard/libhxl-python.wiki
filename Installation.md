@@ -1,4 +1,4 @@
-This article describes how to install [[Home|libhxl-python]] on your local computer system. The process will install both the [[library]] and a collection of [[command-line tools]].
+This article describes how to install [[libhxl-python|Home]] on your local computer system. The process will install both the [[library]] and a collection of [[command-line tools]].
 
 ## Prerequisites
 
@@ -30,7 +30,7 @@ sh run-tests.sh
 
 ## Build and install
 
-The script ``setup.py`` will install [[Home|libhxl-python]] on your system. You may need administrative permissions to run it on your system.  In Ubuntu Linux (and possibly other Unix-type operating systems), the following command will install the package:
+The script ``setup.py`` will install [[libhxl-python|Home]] on your system. You may need administrative permissions to run it on your system.  In Ubuntu Linux (and possibly other Unix-type operating systems), the following command will install the package:
 
 ```
 $ sudo python setup.py install
