@@ -4,6 +4,8 @@ When you install [[libhxl-python|Home]], the following commands are available fr
 
 The [[Cookbook]] contains a collection of recipes for using these tools together to accomplish simple and complex analysis, transformation, and validation tasks on HXL-encoded datasets.
 
+These commands are designed to work with very large datasets: they will perform efficiently even with hundreds of thousands of rows of data, with minimal memory overhead, so they are suitable for use in high-demand, multitasking environments.
+
 To get a reminder of any command's usage, provide the "-h" option, e.g.
 
     hxlvalidate -h
