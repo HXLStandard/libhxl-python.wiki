@@ -4,7 +4,7 @@ Welcome to the libhxl-python wiki.
 * [[Overview]]
 * [[Command-line tools]]
 * [[Library]]
-* [[Recipes]]
+* [[Cookbook]]
 * [[HXL validation]]
 
 
