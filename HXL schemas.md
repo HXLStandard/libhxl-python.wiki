@@ -1,4 +1,4 @@
-The [[hxlvalidate|hxlvalidate (command)]] script validates a HXL dataset against a schema. 
+The [[hxlvalidate|hxlvalidate (command)]] script validates a HXL dataset against a simple, spreadsheet-style schema. This article describes the schema format.
 
 ## Schema hashtags
 
