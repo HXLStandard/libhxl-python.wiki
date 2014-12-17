@@ -1,0 +1,57 @@
+This article describes how to install [[Home|libhxl-python]] on your local computer system. The process will install both the [[library]] and a collection of [[command-line tools]].
+
+## Prerequisites
+
+You need to have Python 2.7+ and the _setuptools_ package installed on your system. Visit https://pypi.python.org/pypi/setuptools for instructions on how to install setuptools in your operating system.
+
+If you're using Ubuntu Linux, the following will install setuptools (and Python too, if it's not already there):
+
+```
+$ sudo apt-get install python-setuptools
+```
+
+## Download
+
+Download a copy of the libhxl-python package.  You have three choices:
+
+1. Download the latest milestone release from https://github.com/HXLStandard/libhxl-python/releases
+2. Download a zip file of the current state of the master branch (more up to date) from https://github.com/HXLStandard/libhxl-python/archive/master.zip
+3. Clone the git repository using the command ``git clone https://github.com/HXLStandard/libhxl-python.git``
+
+If necessary, unzip the package (you don't need to do that with the _git_ approach).
+
+## (Optional) Test
+
+If you are using a Unix-type system (such as MacOS or Linux), change to the directory containing the code, and run the following command:
+
+```
+sh run-tests.sh
+```
+
+## Build and install
+
+The script ``setup.py`` will install [[Home|libhxl-python]] on your system. You may need administrative permissions to run it on your system.  In Ubuntu Linux (and possibly other Unix-type operating systems), the following command will install the package:
+
+```
+$ sudo python setup.py install
+```
+
+## Confirm
+
+To confirm that the package is installed, run the command ``hxlnorm -h`` — you should see output like this:
+
+```
+usage: hxlnorm [-h] [-H] [infile] [outfile]
+
+Normalize a HXL file.
+
+positional arguments:
+  infile         HXL file to read (if omitted, use standard input).
+  outfile        HXL file to write (if omitted, use standard output).
+
+optional arguments:
+  -h, --help     show this help message and exit
+  -H, --headers  Preserve text header row above HXL hashtags
+```
+
+You are now ready to us the HXL [[command-line tools]] on your system.
