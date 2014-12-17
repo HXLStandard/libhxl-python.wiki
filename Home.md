@@ -2,9 +2,9 @@
 
 * [[Installation]]
 * [[Overview]]
+* [[Cookbook]]
 * [[Command-line tools]]
 * [[Library]]
-* [[Cookbook]]
 * [[HXL schemas]]
 
 
