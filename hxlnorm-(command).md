@@ -6,6 +6,8 @@ The **hxlnorm** [[command-line tool|command-line tools]] creates a normalised ve
 
 This command is especially useful for converting time-series or demographically-disaggregated data into a format that's easier to analyse, visualise, or load into a database. It's also a useful tool for seeing the logical structure of a HXL dataset.
 
+**Note:** _all_ of the HXL command-line tools normalise their data on input, so there is no need to include this command in a processing chain if you are using other tools.
+
 ## Usage
 
 ```
