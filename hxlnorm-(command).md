@@ -1,0 +1,75 @@
+The **hxlnorm** [[command-line tool|command-line tools]] creates a normalised version of a HXL dataset:
+
+* Any columns that don't have [HXL hashtags](http://hxlstandard.org/standard/dictionary/) are removed.
+* All headers before the HXL hashtags are stripped out (there is an option to preserve the last one before the hashtags).
+* Any use of [compact disaggregated syntax](http://hxlstandard.org/standard/tagging/#conventions.compact) is expanded.
+
+This command is especially useful for converting time-series or demographically-disaggregated data into a format that's easier to analyse, visualise, or load into a database. It's also a useful tool for seeing the logical structure of a HXL dataset.
+
+## Usage
+
+```
+usage: hxlnorm [-h] [-H] [infile] [outfile]
+
+Normalize a HXL file.
+
+positional arguments:
+  infile         HXL file to read (if omitted, use standard input).
+  outfile        HXL file to write (if omitted, use standard output).
+
+optional arguments:
+  -h, --help     show this help message and exit
+  -H, --headers  Preserve text header row above HXL hashtags
+```
+
+## Examples
+
+Starting dataset:
+
+<table>
+  <tr>
+    <th>District</th>
+    <th>Females under 5</th>
+    <th>Females 6-17</th>
+    <th>Females 18 and over</th>
+    <th>Males under 5</th>
+    <th>Males 6-17</th>
+    <th>Males 18 and over</th>
+  </tr>
+  <tr>
+    <th>#adm1</th>
+    <th>#agesex + #people_num</th>
+    <th>#agesex + #people_num</th>
+    <th>#agesex + #people_num</th>
+    <th>#agesex + #people_num</th>
+    <th>#agesex + #people_num</th>
+    <th>#agesex + #people_num</th>
+  </tr>
+  <tr>
+    <td>Coast</td>
+    <td>50000</td>
+    <td>450000</td>
+    <td>515000</td>
+    <td>48000</td>
+    <td>435000</td>
+    <td>508000</td>
+  </tr>
+  <tr>
+    <td>Mountains</td>
+    <td>12000</td>
+    <td>95000</td>
+    <td>118000</td>
+    <td>11500</td>
+    <td>92000</td>
+    <td>498000</td>
+  </tr>
+</table>
+
+Default normalisation:
+
+```
+hxlnorm my-data.csv
+```
+
+<table>
+</table>
