@@ -1,6 +1,5 @@
 [[Home]]
 * [[Installation]]
-* [[Overview]]
 * [[Cookbook]]
 * [[Command-line tools]]
   * [[hxl2geojson (command)]]
