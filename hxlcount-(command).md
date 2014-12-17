@@ -87,9 +87,9 @@ Result:
   </tr>
 </table>
 
-## Example 2: list only the organisations working in Tombouctou
+### Example 2: filter and then count
 
-This is a more-complex example, that shows chaining the [[hxlfilter|hxlfilter (command)]] command together with _hxlcount_ in a pipeline, to count only _part_ of a dataset.
+This is a more-complex example, that shows chaining the [[hxlfilter|hxlfilter (command)]] command together with _hxlcount_ in a pipeline, to count only _part_ of a dataset (in this case, the number of activities for each organisation working in Tombouctou, Mali).
 
 ```
 hxlfilter -f adm1=Tombouctou MyData.cxv | hxlcount -t org
@@ -124,3 +124,80 @@ Result:
   </tr>
 </table>
 
+### Example 3: counting combinations of columns
+
+This example counts the unique organisation/sector combinations for activities in Mali (note that an organisation appears twice if it's carrying out activities in two sectors):
+
+```
+hxlfilter -f country=Mali MyData.csv | hxlcount -t org
+```
+
+Result:
+
+<table>
+  <tr>
+    <th>#org</th>
+    <th>#sector</th>
+    <th>#x_total_num</th>
+  </tr>
+  <tr>
+    <td>Agency for Technical Cooperation and Development</td>
+    <td>Water Sanitation & Hygiene</td>
+    <td>12</td>
+  </tr>
+  <tr>
+    <td>Agronomes et Vétérinaires Sans Frontières</td>
+    <td>Water Sanitation & Hygiene</td>
+    <td>5</td>
+  </tr>
+  <tr>
+    <td>Handicap International</td>
+    <td>Water Sanitation & Hygiene</td>
+    <td>8</td>
+  </tr>
+  <tr>
+    <td>International Organization for Migration</td>
+    <td>Protection</td>
+    <td>35</td>
+  </tr>
+  <tr>
+    <td>International Rescue Committee</td>
+    <td>Protection</td>
+    <td>36</td>
+  </tr>
+  <tr>
+    <td>International Rescue Committee</td>
+    <td>Water Sanitation & Hygiene</td>
+    <td>7</td>
+  </tr>
+  <tr>
+    <td>OXFAM</td>
+    <td>Water Sanitation & Hygiene</td>
+    <td>3</td>
+  </tr>
+  <tr>
+    <td>United Nations Children's Fund</td>
+    <td>Education</td>
+    <td>3</td>
+  </tr>
+  <tr>
+    <td>United Nations Children's Fund</td>
+    <td>Water Sanitation & Hygiene</td>
+    <td>2</td>
+  </tr>
+  <tr>
+    <td>United Nations Entity for Gender Equality and the Empowerment of Women</td>
+    <td>Protection</td>
+    <td>4</td>
+  </tr>
+  <tr>
+    <td>United Nations High Commissioner for Refugees</td>
+    <td>Protection</td>
+    <td>13</td>
+  </tr>
+  <tr>
+    <td>United Nations Population Fund</td>
+    <td>Protection</td>
+    <td>4</td>
+  </tr>
+</table>
