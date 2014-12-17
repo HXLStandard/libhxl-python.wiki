@@ -1,4 +1,4 @@
-The `hxlvalidate` script validates a HXL dataset against a schema. 
+The [[hxlvalidate|hxlvalidate (command)]] script validates a HXL dataset against a schema. 
 
 ## Schema hashtags
 
