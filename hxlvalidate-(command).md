@@ -1,4 +1,4 @@
-The **hxlvalidate** [[command-line tool]] uses a [[HXL schema|HXL schemas]] to look for possible errors in a dataset. You can use this tool to validate a dataset against the default core schema (which is fairly permissive), or you can create your own schema with more-specific rules for your data.
+The **hxlvalidate** [[command-line tool|command-line tools]] uses a [[HXL schema|HXL schemas]] to look for possible errors in a dataset. You can use this tool to validate a dataset against the default core schema (which is fairly permissive), or you can create your own schema with more-specific rules for your data.
 
 This is an important quality-control tool for humanitarian data: with a custom schema, you can easily define very specific rules (e.g. the number of beneficiaries must be between 0 and 100,000, or the sector must be one of WASH|Protection|Education), and this tool can quickly find errors even in hundreds of thousands of rows of data.
 
