@@ -86,3 +86,41 @@ Result:
     <td>112</td>
   </tr>
 </table>
+
+## Example 2: list only the organisations working in Tombouctou
+
+This is a more-complex example, that shows chaining the [[hxlfilter|hxlfilter (command)]] command together with _hxlcount_ in a pipeline, to count only _part_ of a dataset.
+
+```
+hxlfilter -f adm1=Tombouctou MyData.cxv | hxlcount -t org
+```
+
+Result:
+
+<table>
+  <tr>
+    <th>#org</th>
+    <th>#x_total_num</th>
+  </tr>
+  <tr>
+    <td>Agronomes et Vétérinaires Sans Frontières</td>
+    <td>2</td>
+  </tr>
+  <tr>
+    <td>Handicap International</td>
+    <td>8</td>
+  </tr>
+  <tr>
+    <td>International Organization for Migration</td>
+    <td>3</td>
+  </tr>
+  <tr>
+    <td>United Nations Children's Fund</td>
+    <td>1</td>
+  </tr>
+  <tr>
+    <td>United Nations High Commissioner for Refugees</td>
+    <td>3</td>
+  </tr>
+</table>
+
