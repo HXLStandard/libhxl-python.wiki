@@ -1,6 +1,7 @@
 [[Home]]
 * [[Installation]]
 * [[Overview]]
+* [[Cookbook]]
 * [[Command-line tools]]
   * [[hxl2geojson (command)]]
   * [[hxlbounds (command)]]
@@ -14,5 +15,4 @@
   * [[hxl.model (module)]]
   * [[hxl.parser (module)]]
   * [[hxl.schema (module)]]
-* [[Cookbook]]
 * [[HXL schemas]]
