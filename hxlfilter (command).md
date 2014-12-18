@@ -6,6 +6,8 @@ This command is especially useful in pipelines: you can use it to select only ce
 hxlfilter -f sector=WASH my-data.csv | hxl2geojson > map-layer.json
 ```
 
+There are many more similar examples in the [[HXL cookbook|Cookbook]].
+
 ## Usage
 
 ```
