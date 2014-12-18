@@ -1,5 +1,7 @@
 The **hxl2geojson** command converts a HXL dataset to a GeoJSON layer containing point data.  This layer is suitable for displaying with web-mapping libraries such as [Leaflet](http://leafletjs.com/).
 
+The utility ignores any rows that do not contain latitude/longitude information (#lat_deg and #lon_deg).
+
 ## Usage
 
 ```
@@ -16,6 +18,18 @@ optional arguments:
 ```
 
 ## Examples
+
+Create a GeoJSON layer for all rows in a dataset:
+
+```
+hxl2geojson my-data.csv map-layer.json
+```
+
+Use the [[hxlfilter|hxlfilter (command)]] utility in a processing pipeline to map only the data rows where the sector is "WASH":
+
+```
+hxlfilter -f sector=WASH | hxl2geojson > map-layer.json
+```
 
 ## Output
 
