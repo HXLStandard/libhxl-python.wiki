@@ -1,6 +1,6 @@
 The **hxlbounds** utility reads a HXL-encoded dataset that includes latitude and longitude information (#lat_deg and #lon_deg), and reports any rows that don't fall inside the specified boundary.  The boundary is a [GeoJSON](http://geojson.org/) shape file that can contain multiple contours (such as islands, excluded enclaves, etc.).
 
-There are many tools to convert other formats (such as ArcGIS) to GeoJSON, including this (online converter)[http://ogre.adc4gis.com/].
+There are many tools to convert other formats (such as ArcGIS) to GeoJSON, including this [online converter](http://ogre.adc4gis.com/).
 
 ## Usage
 
