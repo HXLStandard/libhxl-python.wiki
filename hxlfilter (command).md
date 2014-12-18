@@ -1,5 +1,11 @@
 The **hxlfilter** [[command-line tool|command line tools]] creates a new copy of a HXL dataset including only the rows that match certain criteria.  You can use this tool to create (for example) a dataset containing only information for a specific geographical region, sector, beneficiary group, etc.
 
+This command is especially useful in pipelines: you can use it to select only certain rows for other commands to act on.  For example, to create a GeoJSON map layer of only rows related to the WASH sector, you can use a pipeline like
+
+```
+hxlfilter -f sector=WASH my-data.csv | hxl2geojson > map-layer.json
+```
+
 ## Usage
 
 ```
