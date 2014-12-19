@@ -1,11 +1,11 @@
 [[Home]]
 * [[Installation]]
-* [[HXL cookbook]]
+* **[[HXL cookbook]]**
   * [[Privacy recipes]]
   * [[Reporting recipes]]
   * [[Quality-assurance recipes]]
   * [[Interoperability recipes]]
-* [[Command-line tools]]
+* **[[Command-line tools]]**
   * [[hxl2geojson (command)]]
   * [[hxlbounds (command)]]
   * [[hxlcount (command)]]
@@ -13,7 +13,7 @@
   * [[hxlfilter (command)]]
   * [[hxlnorm (command)]]
   * [[hxlvalidate (command)]]
-* [[Library]]
+* **[[Library]]**
   * [[hxl.commands (module)]]
   * [[hxl.model (module)]]
   * [[hxl.parser (module)]]
