@@ -1,5 +1,7 @@
 This section contains a series of [[libhxl-python|Home]] **recipes** &mdash; simple ways to use the [[command-line tools]] together to accomplish common information-management tasks on datasets encoded using the [HXL standard](http://hxlstandard.org).
 
+These recipes work for _any kind of HXL data,_ even data that uses tags [outside the core standard](http://hxlstandard.org/standard/proposed-tags/). That means that you can use them, and the library and tools, even if the HXL standard doesn't current have tags for the kinds of data you're working with.
+
 * [[Privacy recipes]] &mdash; transforming data to reduce or eliminate personally-identifiable information.
 * [[Reporting recipes]] &mdash; extracting intelligence from data, or alerting when things change.
 * [[Quality-assurance recipes]] &mdash; automatically finding potential errors in data.
