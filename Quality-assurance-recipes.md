@@ -1,4 +1,4 @@
-These recipes are part of the [[HXL cookbook]]. Each recipe describes a general problem related to data quality control, then shows how to use the [HXL standard](http://hxlstandard.org) and the [[command-line tools]] to solve the problem.
+These recipes are part of the [[HXL cookbook]]. Each recipe describes a general problem related to **data quality control,** then shows how to use the [HXL standard](http://hxlstandard.org) and the [[command-line tools]] to solve the problem.
 
 ## Recipes
 
