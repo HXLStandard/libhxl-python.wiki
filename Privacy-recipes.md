@@ -13,3 +13,7 @@ _TODO_
 ## P.3. Automated privacy monitoring and alerts
 
 _TODO_
+
+## P.4. Restrict e-mail address domains
+
+_TODO_
