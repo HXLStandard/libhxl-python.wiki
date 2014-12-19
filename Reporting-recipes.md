@@ -17,3 +17,7 @@ _TODO_
 ### R.4. Alert for values past a threshold
 
 _TODO_
+
+### R.5. Map activities for a specific cluster
+
+_TODO_
