@@ -1,6 +1,6 @@
 [[Home]]
 * [[Installation]]
-* [[Cookbook]]
+* [[HXL cookbook]]
   * [[Privacy recipes]]
   * [[Reporting recipes]]
   * [[Quality-assurance recipes]]
