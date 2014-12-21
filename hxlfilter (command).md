@@ -24,9 +24,11 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   -f tag=value, --filter tag=value
-                        hashtag=value pair for filtering
+                        expression for filtering
   -v, --invert          Show only lines *not* matching criteria
 ```
+
+Allowed operators in the comparison expression are '=', '!=', '<', '<=', '>', or '>='.
 
 ## Examples
 
