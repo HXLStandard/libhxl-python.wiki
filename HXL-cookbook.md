@@ -47,4 +47,39 @@ Using _cURL_, you could also upload the result back to an HTTP server (if it acc
 
 #### Tricks for Google Sheets
 
-_TODO_
+_(Google link formats may change. This information was last verified 2014-12-22.)_
+
+One of the easiest ways to host HXL data online is to use [Google Sheets](https://docs.google.com/spreadsheets/). Any tab in a Google sheet is instantly available as a live CSV download, as long as you make the sheet publicly-readable.
+
+The CSV download URL for a tab of a _public_ Google Sheet has the following pattern:
+
+```
+https://docs.google.com/spreadsheets/d/<sheet-id>/export?format=csv&gid=<tab-id>
+```
+
+The sheet id is a long identifier like "1paoIpHiYo7dy_dnf_luUSfowWDwNAWwS3z4GHL2J7Rc", while the tab id is a short identifier like "2077872077." The Google Sheet URLs you see in your web browser's address bar will take various forms, but you will always find these two identifiers buried in them somewhere.  For example, if you see a spreadsheet URL like https://docs.google.com/spreadsheets/d/1paoIpHiYo7dy_dnf_luUSfowWDwNAWwS3z4GHL2J7Rc/edit#gid=2077872077 you can extract the two identifiers to create the CSV download URL https://docs.google.com/spreadsheets/d/1paoIpHiYo7dy_dnf_luUSfowWDwNAWwS3z4GHL2J7Rc/export?format=csv&gid=2077872077 &mdash; after that, you can use it with _wget_ or a similar utility, as described above, to start your HXL processing pipeline:
+
+```
+wget -q -O https://docs.google.com/spreadsheets/d/1paoIpHiYo7dy_dnf_luUSfowWDwNAWwS3z4GHL2J7Rc/export?format=csv&gid=2077872077 | \
+  hxlcount -t loctype
+```
+
+As of 2014-12-22, this command produces the following output (counting Ebola treatment locations in Guinea top-level administrative regions):
+
+```
+#adm1,#x_total_num
+Boké,121
+Conakry,126
+Faranah,120
+Kankan,179
+Kankan ,5
+Kindia,174
+Labe,2
+Labé,143
+Mamou,79
+Mamou ,3
+N'zérékoré,267
+Nzerekore,7
+```
+
+Note that this list reveals some inconsistencies in how the data is encoded.
