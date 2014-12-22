@@ -17,7 +17,19 @@ The rest of this article contains tips and tricks that you can use with any of t
 
 ### 2.1. The command pipeline
 
-_TODO_
+Both Unix (e.g. Linux or MacOS) and Windows supports a **command pipeline,** though it can be a bit unreliable on Windows. In a _pipeline,_ the output of one command becomes the input of the next one, so you can construct [fairly-complex data-processing routines](http://en.wikipedia.org/wiki/Filter_%28software%29#Unix) with only a line or two of typing.
+
+Since most of the HXL [[command-line tools]] accept HXL data as their input _and_ produce HXL data as their output, they are especially good candidates for filters in a pipeline.  Most of the *recipes* linked to from this cookbook rely on pipelines to perform complex tasks by combining simple components.  For example, the following pipeline has three steps:
+
+1. Filter a HXL dataset to contain only the rows where #adm1 is "Coast".
+2. Filter the result of the above step to contain only the rows where #sector is "WASH".
+3. Count the number of rows for each #org in that region.
+
+```
+hxlfilter -f adm1=Coast my-data.csv | hxlfilter -f sector=WASH | hxlcount -t org
+```
+
+There is no single HXL command-line tool to count organisations for a sector in a top-level administrative subdivision, but a simple pipeline of the utilities produces precisely that result.
 
 ### 2.2. Using shell scripts (batch files)
 
