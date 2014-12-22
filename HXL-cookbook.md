@@ -7,6 +7,8 @@ These recipes work for _any kind of HXL data,_ even data that uses tags [outside
 * [[Quality-assurance recipes]] &mdash; automatically finding potential errors in data.
 * [[Interoperability recipes]] &mdash; transforming data to work better with other data.
 
+## Finding data
+
 To try these recipes, you can [add HXL hashtags](http://hxlstandard.org/#steps) to your own data, or download some of the HXL datasets available in the [Humanitarian Data Exchange](https://data.hdx.rwlabs.org/dataset?tags=hxl) or the [HXL showcase](http://demo.hxlstandard.org).
 
 ## General tips and tricks
