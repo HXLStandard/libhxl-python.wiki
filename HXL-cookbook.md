@@ -29,7 +29,7 @@ Since most of the HXL [[command-line tools]] accept HXL data as their input _and
 hxlfilter -f adm1=Coast my-data.csv | hxlfilter -f sector=WASH | hxlcount -t org
 ```
 
-There is no single HXL command-line tool to count organisations for a sector in a top-level administrative subdivision, but a simple pipeline of the utilities produces precisely that result.
+There is no single HXL command-line tool to produce a report counting organisations for a specific sector in a specific top-level administrative subdivision, but a simple pipeline of the utilities produces precisely that result.
 
 ### 2.2. Using shell scripts (batch files)
 
