@@ -11,9 +11,9 @@ These recipes work for _any kind of HXL data,_ even data that uses tags [outside
 
 To try these recipes, you can add HXL hashtags to your own datasets, or download some of the HXL datasets available in the [Humanitarian Data Exchange](https://data.hdx.rwlabs.org/dataset?tags=hxl) or the [HXL showcase](http://demo.hxlstandard.org).
 
-## 2. Tips and tricks
+## 2. General tips and tricks
 
-_TODO_
+The rest of this article contains tips and tricks that you can use with any of the recipes in the cookbook. There's no need to read any further at first &mdash; you probably want to jump straight to the recipes &mdash; but you might want to come back later to find ideas for how to deploy those recipes for real-world use.
 
 ### 2.1. The command pipeline
 
