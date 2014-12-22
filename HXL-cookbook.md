@@ -33,7 +33,17 @@ _TODO_
 
 ### Processing online data
 
-_TODO_
+Since all of the [[command-line tools]] can read data from standard input, you can process data live from an online source by using a utility like [wget](https://www.gnu.org/software/wget/) or [cURL](http://curl.haxx.se/), both of which you may find pre-installed on Unix-like systems such as Linux or MacOS (you can also download them for Windows).
+
+For example, the following pipeline will read an online HXL file and pass it directly to [[hxlcount (command)]] to filter rows for a specific ADM1, then to [[hxlcount (command)]] to produce a summary:
+
+```
+wget -q -O - http://example.org/hxl/3w-data.csv | \
+  hxlfilter -f adm1_id=010203 | \
+  hxlcount -t org,sector
+```
+
+Using _cURL_, you could also upload the result back to an HTTP server (if it accepts uploads), allowing you to create complex online data transforms a couple of lines of shell script.
 
 #### Tricks for Google Sheets
 
