@@ -7,31 +7,31 @@ These recipes work for _any kind of HXL data,_ even data that uses tags [outside
 * [[Quality-assurance recipes]] &mdash; automatically finding potential errors in data.
 * [[Interoperability recipes]] &mdash; transforming data to work better with other data.
 
-## Finding data
+## 1. Finding data
 
 To try these recipes, you can add HXL hashtags to your own datasets, or download some of the HXL datasets available in the [Humanitarian Data Exchange](https://data.hdx.rwlabs.org/dataset?tags=hxl) or the [HXL showcase](http://demo.hxlstandard.org).
 
-## Tips and tricks
+## 2. Tips and tricks
 
 _TODO_
 
-### The command pipeline
+### 2.1. The command pipeline
 
 _TODO_
 
-### Using shell scripts (batch files)
+### 2.2. Using shell scripts (batch files)
 
 _TODO_
 
-### Automating actions with cron jobs
+### 2.3. Automating actions with cron jobs
 
 _TODO_
 
-### Building simple public-data APIs
+### 2.4. Building simple public-data APIs
 
 _TODO_
 
-### Processing online data
+### 2.5. Processing online data
 
 Since all of the [[command-line tools]] can read data from standard input, you can process data live from an online source by using a utility like [wget](https://www.gnu.org/software/wget/) or [cURL](http://curl.haxx.se/), both of which you may find pre-installed on Unix-like systems such as Linux or MacOS (you can also download them for Windows).
 
@@ -45,7 +45,7 @@ wget -q -O - http://example.org/hxl/3w-data.csv | \
 
 Using _cURL_, you could also upload the result back to an HTTP server (if it accepts uploads), allowing you to create complex online data transforms with a couple of lines of shell script.
 
-#### Tricks for Google Sheets
+#### 2.5.1. Tricks for Google Sheets
 
 _(Google link formats may change. This information was last verified 2014-12-22.)_
 
