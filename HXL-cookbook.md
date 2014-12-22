@@ -58,10 +58,6 @@ Writing shell scripts for the data recipes that you use most is an important par
 
 ### 2.3. Automating actions with cron jobs
 
-_TODO_
-
-### 2.4. Building simple public-data APIs
-
 Operating systems used for web servers always have some kind of scheduling system, that will execute commands automatically at specific times. These job schedulers allow you to automate running the kinds of scripts shown above, for example, to produce a daily report from a HXL dataset and make it available online.
 
 This example uses the Unix [cron](http://en.wikipedia.org/wiki/Cron) scheduler to run the script from the previous section every morning at 3:00 am, depositing the result in the directory ``/srv/www/my-site/hxl/org-report.csv``.  You create a new cronjob in Unix by running the command ``crontab -e`` and then adding a line like the following to the file:
@@ -72,6 +68,9 @@ This example uses the Unix [cron](http://en.wikipedia.org/wiki/Cron) scheduler t
 
 Read the documentation for your operating system's job scheduler for more information (for Windows, see the [Windows Task Scheduler](http://en.wikipedia.org/wiki/Windows_Task_Scheduler)).
 
+### 2.4. Building simple public-data APIs
+
+_TODO_
 
 ### 2.5. Processing online data
 
