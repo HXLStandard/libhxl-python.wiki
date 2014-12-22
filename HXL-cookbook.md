@@ -82,4 +82,4 @@ N'zérékoré,267
 Nzerekore,7
 ```
 
-Note that this list reveals some inconsistencies in how the data is encoded.
+Note that this list shows the value of even simply HXL processing, by revealing inconsistencies in how the data is encoded.
