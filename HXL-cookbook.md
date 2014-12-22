@@ -56,7 +56,7 @@ count-orgs Coast WASH my-data.csv > my-report.csv
 
 Writing shell scripts for the data recipes that you use most is an important part of building up a data toolset for automating your work.
 
-### 2.3. Automating actions with cron jobs
+### 2.3. Automating actions with job schedulers
 
 Operating systems used for web servers always have some kind of scheduling system, that will execute commands automatically at specific times. These job schedulers allow you to automate running the kinds of scripts shown above, for example, to produce a daily report from a HXL dataset and make it available online.
 
