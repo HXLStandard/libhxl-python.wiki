@@ -33,7 +33,28 @@ There is no single HXL command-line tool to produce a report counting organisati
 
 ### 2.2. Using shell scripts (batch files)
 
-_TODO_
+When you use the same recipes frequently, it's a good idea to put them in a [shell script](http://en.wikipedia.org/wiki/Shell_script) (called a "[batch file](http://en.wikipedia.org/wiki/Batch_file)" in Windows) to create a simple, new command to do precisely the work you want.  For example, the following Unix shell script takes the pipeline example above &mdash; count organisations in a specific top-level administrative region and sector &mdash; and makes it into a new command (this is a fairly-naive script, without error handling):
+
+```
+#!/bin/sh
+
+# Usage: count-orgs <adm1> <sector> <dataset>
+adm1=$1
+sector=$2
+dataset=$3
+
+hxlfilter -f adm1="$adm1" $dataset | \
+  hxlfilter -f sector="$sector" | \
+  hxlcount -t org
+```
+
+If you save this into the file ``count-orgs`` and make it executable, then you can count organisations in a sector with a single, simple command:
+
+```
+count-orgs Coast WASH my-data.csv > my-report.csv
+```
+
+Writing shell scripts for the data recipes that you use most is an important part of building up a data toolset for automating your work.
 
 ### 2.3. Automating actions with cron jobs
 
