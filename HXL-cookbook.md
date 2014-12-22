@@ -11,7 +11,7 @@ These recipes work for _any kind of HXL data,_ even data that uses tags [outside
 
 To try these recipes, you can add HXL hashtags to your own datasets, or download some of the HXL datasets available in the [Humanitarian Data Exchange](https://data.hdx.rwlabs.org/dataset?tags=hxl) or the [HXL showcase](http://demo.hxlstandard.org).
 
-## General tips and tricks
+## Tips and tricks
 
 _TODO_
 
