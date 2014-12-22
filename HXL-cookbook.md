@@ -43,7 +43,7 @@ wget -q -O - http://example.org/hxl/3w-data.csv | \
   hxlcount -t org,sector
 ```
 
-Using _cURL_, you could also upload the result back to an HTTP server (if it accepts uploads), allowing you to create complex online data transforms a couple of lines of shell script.
+Using _cURL_, you could also upload the result back to an HTTP server (if it accepts uploads), allowing you to create complex online data transforms with a couple of lines of shell script.
 
 #### Tricks for Google Sheets
 
