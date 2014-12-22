@@ -61,7 +61,7 @@ The sheet id is a long identifier like "1paoIpHiYo7dy_dnf_luUSfowWDwNAWwS3z4GHL2
 
 ```
 wget -q -O https://docs.google.com/spreadsheets/d/1paoIpHiYo7dy_dnf_luUSfowWDwNAWwS3z4GHL2J7Rc/export?format=csv&gid=2077872077 | \
-  hxlcount -t loctype
+  hxlcount -t adm1
 ```
 
 As of 2014-12-22, this command produces the following output (counting Ebola treatment locations in Guinea top-level administrative regions):
