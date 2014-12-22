@@ -14,8 +14,8 @@
   * [[hxlnorm (command)]]
   * [[hxlvalidate (command)]]
 * **[[Library]]**
-  * [[hxl.commands (module)]]
   * [[hxl.model (module)]]
   * [[hxl.parser (module)]]
   * [[hxl.schema (module)]]
+  * [[hxl.commands (module)]]
 * [[HXL schemas]]
