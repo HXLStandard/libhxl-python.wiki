@@ -22,6 +22,7 @@ for row.columns as column:
     print "  Language code: " + column.languageCode
     print "  Original header text: " + column.headerText
     print "  Original column number: " + column.sourceColumnNumber
+    print "  As displayed in a HXL dataset: " + column.getDisplayTag()
 ```
 
 ### Properties
