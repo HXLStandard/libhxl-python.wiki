@@ -8,7 +8,7 @@ Normally, you will put these recipes in a [[script or batchfile|HXL cookbook#22-
 
 **Goal:** automatically remove the names, email addresses, and phone numbers from an internal 3W (activity information) dataset every time it is released to the public.
 
-The first solution is to use the [[hxlcut (command)]] to remove any columns with the #name, #email, or #phone HXL hashtags:
+The first solution is to use [[hxlcut (command)]] to remove any columns with the #name, #email, or #phone HXL hashtags:
 
 ```
 hxlcut -C name,email,phone 3W-in.csv 3W-out.csv
