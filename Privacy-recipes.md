@@ -38,9 +38,20 @@ hxlcount -t country,adm1,adm2,adm3,agesex -a people_num <input-data.csv >output-
 
 The ``-t`` option specifies all of the HXL tags that should appear in the output data. The ``-a`` option specifies which number to aggregate. The resulting dataset (``output-data.csv``) will list the total number of people for each ADM3.
 
-### P.3. Automated privacy monitoring and alerts
+### P.3. Detect privacy leaks
 
-_TODO_
+**Problem:** a UN agency is exporting public HXL data from its internal data systems, and wants to add an additional layer of security to make sure that private data does not begin leaking as internal data structures and code changes.
+
+**Solution:** Create a [[HXL schema|HXL schemas]] that strictly excludes personally-identifiable fields, and regularly validate the output against that schema nightly using a [[job scheduler|HXL cookbook#23-automating-actions-with-job-schedulers]. If the validation fails, generate an automatic email to the system administrator.
+
+The schema should set the #x_max_occurs field to ``0`` for every hashtag that represents personally-identifiable information in the context (e.g. #name, #email, #phone, #adm5). The script can validate data directly from a [RESTful API](http://en.wikipedia.org/wiki/Representational_state_transfer) using [[hxlvalidate (command)]]:
+
+```
+wget -q -O - http://example.org/data?format=hxl | \
+  hxlvalidate -s privacy-schema.csv > /tmp/validation-output.txt
+```
+
+The script can then check the exit status of the _hxlvalidate_ command (e.g. using the ``$?`` variable in the Bourne/Bash shell), and send an email (including the contents of ``/tmp/validation-output.txt``) if there was an error.
 
 ### P.4. Restrict e-mail address domains
 
