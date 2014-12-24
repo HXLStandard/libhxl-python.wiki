@@ -6,9 +6,9 @@ Normally, you will put these recipes in a [[script or batchfile|HXL cookbook#22-
 
 ### P.1. Remove personally-identifiable information
 
-**Scenario:** a humanitarian cluster is managing a 3W (who-what-where) data that includes contact information for internal use. They want to share that data publicly, but without the personally-identifiable information (PII).
+**Problem:** a humanitarian cluster is managing a 3W (who-what-where) data that includes contact information for internal use. They want to share that data publicly, but without the personally-identifiable information (PII).
 
-**Solution:** automatically remove the names, email addresses, and phone numbers from an internal 3W dataset every time it is released to the public.
+**Recipe:** automatically remove the names, email addresses, and phone numbers from an internal 3W dataset every time it is released to the public.
 
 The first approach is to use [[hxlcut (command)]] to remove any columns with the #name, #email, or #phone HXL hashtags:
 
@@ -28,9 +28,9 @@ This command whitelists the hashtags #org (who), #sector and #subsector (what), 
 
 ### P.2. Aggregate data for anonymity
 
-**Scenario:** an NGO is tracking age and gender data down to the village level (ADM5), and is concerned that data with that level of granularity could help identify individual families or people and put them at risk.
+**Problem:** an NGO is tracking age and gender data down to the village level (ADM5), and is concerned that data with that level of granularity could help identify individual families or people and put them at risk.
 
-**Solution:** use [[hxlcount (command)]] to aggregate the data up to a higher level of detail, so that individuals and families are not as easy to identify.  For example, the following command aggregates population data from the ADM5 up to the ADM3 level:
+**Recipe:** use [[hxlcount (command)]] to aggregate the data up to a higher level of detail, so that individuals and families are not as easy to identify.  For example, the following command aggregates population data from the ADM5 up to the ADM3 level:
 
 ```
 hxlcount -t country,adm1,adm2,adm3,agesex -a people_num <input-data.csv >output-data.csv
