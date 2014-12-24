@@ -14,7 +14,9 @@ The first solution is to use the [[hxlcut (command)]] to remove any columns with
 hxlcut -C name,email,phone 3W-in.csv 3W-out.csv
 ```
 
-This is called a _blacklist_ approach: the command will remove those three hashtags, but will leave any others in the original dataset. There is, however, the risk that you might add new hashtags with personally-identifiable information (PII) in the future, and that the script won't remove those.  An alternative is the _whitelist_ approach of listing only the hashtags you want included, and removing everything else by default:
+This is called a _blacklist_ approach: the command will remove those three hashtags, but will leave any others in the original dataset. There is, however, the risk that you might add new hashtags with personally-identifiable information (PII) in the future, and that the script won't remove those.  
+
+An alternative is the _whitelist_ approach of listing only the hashtags you want included, and removing everything else by default:
 
 ```
 hxlcut -c org,sector,subsector,country,adm1,period_date
