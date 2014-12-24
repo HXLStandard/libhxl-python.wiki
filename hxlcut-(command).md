@@ -22,9 +22,9 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  -c tag,tag..., --include-tags tag,tag...
+  -i tag,tag..., --include tag,tag...
                         Comma-separated list of column tags to include
-  -C tag,tag..., --exclude-tags tag,tag...
+  -x tag,tag..., --exclude tag,tag...
                         Comma-separated list of column tags to exclude
 ```
 
@@ -70,7 +70,7 @@ Starting dataset:
 You want to produce a dataset containing _only_ #sector and #adm1, no matter what additional columns appear:
 
 ```
-hxlcut -c sector,adm1 MyData.csv
+hxlcut --include sector,adm1 MyData.csv
 ```
 
 Result:
@@ -99,7 +99,7 @@ Result:
 You want to remove the #email column for privacy reasons, but retain any other columns in the source dataset.
 
 ```
-hxlcut -C email MyData.csv
+hxlcut --exclude email MyData.csv
 ```
 
 Result:

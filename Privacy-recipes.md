@@ -13,7 +13,7 @@ Normally, you will put these recipes in a [[script or batchfile|HXL cookbook#22-
 The first approach is to use [[hxlcut (command)]] to remove any columns with the #name, #email, or #phone HXL hashtags:
 
 ```
-hxlcut -C name,email,phone 3W-in.csv 3W-out.csv
+hxlcut --exclude name,email,phone 3W-in.csv 3W-out.csv
 ```
 
 This is called a _blacklist_ approach: the command will remove those three hashtags, but will leave any others in the original dataset. There is, however, the risk that you might add new hashtags with personally-identifiable information (PII) in the future, and that the script won't remove those.  
@@ -21,7 +21,7 @@ This is called a _blacklist_ approach: the command will remove those three hasht
 An alternative is the _whitelist_ approach of listing only the hashtags you want included, and removing everything else by default:
 
 ```
-hxlcut -c org,sector,subsector,country,adm1,period_date
+hxlcut --include org,sector,subsector,country,adm1,period_date
 ```
 
 This command whitelists the hashtags #org (who), #sector and #subsector (what), #country and #adm1 (where), and #period_date (when), and deletes all other columns in your source dataset.
