@@ -6,9 +6,11 @@ Normally, you will put these recipes in a [[script or batchfile|HXL cookbook#22-
 
 ### P.1. Remove personally-identifiable information
 
-**Goal:** automatically remove the names, email addresses, and phone numbers from an internal 3W (activity information) dataset every time it is released to the public.
+**Scenario:** a humanitarian cluster is managing a 3W (who-what-where) data that includes contact information for internal use. They want to share that data publicly, but without the personally-identifiable information (PII).
 
-The first solution is to use [[hxlcut (command)]] to remove any columns with the #name, #email, or #phone HXL hashtags:
+**Solution:** automatically remove the names, email addresses, and phone numbers from an internal 3W dataset every time it is released to the public.
+
+The first approach is to use [[hxlcut (command)]] to remove any columns with the #name, #email, or #phone HXL hashtags:
 
 ```
 hxlcut -C name,email,phone 3W-in.csv 3W-out.csv
@@ -26,7 +28,15 @@ This command whitelists the hashtags #org (who), #sector and #subsector (what), 
 
 ### P.2. Aggregate data for anonymity
 
-_TODO_
+**Scenario:** an NGO is tracking age and gender data down to the village level (ADM5), and is concerned that data with that level of granularity could help identify individual families or people and put them at risk.
+
+**Solution:** use [[hxlcount (command)]] to aggregate the data up to a higher level of detail, so that individuals and families are not as easy to identify.  For example, the following command aggregates population data from the ADM5 up to the ADM3 level:
+
+```
+hxlcount -t country,adm1,adm2,adm3,agesex -a people_num input-data.csv output-data.csv
+```
+
+The ``-t`` option specifies all of the HXL tags that should appear in the output data. The ``-a`` option specifies which number to aggregate. The resulting dataset (``output-data.csv``) will list the total number of people for each ADM3.
 
 ### P.3. Automated privacy monitoring and alerts
 
