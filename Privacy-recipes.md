@@ -43,7 +43,7 @@ The ``-t`` option specifies all of the HXL tags that should appear in the output
 
 **Problem:** a UN agency is exporting public HXL data from its internal data systems, and wants to add an additional layer of security to make sure that private data does not begin leaking as internal data structures and code changes.
 
-**Solution:** Create a [[HXL schema|HXL schemas]] that strictly excludes personally-identifiable fields, and regularly validate the output against that schema nightly using a [[job scheduler|HXL cookbook#23-automating-actions-with-job-schedulers]. If the validation fails, generate an automatic email to the system administrator.
+**Recipe:** Create a [[HXL schema|HXL schemas]] that strictly excludes personally-identifiable fields, and regularly validate the output against that schema nightly using a [[job scheduler|HXL cookbook#23-automating-actions-with-job-schedulers]. If the validation fails, generate an automatic email to the system administrator.
 
 The schema should set the #x_max_occurs field to ``0`` for every hashtag that represents personally-identifiable information in the context (e.g. #name, #email, #phone, #adm5). The script can validate data directly from a [RESTful API](http://en.wikipedia.org/wiki/Representational_state_transfer) using [[hxlvalidate (command)]]:
 
