@@ -30,7 +30,7 @@ This command whitelists the hashtags #org (who), #sector and #subsector (what), 
 
 **Problem:** an NGO is tracking age and gender data down to the village level (ADM5), and is concerned that data with that level of granularity could help identify individual families or people and put them at risk.
 
-**Recipe:** use [[hxlcount (command)]] to aggregate the data up to a higher level of detail, so that individuals and families are not as easy to identify.  For example, the following command aggregates population data from the ADM5 up to the ADM3 level:
+**Recipe:** before sharing publicly, use [[hxlcount (command)]] to aggregate the data up to a higher level of detail, so that individuals and families are not as easy to identify.  For example, the following command aggregates population data from the ADM5 up to the ADM3 level:
 
 ```
 hxlcount -t country,adm1,adm2,adm3,agesex -a people_num <input-data.csv >output-data.csv
