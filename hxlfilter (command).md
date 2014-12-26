@@ -5,7 +5,8 @@ This command is especially useful in pipelines: you can use it to select only ce
 For example, to create a GeoJSON map layer of only rows related to the WASH sector, you can use a pipeline like
 
 ```
-hxlfilter -f sector=WASH my-data.csv | hxl2geojson > map-layer.json
+hxlfilter --filter sector=WASH my-data.csv | \
+  hxl2geojson > map-layer.json
 ```
 
 There are many more similar examples in the [[HXL cookbook]].
@@ -30,7 +31,44 @@ optional arguments:
   -v, --invert          Show only lines *not* matching criteria
 ```
 
-Allowed operators in the comparison expression are '=', '!=', '<', '<=', '>', or '>='.
+## Comparison operators
+
+_hxlfilter_ supports the following comparison operators:
+
+<table>
+  <tr>
+    <th><code>=</code></th>
+    <td>The hashtag value is identical to the value provided.</td>
+  </tr>
+  <tr>
+    <th><code>!=</code></th>
+    <td>The hashtag value is not identical to the value provided.</td>
+  </tr>
+  <tr>
+    <th><code>&lt;</code></th>
+    <td>The hashtag value is less than the value provided (may be unpredictable for non-numeric values).</td>
+  </tr>
+  <tr>
+    <th><code>&lt;=</code></th>
+    <td>The hashtag value is less than or equal to the value provided (may be unpredictable for non-numeric values).</td>
+  </tr>
+  <tr>
+    <th><code>&gt;</code></th>
+    <td>The hashtag value is greater than the value provided (may be unpredictable for non-numeric values).</td>
+  </tr>
+  <tr>
+    <th><code>&gt;=</code></th>
+    <td>The hashtag value is greater than or equal to the value provided (may be unpredictable for non-numeric values).</td>
+  </tr>
+  <tr>
+    <th><code>~</code></th>
+    <td>The hashtag value matches the [regular-expression pattern](https://docs.python.org/2/library/re.html#regular-expression-syntax) provided.</td>
+  </tr>
+  <tr>
+    <th><code>!~</code></th>
+    <td>The hashtag value does not match the regular-expression pattern provided.</td>
+  </tr>
+</table>
 
 ## Examples
 
