@@ -24,7 +24,9 @@ positional arguments:
 optional arguments:
   -h, --help            show this help message and exit
   -f tag=value, --filter tag=value
-                        expression for filtering
+                        expression for filtering (use multiple times for
+                        logical OR): <hashtag><op><value>, where <op> is =,
+                        !=, <, <=, >, >=, ~, or !~
   -v, --invert          Show only lines *not* matching criteria
 ```
 
