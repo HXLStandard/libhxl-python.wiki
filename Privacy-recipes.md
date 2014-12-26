@@ -34,8 +34,8 @@ This command whitelists the hashtags #org (who), #sector and #subsector (what), 
 **Recipe:** before sharing publicly, use [[hxlcount (command)]] to aggregate the data up to a higher level of detail, so that individuals and families are identifiable.  For example, the following command aggregates population data from the ADM5 up to the ADM3 level:
 
 ```
-hxlcount --tags country,adm1,adm2,adm3,agesex \
-  --aggregate people_num <input-data.csv >output-data.csv
+hxlcount --tags country,adm1,adm2,adm3,agesex --aggregate people_num \
+  <input-data.csv >output-data.csv
 ```
 
 The ``-t`` option specifies all of the HXL tags that should appear in the output data. The ``-a`` option specifies which number to aggregate. The resulting dataset (``output-data.csv``) will list the total number of people for each ADM3.
