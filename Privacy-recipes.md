@@ -21,7 +21,8 @@ This is called a _blacklist_ approach: the command will remove those three hasht
 An alternative is the _whitelist_ approach of listing only the hashtags you want included, and removing everything else by default:
 
 ```
-hxlcut --include org,sector,subsector,country,adm1,period_date <3W-in.csv >3W-out.csv
+hxlcut --include org,sector,subsector,country,adm1,period_date \
+  <3W-in.csv >3W-out.csv
 ```
 
 This command whitelists the hashtags #org (who), #sector and #subsector (what), #country and #adm1 (where), and #period_date (when), and deletes all other columns in your source dataset.
@@ -49,11 +50,23 @@ The schema should set the #x_max_occurs field to ``0`` for every hashtag that re
 
 ```
 wget -q -O - http://example.org/data?format=hxl | \
-  hxlvalidate --schema privacy-schema.csv >/tmp/validation-output.txt
+  hxlvalidate --schema privacy-schema.csv \
+  >/tmp/validation-output.txt
 ```
 
 The script can then check the exit status of the _hxlvalidate_ command (e.g. using the ``$?`` variable in the Bourne/Bash shell), and send an email (including the contents of ``/tmp/validation-output.txt``) if there was an error.
 
 ### P.4. Restrict e-mail address domains
 
-_TODO_
+**Problem:** an organisation has an internal contact list that includes work addresses for both its own employees and members of other, partner organisations. The organisation wants to share the only the contact information for its own employees.
+
+**Solution:** use [[hxlfilter (command)]] with a [regular-expression](https://docs.python.org/2/library/re.html#regular-expression-syntax) filter to remove any rows of data that contain email addresses from outside the organisation's domain.
+
+For example, assume that all email addresses for the organisation belong to the "un.org" domain.  The regular expression matching that will be "@un\.org$", and the following command will create a new copy of the dataset containing only those addresses in the #email column:
+
+```
+hxlfilter --filter 'email~@un\.org$' \
+  < contacts-in.csv > contacts-out.csv
+```
+
+Note the use of the "~" operator instead of "=".  The "=" operator means that the values match exactly, while the "~" operator means that the values match a pattern.
