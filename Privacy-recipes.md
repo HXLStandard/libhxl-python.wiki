@@ -13,7 +13,7 @@ Normally, you will put these recipes in a [[script or batchfile|HXL cookbook#22-
 The first approach is to use [[hxlcut (command)]] to remove any columns with the #name, #email, or #phone HXL hashtags:
 
 ```
-hxlcut --exclude name,email,phone 3W-in.csv 3W-out.csv
+hxlcut --exclude name,email,phone <3W-in.csv >3W-out.csv
 ```
 
 This is called a _blacklist_ approach: the command will remove those three hashtags, but will leave any others in the original dataset. There is, however, the risk that you might add new hashtags with personally-identifiable information (PII) in the future, and that the script won't remove those.  
@@ -21,7 +21,7 @@ This is called a _blacklist_ approach: the command will remove those three hasht
 An alternative is the _whitelist_ approach of listing only the hashtags you want included, and removing everything else by default:
 
 ```
-hxlcut --include org,sector,subsector,country,adm1,period_date
+hxlcut --include org,sector,subsector,country,adm1,period_date <3W-in.csv >3W-out.csv
 ```
 
 This command whitelists the hashtags #org (who), #sector and #subsector (what), #country and #adm1 (where), and #period_date (when), and deletes all other columns in your source dataset.
@@ -33,8 +33,8 @@ This command whitelists the hashtags #org (who), #sector and #subsector (what), 
 **Recipe:** before sharing publicly, use [[hxlcount (command)]] to aggregate the data up to a higher level of detail, so that individuals and families are identifiable.  For example, the following command aggregates population data from the ADM5 up to the ADM3 level:
 
 ```
-hxlcount -t country,adm1,adm2,adm3,agesex \
-  -a people_num <input-data.csv >output-data.csv
+hxlcount --tags country,adm1,adm2,adm3,agesex \
+  --aggregate people_num <input-data.csv >output-data.csv
 ```
 
 The ``-t`` option specifies all of the HXL tags that should appear in the output data. The ``-a`` option specifies which number to aggregate. The resulting dataset (``output-data.csv``) will list the total number of people for each ADM3.
@@ -49,7 +49,7 @@ The schema should set the #x_max_occurs field to ``0`` for every hashtag that re
 
 ```
 wget -q -O - http://example.org/data?format=hxl | \
-  hxlvalidate -s privacy-schema.csv > /tmp/validation-output.txt
+  hxlvalidate --schema privacy-schema.csv >/tmp/validation-output.txt
 ```
 
 The script can then check the exit status of the _hxlvalidate_ command (e.g. using the ``$?`` variable in the Bourne/Bash shell), and send an email (including the contents of ``/tmp/validation-output.txt``) if there was an error.
