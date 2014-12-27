@@ -8,18 +8,25 @@ _HXLRow_ is the most important class for typical HXL processing: the hxl.parser.
 
 ## hxl.model.HXLDataset
 
-_TODO_
+The <var>hxl.parser.readHXL</var> method is the normal way to obtain a complete, in-memory HXL dataset from a CSV file:
+
+```
+import hxl.parser
+
+dataset = hxl.parser.readHXL(open('dataset-in', 'r'))
+for data.rows as row:
+    print "Found row: " + str(row)
 
 ### Properties
 
 <table>
   <tr>
     <th>columns</th>
-    <td>A list of the [HXLColumn](#hxlmodelHXLRow) objects defining the columns in the dataset.</td>
+    <td>A list of the <a href="#hxlmodelHXLColumn">HXLColumn</a> objects defining the columns in the dataset.</td>
   </tr>
   <tr>
     <th>rows</th>
-    <td>A list of the [HXLRow](#hxlmodelHXLRow) objects that make up the dataset.</td>
+    <td>A list of the <a href="#hxlmodelHXLRow">HXLRow</a> objects that make up the dataset.</td>
   </tr>
   <tr>
     <th>url</th>
@@ -27,11 +34,11 @@ _TODO_
   </tr>
   <tr>
     <th>headers</th>
-    <td>A list of the header strings extracted from the ``columns`` property.</td>
+    <td>A list of the header strings extracted from the <var>columns</var> property.</td>
   </tr>
   <tr>
     <th>tags</th>
-    <td>A list of the tag strings extracted from the ``columns`` property.</td>
+    <td>A list of the tag strings extracted from the <var>columns</var> property.</td>
   </tr>
 </table>
 
@@ -40,13 +47,13 @@ _TODO_
 <table>
   <tr>
     <th>__init__(self, url=None)</th>
-    <td>Constructor, optionally include the dataset's URL for the ``url`` property.</td>
+    <td>Constructor, optionally include the dataset's URL for the <var>url</var> property.</td>
   </tr>
 </table>
 
 ## hxl.model.HXLColumn
 
-The usual way to get information about a HXL column is through the _columns_ property of the [hxl.model.HXLRow](#hxlmodelhxlrow) class:
+The usual way to get information about a HXL column is through the +columns_ property of the [hxl.model.HXLRow](#hxlmodelhxlrow) class:
 
 ```
 # From a HXLRow object
