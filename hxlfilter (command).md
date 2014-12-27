@@ -31,6 +31,8 @@ optional arguments:
   -v, --invert          Show only lines *not* matching criteria
 ```
 
+Note that empty fields _always_ fail a comparison. That means that ``--filter adm1!=XXX`` will not match an empty field, only one that has an explicit value.
+
 ## Comparison operators
 
 _hxlfilter_ supports the following comparison operators:
