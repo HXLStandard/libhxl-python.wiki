@@ -15,7 +15,8 @@ import hxl.parser
 
 dataset = hxl.parser.readHXL(open('dataset-in', 'r'))
 for data.rows as row:
-    print "Found row: " + str(row)
+    for row as value:
+         print "Found value: " + value
 ```
 
 ### Properties
@@ -95,6 +96,10 @@ for row.columns as column:
 ### Methods
 
 <table>
+  <tr>
+    <th>__init__(self, columnNumber=None, sourceColumnNumber=None, hxlTag=None, languageCode=None, headerText=None)</th>
+    <td>Constructor.</td>
+  </tr>
   <tr>
     <th>getDisplayTag()</th>
     <td>Recreate a display tag for this column by adding the language code, if any, e.g. "#adm1/fr". This method is useful mainly for producing HXL output.</td>
