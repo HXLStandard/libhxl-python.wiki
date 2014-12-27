@@ -79,26 +79,31 @@ Starting dataset:
     <th>Implementing organisation</th>
     <th>Cluster or sector</th>
     <th>District</th>
+    <th>Beneficiaries</th>
   </tr>
   <tr>
     <th>#org</th>
     <th>#sector</th>
     <th>#adm1</th>
+    <th>#targeted_num</th>
   </tr>
   <tr>
     <td>Org1</td>
     <td>Health</td>
     <td>Coast</td>
+    <td>10,000</td>
   </tr>
   <tr>
     <td>Org1</td>
     <td>Education</td>
     <td>Coast</td>
+    <td>25,000</td>
   </tr>
   <tr>
     <td>Org2</td>
     <td>Health</td>
     <td>Mountains</td>
+    <td>3,500</td>
   </tr>
 </table>
 
