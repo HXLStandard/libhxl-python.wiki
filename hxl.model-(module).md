@@ -10,6 +10,40 @@ _HXLRow_ is the most important class for typical HXL processing: the hxl.parser.
 
 _TODO_
 
+### Properties
+
+<table>
+  <tr>
+    <th>columns</th>
+    <td>A list of the [HXLColumn](#hxlmodelHXLRow) objects defining the columns in the dataset.</td>
+  </tr>
+  <tr>
+    <th>rows</th>
+    <td>A list of the [HXLRow](#hxlmodelHXLRow) objects that make up the dataset.</td>
+  </tr>
+  <tr>
+    <th>url</th>
+    <td>The URL of the dataset (if available).</td>
+  </tr>
+  <tr>
+    <th>headers</th>
+    <td>A list of the header strings extracted from the ``columns`` property.</td>
+  </tr>
+  <tr>
+    <th>tags</th>
+    <td>A list of the tag strings extracted from the ``columns`` property.</td>
+  </tr>
+</table>
+
+### Methods
+
+<table>
+  <tr>
+    <th>__init__(self, url=None)</th>
+    <td>Constructor, optionally include the dataset's URL for the ``url`` property.</td>
+  </tr>
+</table>
+
 ## hxl.model.HXLColumn
 
 The usual way to get information about a HXL column is through the _columns_ property of the [hxl.model.HXLRow](#hxlmodelhxlrow) class:
