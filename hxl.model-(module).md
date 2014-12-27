@@ -23,11 +23,11 @@ for data.rows as row:
 <table>
   <tr>
     <th>columns</th>
-    <td>A list of the <a href="#hxlmodelHXLColumn">HXLColumn</a> objects defining the columns in the dataset.</td>
+    <td>A list of the <a href="#hxlmodelhxlcolumn">HXLColumn</a> objects defining the columns in the dataset.</td>
   </tr>
   <tr>
     <th>rows</th>
-    <td>A list of the <a href="#hxlmodelHXLRow">HXLRow</a> objects that make up the dataset.</td>
+    <td>A list of the <a href="#hxlmodelhxlrow">HXLRow</a> objects that make up the dataset.</td>
   </tr>
   <tr>
     <th>url</th>
@@ -48,7 +48,7 @@ for data.rows as row:
 <table>
   <tr>
     <th>__init__(self, url=None)</th>
-    <td>Constructor, optionally include the dataset's URL for the <var>url</var> property.</td>
+    <td>Constructor, optionally including the dataset's URL for the <var>url</var> property.</td>
   </tr>
 </table>
 
