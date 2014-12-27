@@ -16,6 +16,7 @@ import hxl.parser
 dataset = hxl.parser.readHXL(open('dataset-in', 'r'))
 for data.rows as row:
     print "Found row: " + str(row)
+```
 
 ### Properties
 
