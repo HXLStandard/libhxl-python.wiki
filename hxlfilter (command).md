@@ -107,52 +107,115 @@ Starting dataset:
   </tr>
 </table>
 
-### Example 1: including only an #org
+### Example 1: restricting to a single #org
 
-    hxlfilter -f org=Org1 MyData.csv
+Generate a new dataset, including only the rows where the #org is "Org1":
+
+```
+hxlfilter --filter org=Org1 \
+  <dataset-in >dataset-out
+```
 
 Result:
 
 <table>
   <tr>
+    <th>Implementing organisation</th>
+    <th>Cluster or sector</th>
+    <th>District</th>
+    <th>Beneficiaries</th>
+  </tr>
+  <tr>
     <th>#org</th>
     <th>#sector</th>
     <th>#adm1</th>
+    <th>#targeted_num</th>
   </tr>
   <tr>
     <td>Org1</td>
     <td>Health</td>
     <td>Coast</td>
+    <td>10,000</td>
   </tr>
   <tr>
     <td>Org1</td>
     <td>Education</td>
     <td>Coast</td>
+    <td>25,000</td>
   </tr>
 </table>
 
 
 ### Example 2: excluding a #sector
 
-    hxlfilter -v -f sector=Education MyData.csv
+Generate a new dataset where the rows are only those that _don't_ contain a #sector equal to "Education":
+
+```
+hxlfilter --invert --filter sector=Education \
+  <dataset-in.csv >dataset-out.csv
+```
 
 Result:
 
 <table>
   <tr>
+    <th>Implementing organisation</th>
+    <th>Cluster or sector</th>
+    <th>District</th>
+    <th>Beneficiaries</th>
+  </tr>
+  <tr>
     <th>#org</th>
     <th>#sector</th>
     <th>#adm1</th>
+    <th>#targeted_num</th>
   </tr>
   <tr>
     <td>Org1</td>
     <td>Health</td>
     <td>Coast</td>
+    <td>10,000</td>
   </tr>
   <tr>
     <td>Org2</td>
     <td>Health</td>
     <td>Mountains</td>
+    <td>3,500</td>
   </tr>
 </table>
 
+### Example 3: limiting by count
+
+Include only the rows where #target_num is greater than or equal to 10,000:
+
+```
+hxlfilter --filter 'targeted_num>=10000' \
+  <dataset-in.csv >dataset-out.csv
+```
+
+<table>
+  <tr>
+    <th>Implementing organisation</th>
+    <th>Cluster or sector</th>
+    <th>District</th>
+    <th>Beneficiaries</th>
+  </tr>
+  <tr>
+    <th>#org</th>
+    <th>#sector</th>
+    <th>#adm1</th>
+    <th>#targeted_num</th>
+  </tr>
+  <tr>
+    <td>Org1</td>
+    <td>Health</td>
+    <td>Coast</td>
+    <td>10,000</td>
+  </tr>
+  <tr>
+    <td>Org1</td>
+    <td>Education</td>
+    <td>Coast</td>
+    <td>25,000</td>
+  </tr>
+</table>
