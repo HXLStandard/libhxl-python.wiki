@@ -163,10 +163,14 @@ The resulting output (entirely made up for this recipe) might start like this:
   </tbody>
 </table>
 
-### R.3. Alert for values past a threshold
+### R.3. Study historical population movements
 
 _TODO_
 
-### R.4. Map activities for a specific cluster
+### R.4. Alert for values past a threshold
+
+_TODO_
+
+### R.5. Map activities for a specific cluster
 
 _TODO_
