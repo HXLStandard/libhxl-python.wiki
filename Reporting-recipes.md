@@ -19,7 +19,7 @@ hxlfilter --filter funder=DFID <3w-data-in.csv | \
 2. The _hxlcount_ command counts the number of times each unique combination of values in the #country, #adm1, and #sector columns appears, discarding all other columns, then adds a new column tagged #x_count_num with the total count for each combination.
 3. The _hxlrename_ command changes the generic hashtag #x_count_num to the more-descriptive #activities_num.
 
-The resulting output might start like this:
+The resulting output (entirely made up for this recipe) might start like this:
 
 <table>
   <thead>
