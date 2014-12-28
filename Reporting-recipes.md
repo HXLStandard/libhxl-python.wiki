@@ -1,9 +1,9 @@
 These recipes are part of the [[HXL cookbook]]. Each recipe describes a general problem related to **data reporting,** then shows how to use the [HXL standard](http://hxlstandard.org) and the [[command-line tools]] to solve the problem.
 
+## Recipes
+
 * [R.1. Find value variants](#r1-find-value-variants)
 * [R.2. Report on a donor's activities](#r2-report-on-a-donors-activities)
-
-## Recipes
 
 ### R.1. Find value variants
 
