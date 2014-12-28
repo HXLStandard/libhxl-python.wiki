@@ -2,22 +2,60 @@ These recipes are part of the [[HXL cookbook]]. Each recipe describes a general 
 
 ## Recipes
 
-### R.1. Count matching rows
+### R.1. Report on a donor's activities
+
+**Problem:** an OCHA regional office is asked to provide a monthly report of how many aid activities are funded by DFID in each country/administrative-level-one/cluster combination.
+
+**Recipe:** use [[hxlfilter (command)]], [[hxlcount (command)]], and [[hxlrename (command)]] to filter and aggregate the regional 3W/4W data down to just a count of DFID activities in each #country/#adm1/#sector:
+
+```
+hxlfilter --filter funder=DFID <3w-data-in.csv | \
+  hxlcount --tags country,adm1,sector | \
+  hxlrename --rename x_count_num|activities_num \
+  >dfid-report.csv
+```
+
+1. The _hxlfilter_ command removes all rows from the dataset where the column tagged #funder does not have the value "DFID".
+2. The _hxlcount_ command counts the number of times each unique combination of values in the #country, #adm1, and #sector columns appears, discarding all other columns, then adds a new column tagged #x_count_num with the total count for each combination.
+3. The _hxlrename_ command changes the generic hashtag #x_count_num to the more-descriptive #activities_num.
+
+The resulting output might start like this:
+
+<table>
+  <thead>
+    <tr>
+      <th>#country</th>
+      <th>#adm1</th>
+      <th>#sector</th>
+      <th>#activities_num</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Mali</td>
+      <td>Bamako</td>
+      <td>Education</td>
+      <td>7</td>
+    </tr>
+    <tr>
+      <td>Mali</td>
+      <td>Bamako</td>
+      <td>WASH</td>
+      <td>12</td>
+    </tr>
+    <tr>
+      <td>Mali</td>
+      <td>Tombouctou</td>
+      <td>Protection</td>
+      <td>1</td>
+    </tr>
+  </tbody>
+</table>
+
+### R.2. Alert for values past a threshold
 
 _TODO_
 
-### R.2. Count combinations of tags
-
-_TODO_
-
-### R.3. Analyze a subset of data
-
-_TODO_
-
-### R.4. Alert for values past a threshold
-
-_TODO_
-
-### R.5. Map activities for a specific cluster
+### R.3. Map activities for a specific cluster
 
 _TODO_
