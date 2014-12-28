@@ -18,4 +18,5 @@ To get a reminder of any command's usage, provide the "-h" option, e.g.
 * [[hxlcut|hxlcut (command)]] &mdash; create a new version of a HXL dataset with some columns removed (e.g. to strip personally-identifiable information).
 * [[hxlnorm|hxlnorm (command)]] &mdash; create a new version of a HXL dataset which is fully normalised (untagged columns and extra headers removed, all compact-disaggegated data expanded).
 * [[hxlfilter|hxlfilter (command)]] &mdash; create a new version of a HXL dataset with some rows removed (e.g. those not matching a specific sector or organisation).
+* [[hxlrename|hxlrename (command)]] &mdash; change the tags on one or more columns in a HXL dataset.
 * [[hxlvalidate|hxlvalidate (command)]] &mdash; validate a HXL dataset against the default HXL schema or a customised one, and get a list of warnings and errors.
