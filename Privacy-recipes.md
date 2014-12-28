@@ -4,6 +4,11 @@ Normally, you will put these recipes in a [[script or batchfile|HXL cookbook#22-
 
 ## Recipes
 
+* [P.1. Remove personally-identifiable information](#p1-remove-personally-identifiable-information)
+* [P.2. Aggregate data for anonymity](#p2-aggregate-data-for-anonymity)
+* [P.3. Detect privacy leaks](#p3-detect-privacy-leaks)
+* [P.4. Restrict e-mail address domains](#p4-restrict-email-address-domains)
+
 ### P.1. Remove personally-identifiable information
 
 **Problem:** a humanitarian cluster is managing a 3W (who-what-where) data that includes contact information for internal use. They want to share that data publicly, but without the personally-identifiable information (PII).
