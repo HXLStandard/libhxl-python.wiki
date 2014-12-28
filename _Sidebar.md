@@ -12,6 +12,7 @@
   * [[hxlcut (command)]]
   * [[hxlfilter (command)]]
   * [[hxlnorm (command)]]
+  * [[hxlrename (command)]]
   * [[hxlvalidate (command)]]
 * **[[Library]]**
   * [[hxl.model (module)]]
