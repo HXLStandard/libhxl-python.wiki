@@ -7,7 +7,7 @@ Normally, you will put these recipes in a [[script or batchfile|HXL cookbook#22-
 * [P.1. Remove personally-identifiable information](#p1-remove-personally-identifiable-information)
 * [P.2. Aggregate data for anonymity](#p2-aggregate-data-for-anonymity)
 * [P.3. Detect privacy leaks](#p3-detect-privacy-leaks)
-* [P.4. Restrict e-mail address domains](#p4-restrict-email-address-domains)
+* [P.4. Restrict e-mail address domains](#p4-restrict-e-mail-address-domains)
 
 ### P.1. Remove personally-identifiable information
 
