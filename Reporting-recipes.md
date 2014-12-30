@@ -167,7 +167,99 @@ The resulting output (entirely made up for this recipe) might start like this:
 
 ### R.3. Restrict data
 
-_TODO_
+**Problem:** to satisfy a media request, the UN wants to publish an automatically-updating report listing the average, minimum, and maximum number of refugees from Syria hosted in Lebanon, Jordan, and Turkey annually from 2010 forward.
+
+**Solution:** use [[hxlfilter (command)]] to filter UNHCR's population-movements data:
+
+```
+hxlfilter --filter 'period_date>=2010' < popstats-in.csv | \
+  hxlfilter --filter origin=SYR | \
+  hxlfilter --filter country=LEB --filter country=JOR --filter country=TUR \
+  >refugee-report-out.csv
+```
+
+1. Filter the dataset to contain only records where the date is greater than or equal to 2010.
+2. Filter the result to remove every row where the #origin is not "SYR" (Syria).
+3. Filter the result to remove every row where the #country is not "LEB" (Lebanon), "JOR" (Jordan), or "TUR" (Turkey).
+
+Here is the filtered result from a UNHCR dataset up to 2012:
+
+<table>
+  <thead>
+    <tr>
+      <th>#period_date</th>
+      <th>#country</th>
+      <th>#origin</th>
+      <th>#refugee_num</th>
+      <th>#reached_num</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2010</td>
+      <td>JOR</td>
+      <td>SYR</td>
+      <td>198</td>
+      <td>198</td>
+    </tr>
+    <tr>
+      <td>2010</td>
+      <td>LEB</td>
+      <td>SYR</td>
+      <td>40</td>
+      <td>40</td>
+    </tr>
+    <tr>
+      <td>2010</td>
+      <td>TUR</td>
+      <td>SYR</td>
+      <td>9</td>
+      <td>9</td>
+    </tr>
+    <tr>
+      <td>2011</td>
+      <td>JOR</td>
+      <td>SYR</td>
+      <td>193</td>
+      <td>193</td>
+    </tr>
+    <tr>
+      <td>2011</td>
+      <td>LEB</td>
+      <td>SYR</td>
+      <td>93</td>
+      <td>93</td>
+    </tr>
+    <tr>
+      <td>2011</td>
+      <td>TUR</td>
+      <td>SYR</td>
+      <td>19</td>
+      <td>19</td>
+    </tr>
+    <tr>
+      <td>2012</td>
+      <td>JOR</td>
+      <td>SYR</td>
+      <td>238798</td>
+      <td>118908</td>
+    </tr>
+    <tr>
+      <td>2012</td>
+      <td>LEB</td>
+      <td>SYR</td>
+      <td>126755</td>
+      <td>126755</td>
+    </tr>
+    <tr>
+      <td>2012</td>
+      <td>TUR</td>
+      <td>SYR</td>
+      <td>248466</td>
+      <td>248466</td>
+    </tr>
+  </tbody>
+</table>
 
 ### R.4. Study historical population movements
 
