@@ -113,6 +113,8 @@ Running this command on an actual dataset of health facilities in Liberia produc
   </tbody>
 </table>
 
+There are clearly some typos in this dataset (like "Cinic"), some undocumented conventions (like using "?" to represent a certainty level), and several sets of conventions, like "Hosp" or "Hospital" to represent an hospital.
+
 ### R.2. Report on a donor's activities
 
 **Problem:** an OCHA regional office is asked to provide a monthly report of how many aid activities are funded by DFID in each country/administrative-level-one/cluster combination.
@@ -163,14 +165,62 @@ The resulting output (entirely made up for this recipe) might start like this:
   </tbody>
 </table>
 
-### R.3. Study historical population movements
+### R.3. Restrict data
 
 _TODO_
 
-### R.4. Alert for values past a threshold
+### R.4. Study historical population movements
+
+**Problem:** to satisfy a media request, the UN wants to publish an automatically-updating report listing the average, minimum, and maximum number of refugees from Syria hosted in Lebanon, Jordan, and Turkey annually from 2010 forward.
+
+**Solution:** use [[hxlfilter (command)]] to filter UNHCR's population-movements data as in the previous recipe, then [[hxlcount (command)]] to produce an aggregate report, and [[hxlcut (command)]] to remove unwanted columns:
+
+```
+hxlfilter --filter 'period_date>=2010' < popstats-in.csv | \
+  hxlfilter --filter origin=SYR | \
+  hxlfilter --filter country=LEB --filter country=JOR --filter country=TUR | \
+  hxlcount --tags country --aggregate refugee_num | \
+  hxlcut --exclude x_count_num,x_sum_num \
+  >refugee-averages-out.csv
+```
+
+The output from this [[pipeline|HXL cookbook#21-the-command-pipeline]] on a UNHCR dataset (up to 2012) is as follows:
+
+<table>
+  <thead>
+    <tr>
+      <th>#country</th>
+      <th>#x_average_num</th>
+      <th>#x_min_num</th>
+      <th>#x_max_num</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>JOR</td>
+      <td>79729.66666666667</td>
+      <td>193.0</td>
+      <td>238798.0</td>
+    </tr>
+    <tr>
+      <td>LEB</td>
+      <td>42296.0</td>
+      <td>40.0</td>
+      <td>126755.0</td>
+    </tr>
+    <tr>
+      <td>TUR</td>
+      <td>82831.33333333333</td>
+      <td>9.0</td>
+      <td>248466.0</td>
+    </tr>
+  </tbody>
+</table>
+
+### R.5. Alert for values past a threshold
 
 _TODO_
 
-### R.5. Map activities for a specific cluster
+### R.6. Map activities for a specific cluster
 
 _TODO_
