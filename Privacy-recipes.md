@@ -71,7 +71,7 @@ For example, assume that all email addresses for the organisation belong to the 
 
 ```
 hxlfilter --filter 'email~@un\.org$' \
-  < contacts-in.csv > contacts-out.csv
+  <contacts-in.csv >contacts-out.csv
 ```
 
 Note the use of the "~" operator instead of "=".  The "=" operator means that the values match exactly, while the "~" operator means that the values match a pattern.
