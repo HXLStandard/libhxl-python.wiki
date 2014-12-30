@@ -2,16 +2,16 @@ These recipes are part of the [[HXL cookbook]]. Each recipe describes a general 
 
 ## Recipes
 
-* [R.1. Find value variants](#r1-find-value-variants)
+* [R.1. Find data outliers](#r1-find-data-outliers)
 * [R.2. Report on a donor's activities](#r2-report-on-a-donors-activities)
 * [R.3. Generate a subset of data](#r3-generate-a-subset-of-data)
 * [R.4. Analyse historical population movements](#r4-analyse-historical-population-movements)
 
-### R.1. Find value variants
+### R.1. Find data outliers
 
 **Problem:** data collected from multiple sources listing health-facility locations has inconsistent values in the #loctype (location type) column.
 
-**Recipe:** use [[hxlcount (command)]] to find all the values used and determine which are the most popular, then use those to work with the data providers to develop standards:
+**Recipe:** use [[hxlcount (command)]] to find all the values used and determine which are the rarely-used outliers (representing possible typos or variant practices):
 
 ```
 hxlcount --tags loctype \
