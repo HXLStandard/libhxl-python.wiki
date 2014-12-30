@@ -4,6 +4,8 @@ These recipes are part of the [[HXL cookbook]]. Each recipe describes a general 
 
 * [R.1. Find value variants](#r1-find-value-variants)
 * [R.2. Report on a donor's activities](#r2-report-on-a-donors-activities)
+* [R.3. Generate a subset of data](#r3-generate-a-subset-of-data)
+* [R.4. Analyse historical population movements](#r4-analyse-historical-population-movements)
 
 ### R.1. Find value variants
 
@@ -26,18 +28,6 @@ Running this command on an actual dataset of health facilities in Liberia produc
     </tr>
   </thead>
   <tbody>
-    <tr>
-      <td>1 Gov. Hospital</td>
-      <td>2</td>
-    </tr>
-    <tr>
-      <td>1 Public Clinic</td>
-      <td>38</td>
-    </tr>
-    <tr>
-      <td>Animal clinic</td>
-      <td>1</td>
-    </tr>
     <tr>
       <td>Cinic</td>
       <td>1</td>
@@ -125,11 +115,11 @@ The resulting output (entirely made up for this recipe) might start like this:
   </tbody>
 </table>
 
-### R.3. Restrict data
+### R.3. Generate a subset of data
 
-**Problem:** to satisfy a media request, the UN wants to publish an automatically-updating report listing the average, minimum, and maximum number of refugees from Syria hosted in Lebanon, Jordan, and Turkey annually from 2010 forward.
+**Problem:** produce a report on annual refugee movements from Syria to Lebanon, Jordan, and Turkey beginning in 2010.
 
-**Solution:** use [[hxlfilter (command)]] to filter UNHCR's population-movements data:
+**Solution:** use [[hxlfilter (command)]] to filter UNHCR's largerpopulation-movements dataset:
 
 ```
 hxlfilter --filter 'period_date>=2010' < popstats-in.csv | \
@@ -221,7 +211,7 @@ Here is the filtered result from a UNHCR dataset up to 2012:
   </tbody>
 </table>
 
-### R.4. Study historical population movements
+### R.4. Analyse historical population movements
 
 **Problem:** to satisfy a media request, the UN wants to publish an automatically-updating report listing the average, minimum, and maximum number of refugees from Syria hosted in Lebanon, Jordan, and Turkey annually from 2010 forward.
 
