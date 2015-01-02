@@ -1,12 +1,11 @@
 The **hxlnorm** [[command-line tool|command-line tools]] creates a normalised version of a HXL dataset:
 
-* Any columns that don't have [HXL hashtags](http://hxlstandard.org/standard/dictionary/) are removed.
-* All headers before the HXL hashtags are stripped out (there is an option to preserve the last one before the hashtags).
-* Any use of [compact disaggregated syntax](http://hxlstandard.org/standard/tagging/#conventions.compact) is expanded.
+* It removes any columns that don't have [HXL hashtags](http://hxlstandard.org/standard/dictionary/).
+* It strips out all headers before the HXL hashtags (there is an option to preserve the last one before the hashtags).
+* It expands any use of [compact disaggregated syntax](http://hxlstandard.org/standard/tagging/#conventions.compact).
+* It optionally normalises whitespace for the whole dataset or for specific columns.
 
 This command is especially useful for converting time-series or demographically-disaggregated data into a format that's easier to analyse, visualise, or load into a database. It's also a useful tool for seeing the logical structure of a HXL dataset.
-
-**Note:** _all_ of the HXL command-line tools normalise their data on input, so there is no need to include this command in a processing chain if you are using other tools.
 
 ## Usage
 
@@ -27,6 +26,15 @@ optional arguments:
                         whitespace.
   -H, --headers         Preserve text header row above HXL hashtags
 ```
+
+## Whitespace normalisation
+
+Whitespace normalisation involves two steps:
+
+* Removing any leading or trailing space in the field.
+* Replacing any internal sequences of whitespace (including spaces, tabs, newlines, etc.) with a single space.
+
+So, for example, the command would replace the string "    New  Guinea  " with "New Guinea". Normalisation occurs only if you use the -w or -W option.
 
 ## Examples
 
