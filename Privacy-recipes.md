@@ -1,6 +1,6 @@
 These recipes are part of the [[HXL cookbook]]. Each recipe describes a general problem related to **data privacy,** then shows how to use the [[HXL standard|http://hxlstandard.org]] and the [[command-line tools]] to solve the problem.
 
-Normally, you will put these recipes in a [[script or batchfile|HXL cookbook#22-using-shell-scripts-batch-files]] to automate or semi-automate data cleanup.
+Normally, you will put these recipes in a [[script or batchfile|HXL cookbook#22-using-shell-scripts-batch-files]] to automate or semi-automate privacy tasks.
 
 ## Recipes
 
