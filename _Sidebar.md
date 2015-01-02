@@ -1,6 +1,7 @@
 [[Home]]
 * [[Installation]]
 * **[[HXL cookbook]]**
+  * [[Cleanup recipes]]
   * [[Privacy recipes]]
   * [[Reporting recipes]]
   * [[Quality-assurance recipes]]
