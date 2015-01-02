@@ -11,17 +11,21 @@ This command is especially useful for converting time-series or demographically-
 ## Usage
 
 ```
-usage: hxlnorm [-h] [-H] [infile] [outfile]
+usage: hxlnorm [-h] [-W] [-w tag,tag...] [-H] [infile] [outfile]
 
 Normalize a HXL file.
 
 positional arguments:
-  infile         HXL file to read (if omitted, use standard input).
-  outfile        HXL file to write (if omitted, use standard output).
+  infile                HXL file to read (if omitted, use standard input).
+  outfile               HXL file to write (if omitted, use standard output).
 
 optional arguments:
-  -h, --help     show this help message and exit
-  -H, --headers  Preserve text header row above HXL hashtags
+  -h, --help            show this help message and exit
+  -W, --whitespace-all  Normalise whitespace in all columns
+  -w tag,tag..., --whitespace tag,tag...
+                        Comma-separated list of tags for normalised
+                        whitespace.
+  -H, --headers         Preserve text header row above HXL hashtags
 ```
 
 ## Examples
