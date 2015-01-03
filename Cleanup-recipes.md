@@ -7,6 +7,7 @@ Normally, you will put these recipes in a [[script or batchfile|HXL cookbook#22-
 * [C.1. Fix whitespace](#c1-fix-whitespace)
 * [C.2. Normalise codes](#c2-normalise-codes)
 * [C.3. Reformat dates](#c3-reformat-dates)
+* [C.4. Normalise numbers](#c4-normalise-numbers)
 
 ### C.1. Fix whitespace
 
@@ -61,3 +62,24 @@ hxlnorm --date period_date <dataset-in.csv >dataset-out.csv
 This command will take dates like "March 31, 2015", "03-31-15", "31/03/2015", etc, and normalise them all to ISO 8601 standard format "2015-03-31."
 
 **Caution:** With the ``--date`` option, you should still review the output carefully. _hxlnorm_ will attempt to use your local computer's language/locale and time to make the best guesses possible, and will fill in a missing month or year, but sometimes it simply will be unable to guess: for example, "3/4/15" might mean "2014-03-04" (4 March) or "2014-04-03" (3 April). The only way to be certain about dates is to encourage people to enter them unambiguously in the first place, and it's **strongly recommended** always to use the international standard ISO 8601 format.
+
+## C.4. Normalise numbers
+
+**Problem:** numbers in your dataset are written inconsistently (for example, a spreadsheet might add two spurious decimal places to every number, so that there are 2500.00 people affected, or human authors might add commas, writing a million as "1,000,000").
+
+**Recipe:** use [[hxlnorm (command)]] with the ``--number`` (or ``-n``) option to simplify and standardise numbers:
+
+```
+hxlnorm --number affected_num <dataset-in.csv >dataset-out.csv
+```
+
+Number normalisation works as follows:
+
+1. Ignore any field that doesn't contain a digit (0&ndash;9).
+2. Remove every character except 0&ndash;9 and ".".
+3. Remove any leading zeros.
+4. Remove any trailing zeros if there is a decimal.
+5. Remove a decimal if there are no digits after it.
+
+As a result, "0100000", "100,000", and "100,000.00" will all become "100000".
+
