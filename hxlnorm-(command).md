@@ -5,16 +5,16 @@ The **hxlnorm** [[command-line tool|command-line tools]] creates a normalised ve
 * It expands any use of [compact disaggregated syntax](http://hxlstandard.org/standard/tagging/#conventions.compact).
 * It optionally normalises whitespace for the whole dataset or for specific columns.
 * It optionally converts values to uppercase or lowercase based on HXL hashtags (must be encoded in UTF-8 or ASCII).
-* It optionally tries to normalise dates to the standard ISO 8601 format YYYY-MM-DD based on HXL hashtags.
-* It optionally tries to normalise numbers.
+* It optionally tries to normalise dates to the standard ISO 8601 format YYYY-MM-DD based on HXL hashtags (specific tags, or any tag ending in "_date").
+* It optionally tries to normalise numbers (specific tags, or any tag ending in "_num").
 
-This command is especially useful for converting time-series or demographically-disaggregated data into a format that's easier to analyse, visualise, or load into a database. It's also a useful tool for seeing the logical structure of a HXL dataset.
+This command is especially useful for converting time-series or demographically-disaggregated data into a format that's easier to analyse, visualise, or load into a database. It's also a useful tool for seeing the logical structure of a HXL dataset and for general data cleaning.
 
 ## Usage
 
 ```
-usage: hxlnorm [-h] [-W] [-w tag,tag...] [-u tag,tag...] [-l tag,tag...]
-               [-d tag,tag...] [-n tag,tag...] [-H]
+usage: hxlnorm [-h] [-W] [-w tag,tag...] [-u tag,tag...] [-l tag,tag...] [-D]
+               [-d tag,tag...] [-N] [-n tag,tag...] [-H]
                [infile] [outfile]
 
 Normalize a HXL file.
@@ -33,8 +33,10 @@ optional arguments:
                         Comma-separated list of tags to convert to uppercase.
   -l tag,tag..., --lower tag,tag...
                         Comma-separated list of tags to convert to lowercase.
+  -D, --date-all        Normalise all dates.
   -d tag,tag..., --date tag,tag...
                         Comma-separated list of tags for date normalisation.
+  -N, --number-all      Normalise all numbers.
   -n tag,tag..., --number tag,tag...
                         Comma-separated list of tags for number normalisation.
   -H, --headers         Preserve text header row above HXL hashtags
@@ -48,6 +50,27 @@ Whitespace normalisation involves two steps:
 * Replacing any internal sequences of whitespace (including spaces, tabs, newlines, etc.) with a single space.
 
 So, for example, the command would replace the string "    New  Guinea  " with "New Guinea". Normalisation occurs only if you use the -w or -W option.
+
+## Character case normalisation
+
+For conversion to uppercase or lowercase using the ``-l``, ``-u``, ``-L``, and ``-U`` options, _hxlnorm_ assumes that the input data is encoded using the UTF-8 encoding of Unicode. This will not matter if your dataset includes only unaccented Roman characters (sometimes called "ASCII"), but it will affect datasets with non-Roman alphabets or accented Roman characters.  For example, if "Chocó" appears in your dataset, it will not be converted correctly to "CHOCÓ" if your dataset isn't encoded with UTF-8.
+
+## Number normalisation
+
+The ``-n`` or ``--number`` option normalises numbers under specific tags, while the ``-N`` or ``--number-all`` option normalises numbers under all tags ending with "_num". In both cases, normalisation applies only if the value contains at least one digit (0&ndash;9), and consists of the following steps:
+
+1. Remove all characters from the value except for a leading "-", 0&ndash;9, and ".".  That includes commas used to separate thousands.
+2. Remove any leading zeros.
+3. Remove any trailing zeros _if there is a decimal portion._
+4. Remove the final "." if there are no digits left after the decimal.
+
+So, for example, "010000.00", "10,000", and "+10,000.00" all become "10000". "-1.25000" becomes "-1.25".
+
+## Date normalisation
+
+The ``-d`` or ``--date`` option normalises dates under specific tags, while the ``-D`` or ``--date-all`` option normalises dates under all tags ending with "_date".  The resulting date is always in the ISO 8601 format YYYY-MM-DD, e.g. "2015-03-31" for March 31, 2015.
+
+_hxlnorm_ uses the current date and computer locale to attempt to fill in missing parts of a date or to puzzle out different formats.  For example, it will expand "31 Mar" to "2015-03-31" if the cleanup is run in 2015.  In some cases, there will be ambiguity: for example, "3/31/15" is clearly meant to represent "2015-03-31", but "3/4/15" could represent either "2015-03-04" or "2015-04-03". As a result, this option should be used with care, and it is not a substitute for putting clear date information in a dataset at initial creation.
 
 ## Examples
 
