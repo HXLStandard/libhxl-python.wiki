@@ -39,7 +39,7 @@ In this example, _hxlnorm_ will normalise whitespace only in columns with the #s
 
 **Recipe:** use [[hxlnorm (command)]] to normalise both whitespace and character case for the columns affected.
 
-For example, if your dataset has a "Cluster or sector" column (tagged #sector), you can both normalise the whitespace _and_ convert everything to uppercase, so that "&#x02423;fOod&#x02423;&#x02423;Security", "food security", and "FOOD Security" all end up as "food security" and sort together for analysis, graphs, etc:
+For example, if your dataset has a "Cluster or sector" column (tagged #sector), you can both normalise the whitespace _and_ convert everything to uppercase, so that "&nbsp;fOod&nbsp;&nbsp;Security&nbsp;", "food security", and "FOOD Security" all end up as "food security" and sort together for analysis, graphs, etc:
 
 ```
 hxlnorm --whitespace sector --lower sector \
