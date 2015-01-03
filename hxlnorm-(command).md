@@ -6,6 +6,7 @@ The **hxlnorm** [[command-line tool|command-line tools]] creates a normalised ve
 * It optionally normalises whitespace for the whole dataset or for specific columns.
 * It optionally converts values to uppercase or lowercase based on HXL hashtags (must be encoded in UTF-8 or ASCII).
 * It optionally tries to normalise dates to the standard ISO 8601 format YYYY-MM-DD based on HXL hashtags.
+* It optionally tries to normalise numbers.
 
 This command is especially useful for converting time-series or demographically-disaggregated data into a format that's easier to analyse, visualise, or load into a database. It's also a useful tool for seeing the logical structure of a HXL dataset.
 
@@ -13,7 +14,7 @@ This command is especially useful for converting time-series or demographically-
 
 ```
 usage: hxlnorm [-h] [-W] [-w tag,tag...] [-u tag,tag...] [-l tag,tag...]
-               [-d tag,tag...] [-H]
+               [-d tag,tag...] [-n tag,tag...] [-H]
                [infile] [outfile]
 
 Normalize a HXL file.
@@ -34,6 +35,8 @@ optional arguments:
                         Comma-separated list of tags to convert to lowercase.
   -d tag,tag..., --date tag,tag...
                         Comma-separated list of tags for date normalisation.
+  -n tag,tag..., --number tag,tag...
+                        Comma-separated list of tags for number normalisation.
   -H, --headers         Preserve text header row above HXL hashtags
 ```
 
@@ -47,6 +50,8 @@ Whitespace normalisation involves two steps:
 So, for example, the command would replace the string "    New  Guinea  " with "New Guinea". Normalisation occurs only if you use the -w or -W option.
 
 ## Examples
+
+(See [[Cleanup recipes]] for additional examples.)
 
 Starting dataset:
 
