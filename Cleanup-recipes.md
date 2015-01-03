@@ -61,6 +61,12 @@ hxlnorm --date period_date <dataset-in.csv >dataset-out.csv
 
 This command will take dates like "March 31, 2015", "03-31-15", "31/03/2015", etc, and normalise them all to ISO 8601 standard format "2015-03-31."
 
+Alternatively, you can use the ``--date-all`` (or ``-D``) option to normalise dates in columns under _any_ HXL hashtag ending with "_date":
+
+```
+hxlnorm --date-all <dataset-in.csv >dataset-out.csv
+```
+
 **Caution:** With the ``--date`` option, you should still review the output carefully. _hxlnorm_ will attempt to use your local computer's language/locale and time to make the best guesses possible, and will fill in a missing month or year, but sometimes it simply will be unable to guess: for example, "3/4/15" might mean "2014-03-04" (4 March) or "2014-04-03" (3 April). The only way to be certain about dates is to encourage people to enter them unambiguously in the first place, and it's **strongly recommended** always to use the international standard ISO 8601 format.
 
 ## C.4. Normalise numbers
@@ -71,6 +77,12 @@ This command will take dates like "March 31, 2015", "03-31-15", "31/03/2015", et
 
 ```
 hxlnorm --number affected_num <dataset-in.csv >dataset-out.csv
+```
+
+Alternatively, you can use the ``--number-all`` (or ``-N``) option to normalise numbers in any column under a HXL hashtag ending in "_num":
+
+```
+hxlnorm --number-all <dataset-in.csv >dataset-out.csv
 ```
 
 Number normalisation works as follows:
