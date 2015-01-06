@@ -98,7 +98,8 @@ Merge file: ``adm.csv``
 Command:
 
 ```
-hxlmerge --merge adm.csv --keys adm1_id --tags adm1,people_num 3w-in.csv 3w-out.csv
+hxlmerge --merge adm.csv --keys adm1_id --tags adm1,people_num \
+  <3w-in.csv >3w-out.csv
 ```
 
 Output file: ``3w-out.csv``
