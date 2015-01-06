@@ -16,6 +16,7 @@ To get a reminder of any command's usage, provide the "-h" option, e.g.
 * [[hxlbounds|hxlbounds (command)]] &mdash; test whether locations in a HXL dataset appear within a boundary shape (e.g. are they all in the expected country?).
 * [[hxlcount|hxlcount (command)]] &mdash; produce simple aggregate statistics from a HXL dataset.
 * [[hxlcut|hxlcut (command)]] &mdash; create a new version of a HXL dataset with some columns removed (e.g. to strip personally-identifiable information).
+* [[hxlmerge|hxlmerge (command)]] &mdash; merge fields from one HXL dataset into another one, based on common keys (like a code).
 * [[hxlnorm|hxlnorm (command)]] &mdash; create a new version of a HXL dataset which is fully normalised (untagged columns and extra headers removed, all compact-disaggegated data expanded).
 * [[hxlfilter|hxlfilter (command)]] &mdash; create a new version of a HXL dataset with some rows removed (e.g. those not matching a specific sector or organisation).
 * [[hxlrename|hxlrename (command)]] &mdash; change the tags on one or more columns in a HXL dataset.
