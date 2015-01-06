@@ -27,7 +27,7 @@ optional arguments:
 
 ## Examples
 
-**Primary dataset:**
+Input file: ``3w-in.csv``
 
 <table>
   <thead>
@@ -66,7 +66,7 @@ optional arguments:
   </tbody>
 </table>
 
-**Merge dataset:**
+Merge file: ``adm.csv``
 
 <table>
   <thead>
@@ -95,9 +95,59 @@ optional arguments:
   </tbody>
 </table>
 
-**Command:**
+Command:
 
 ```
-hxlmerge --merge adm.csv --keys adm1_id --tags adm1 3w-in.csv 3w-out.csv
+hxlmerge --merge adm.csv --keys adm1_id --tags adm1,people_num 3w-in.csv 3w-out.csv
 ```
 
+Output file: ``3w-out.csv``
+
+<table>
+  <thead>
+    <tr>
+      <th>#org</th>
+      <th>#sector</th>
+      <th>#adm1_id</th>
+      <th>#adm1</th>
+      <th>#people_num</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>OXFAM</td>
+      <td>WASH</td>
+      <td>003</td>
+      <td>Capital Region</td>
+      <td>650000</td>
+    </tr>
+    <tr>
+      <td>CARE</td>
+      <td>WASH</td>
+      <td>001</td>
+      <td>Coastal Region</td>
+      <td>300000</td>
+    </tr>
+    <tr>
+      <td>Save the Children</td>
+      <td>Education</td>
+      <td>001</td>
+      <td>Coastal Region</td>
+      <td>300000</td>
+    </tr>
+    <tr>
+      <td>Red Cross</td>
+      <td>Protection</td>
+      <td>002</td>
+      <td>Mountain Region</td>
+      <td>120000</td>
+    </tr>
+    <tr>
+      <td>UNHCR</td>
+      <td>Shelter</td>
+      <td>001</td>
+      <td>Coastal Region</td>
+      <td>300000</td>
+    </tr>
+  </tbody>
+</table>
