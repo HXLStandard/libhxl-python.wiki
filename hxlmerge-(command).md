@@ -24,3 +24,74 @@ optional arguments:
                         Comma-separated list of column tags to include from
                         the merge dataset.
 ```
+
+## Examples
+
+**Primary dataset:**
+
+<table>
+  <thead>
+    <tr>
+      <th>#org</th>
+      <th>#sector</th>
+      <th>#adm1_id</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>OXFAM</td>
+      <td>WASH</td>
+      <td>003</td>
+    </tr>
+    <tr>
+      <td>CARE</td>
+      <td>WASH</td>
+      <td>001</td>
+    </tr>
+    <tr>
+      <td>Save the Children</td>
+      <td>Education</td>
+      <td>001</td>
+    </tr>
+    <tr>
+      <td>Red Cross</td>
+      <td>Protection</td>
+      <td>002</td>
+    </tr>
+    <tr>
+      <td>UNHCR</td>
+      <td>Shelter</td>
+      <td>001</td>
+    </tr>
+  </tbody>
+</table>
+
+**Merge dataset:**
+
+<table>
+  <thead>
+    <tr>
+      <th>#adm1_id</th>
+      <th>#adm1</th>
+      <th>#people_num</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+    <tr>
+      <td></td>
+      <td></td>
+      <td></td>
+    </tr>
+  </tbody>
+</table>
+
