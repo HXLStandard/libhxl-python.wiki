@@ -12,6 +12,7 @@
   * [[hxlcount (command)]]
   * [[hxlcut (command)]]
   * [[hxlfilter (command)]]
+  * [[hxlmerge (command)]]
   * [[hxlnorm (command)]]
   * [[hxlrename (command)]]
   * [[hxlvalidate (command)]]
