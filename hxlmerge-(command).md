@@ -78,19 +78,19 @@ optional arguments:
   </thead>
   <tbody>
     <tr>
-      <td></td>
-      <td></td>
-      <td></td>
+      <td>001</td>
+      <td>Coastal Region</td>
+      <td>300000</td>
     </tr>
     <tr>
-      <td></td>
-      <td></td>
-      <td></td>
+      <td>002</td>
+      <td>Mountain Region</td>
+      <td>120000</td>
     </tr>
     <tr>
-      <td></td>
-      <td></td>
-      <td></td>
+      <td>003</td>
+      <td>Capital Region</td>
+      <td>650000</td>
     </tr>
   </tbody>
 </table>
