@@ -25,6 +25,16 @@ optional arguments:
                         the merge dataset.
 ```
 
+## Keys
+
+The command will take the _first_ value for each tag provided in the ``--keys`` (or ``-k``) argument to match the datasets. In most cases, you'll provide just one key, but it's possible to use several, e.g.
+
+```
+--keys sector,subsector
+```
+
+This would include values from the merge dataset where both the #sector and #subsector tags have the same value in the primary dataset.
+
 ## Examples
 
 Input file: ``3w-in.csv``
