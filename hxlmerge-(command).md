@@ -95,3 +95,9 @@ optional arguments:
   </tbody>
 </table>
 
+**Command:**
+
+```
+hxlmerge --merge adm.csv --keys adm1_id --tags adm1 3w-in.csv 3w-out.csv
+```
+
