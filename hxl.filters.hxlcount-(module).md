@@ -29,9 +29,16 @@ import sys
 from hxl.filters.hxlcount import HXLCountFilter
 from hxl.parser import HXLReader, writeHXL
 
+# read from standard input
 source = HXLReader(sys.stdin)
+
+# define the tag combination to count
 tags = ['#adm1', '#sector']
 aggregate_tag = '#org'
+
+# create a filter
 filter = HXLCountFilter(source, tags, aggregate_tag)
+
+# write to standard output
 writeHXL(sys.stdout, filter)
 ```
