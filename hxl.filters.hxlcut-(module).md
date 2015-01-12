@@ -31,7 +31,15 @@ import sys
 from hxl.filters.hxlcut import HXLCutFilter
 from hxl.parser import HXLReader, writeHXL
 
+# read from standard input
 source = HXLReader(sys.stdin)
-filter = HXLCutFilter(source, exclude_tags=['#name', '#email', '#phone'])
+
+# blacklist of columns to exclude
+exclude_tags = ['#name', '#email', '#phone']
+
+# set up the filter
+filter = HXLCutFilter(source, exclude_tags)
+
+# write to standard output
 writeHXL(sys.stdout, filter)
 ```
