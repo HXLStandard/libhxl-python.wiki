@@ -8,6 +8,7 @@ The following submodules contain classes that are **composable filters:** you ca
 * [[hxl.filters.hxlcut (module)]] &mdash; selectively remove columns from a HXL dataset, for example, to remove personally-identifiable or irrelevant information. See also [[hxlcut (command)]].
 * [[hxl.filters.hxlfilter (module)]] &mdash; selectively remove rows from a HXL dataset, for example, to include only information for a single sector or region. See also [[hxlfilter (command)]].
 * [[hxl.filters.hxlmerge (module)]] &mdash; look up information in one HXL dataset and add it to another, using shared keys. See also [[hxlmerge (command)]].
+* [[hxl.filters.hxlnorm (module)]] &mdash; normalise the contents of a HXL dataset, optionally changing whitespace, character case, etc.  See also [[hxlnorm (command)]].
 * [[hxl.filters.hxlrename (module)]] &mdash; change the hashtag on a column in a HXL dataset. See also [[hxlrename (command)]].
 
 The following submodules contain classes that are **sinks:** they can consume data from a HXL filter pipeline, but do not themselves produce HXL output:
