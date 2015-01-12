@@ -4,6 +4,8 @@ The **hxlcount** [[command-line tool|command-line tools]] creates a new HXL data
 2. To anonymise data for privacy or security (e.g. rolling up numbers to a higher administrative level).
 3. To perform quality control by checking the different values for a tag (e.g. "WASH" vs "Wash" vs "Water and Sanitation" vs "Water & Sanitation").
 
+For use within a Python application, see [[hxl.filters.hxlcount (module)]].
+
 ## Usage
 
 ```
