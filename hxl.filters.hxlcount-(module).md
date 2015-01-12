@@ -32,7 +32,7 @@ from hxl.parser import HXLReader, writeHXL
 # read from standard input
 source = HXLReader(sys.stdin)
 
-# define the tag combination to count
+# define the parameters
 tags = ['#adm1', '#sector']
 aggregate_tag = '#org'
 
