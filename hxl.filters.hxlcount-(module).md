@@ -18,11 +18,13 @@ The class reads input from a HXL data source, and then counts the unique combina
   <tr>
     <th>aggregate_tag</th>
     <td>optional</td>
-    <td>A numeric HXL hashtag for aggregates, including the initial hash mark, e.g. <code>'#org'</code>. If you provide this parameter, the class will calculate the sum, average (mean), minimum, and maximum value for each combination of the <var>tags</var> found.</td>
+    <td>A numeric HXL hashtag for aggregates, including the initial hash mark, e.g. <code>'#affected_num'</code>. If you provide this parameter, the class will calculate the sum, average (mean), minimum, and maximum value for each combination of the <var>tags</var> found.</td>
   </tr>
 </table>
 
 ## Example
+
+This example counts the number of times each unique combination of #adm1 and #sector values occurs in a HXL dataset, and also calculates aggregate values (sum, average, minimum, and maximum) for #affected_num associated with each combination.
 
 ```
 import sys
@@ -34,7 +36,7 @@ source = HXLReader(sys.stdin)
 
 # define the parameters
 tags = ['#adm1', '#sector']
-aggregate_tag = '#org'
+aggregate_tag = '#affected_num'
 
 # create a filter
 filter = HXLCountFilter(source, tags, aggregate_tag)
