@@ -1,0 +1,35 @@
+This module includes **HXLCountFilter,** a [[composable HXL filter class|hxl.filters (module)]].
+
+The class reads input from a HXL data source, and then counts the unique combinations of values for the <var>tags</var> provided. It can also optionally calculate sum, average, minimum, and maximum for an associated numeric value.  See [[hxlcount (command)]] for more information on usage and outputs.
+
+## Synopsis
+
+```
+import sys
+from hxl.filters.hxlcount import HXLCountFilter
+from hxl.parser import HXLReader, writeHXL
+
+source = HXLReader(sys.stdin)
+filter = HXLCountFilter(source, tags=['#adm1', '#sector'], aggregate_tag='#org')
+writeHXL(sys.stdout, filter)
+```
+
+## Constructor arguments
+
+<table>
+  <tr>
+    <th>source</th>
+    <td>required</td>
+    <td>The HXL data source.</td>
+  </tr>
+  <tr>
+    <th>tags</th>
+    <td>required</td>
+    <td>A list of HXL tag strings, including the initial hashtag, e.g. <code>['#org', '#sector']</code>. The filter will count the unique combinations of values for these hashtags.</td>
+  </tr>
+  <tr>
+    <th>aggregate_tag</th>
+    <td>optional</td>
+    <td>A numeric HXL hashtag for aggregates. If you provide this parameter, the class will calculate the sum, average (mean), minimum, and maximum value for each combination of the <var>tags</var> found.</td>
+  </tr>
+</table>
