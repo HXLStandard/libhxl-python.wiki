@@ -30,6 +30,8 @@ from hxl.filters.hxlcount import HXLCountFilter
 from hxl.parser import HXLReader, writeHXL
 
 source = HXLReader(sys.stdin)
-filter = HXLCountFilter(source, tags=['#adm1', '#sector'], aggregate_tag='#org')
+tags = ['#adm1', '#sector']
+aggregate_tag = '#org'
+filter = HXLCountFilter(source, tags, aggregate_tag)
 writeHXL(sys.stdout, filter)
 ```
