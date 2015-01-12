@@ -8,7 +8,7 @@ The class reads input from a HXL data source, and then counts the unique combina
   <tr>
     <th>source</th>
     <td>required</td>
-    <td>The HXL data source.</td>
+    <td>The HXL data source, e.g. an instance of [[hxl.parser.HXLReader|hxl.parser (module)]] or another composable filter.</td>
   </tr>
   <tr>
     <th>tags</th>
