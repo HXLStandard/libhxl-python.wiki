@@ -26,6 +26,8 @@ If you provide parameters for both <var>include_tags</var> and <var>exclude_tags
 
 ## Example
 
+This example removes columns tagged #name, #email, and #phone from a HXL dataset.
+
 ```
 import sys
 from hxl.filters.hxlcut import HXLCutFilter
