@@ -13,12 +13,12 @@ The class reads input from a HXL data source, and then counts the unique combina
   <tr>
     <th>tags</th>
     <td>required</td>
-    <td>A list of HXL tag strings, including the initial hashtag, e.g. <code>['#org', '#sector']</code>. The filter will count the unique combinations of values for these hashtags.</td>
+    <td>A list of HXL tag strings, including the initial hash mark, e.g. <code>['#adm1', '#sector']</code>. The filter will count the unique combinations of values for these hashtags.</td>
   </tr>
   <tr>
     <th>aggregate_tag</th>
     <td>optional</td>
-    <td>A numeric HXL hashtag for aggregates. If you provide this parameter, the class will calculate the sum, average (mean), minimum, and maximum value for each combination of the <var>tags</var> found.</td>
+    <td>A numeric HXL hashtag for aggregates, including the initial hash mark, e.g. <code>'#org'</code>. If you provide this parameter, the class will calculate the sum, average (mean), minimum, and maximum value for each combination of the <var>tags</var> found.</td>
   </tr>
 </table>
 
