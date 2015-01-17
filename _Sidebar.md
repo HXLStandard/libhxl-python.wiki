@@ -15,6 +15,7 @@
   * [[hxlmerge (command)]]
   * [[hxlnorm (command)]]
   * [[hxlrename (command)]]
+  * [[hxlsort (command)]]
   * [[hxlvalidate (command)]]
 * **[[Library]]**
   * [[hxl.model (module)]]
