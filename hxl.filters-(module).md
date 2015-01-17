@@ -4,6 +4,7 @@ This module contains a collection of composable **filter classes** for cleaning,
 
 The following submodules contain classes that are **composable filters:** you can line up instances of them in any order to simple or complex operations on HXL datasets:
 
+* [[hxl.filters.add (module)]] &mdash; add columns with fixed values to a dataset (e.g. the same country or reporting date for every row).
 * [[hxl.filters.count (module)]] &mdash; aggregate a HXL dataset to produce higher-level statistics, including counts, sums, averages, and minimum/maximum values.
 * [[hxl.filters.cut (module)]] &mdash; selectively remove columns from a HXL dataset, for example, to remove personally-identifiable or irrelevant information.
 * [[hxl.filters.merge (module)]] &mdash; look up information in one HXL dataset and add it to another, using shared keys.
