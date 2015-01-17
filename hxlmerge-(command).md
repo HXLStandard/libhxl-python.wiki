@@ -5,7 +5,7 @@ Along with [[hxlcount (command)]], this is one of the most difficult of the tool
 ## Usage
 
 ```
-usage: hxlmerge [-h] -m filename -k tag,tag... -t tag,tag...
+usage: hxlmerge [-h] -m filename -k tag,tag... -t tag,tag... [-b]
                 [infile] [outfile]
 
 Merge part of one HXL dataset into another.
@@ -23,6 +23,8 @@ optional arguments:
   -t tag,tag..., --tags tag,tag...
                         Comma-separated list of column tags to include from
                         the merge dataset.
+  -b, --before          Add new columns before existing ones rather than after
+                        them.
 ```
 
 ## Keys
