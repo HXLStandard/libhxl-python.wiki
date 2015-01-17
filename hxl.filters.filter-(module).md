@@ -52,11 +52,11 @@ A filter consists of a three-part sequence containing a HXL hashtag name, an ope
     <td>Greater than or equal to</td>
   </tr>
   <tr>
-    <th>hxl.filters.hxlfilter.operator_re</th>
+    <th>hxl.filters.filter.operator_re</th>
     <td>Matches [regular expression](https://docs.python.org/2/library/re.html).</td>
   </tr>
   <tr>
-    <th>hxl.filters.hxlfilter.operator_nre</th>
+    <th>hxl.filters.filter.operator_nre</th>
     <td>Does not match regular expression.</td>
   </tr>
 </table>
@@ -68,7 +68,7 @@ This example filters a HXL dataset to include only rows where the #sector is "WA
 ```
 import sys
 import operator
-from hxl.filters.hxlfilter import HXLFilterFilter
+from hxl.filters.filter import HXLFilterFilter
 from hxl.parser import HXLReader, writeHXL
 
 # read from standard input

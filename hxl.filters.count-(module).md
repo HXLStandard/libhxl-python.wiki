@@ -28,7 +28,7 @@ This example counts the number of times each unique combination of #adm1 and #se
 
 ```
 import sys
-from hxl.filters.hxlcount import HXLCountFilter
+from hxl.filters.count import HXLCountFilter
 from hxl.parser import HXLReader, writeHXL
 
 # read from standard input

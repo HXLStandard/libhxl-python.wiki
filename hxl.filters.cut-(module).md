@@ -30,7 +30,7 @@ This example removes columns tagged #name, #email, and #phone from a HXL dataset
 
 ```
 import sys
-from hxl.filters.hxlcut import HXLCutFilter
+from hxl.filters.cut import HXLCutFilter
 from hxl.parser import HXLReader, writeHXL
 
 # read from standard input

@@ -4,19 +4,19 @@ This module contains a collection of composable **filter classes** for cleaning,
 
 The following submodules contain classes that are **composable filters:** you can line up instances of them in any order to simple or complex operations on HXL datasets:
 
-* [[hxl.filters.hxlcount (module)]] &mdash; aggregate a HXL dataset to produce higher-level statistics, including counts, sums, averages, and minimum/maximum values.
-* [[hxl.filters.hxlcut (module)]] &mdash; selectively remove columns from a HXL dataset, for example, to remove personally-identifiable or irrelevant information.
-* [[hxl.filters.hxlfilter (module)]] &mdash; selectively remove rows from a HXL dataset, for example, to include only information for a single sector or region.
-* [[hxl.filters.hxlmerge (module)]] &mdash; look up information in one HXL dataset and add it to another, using shared keys.
-* [[hxl.filters.hxlnorm (module)]] &mdash; normalise the contents of a HXL dataset, optionally changing whitespace, character case, etc.
-* [[hxl.filters.hxlrename (module)]] &mdash; change the hashtag on a column in a HXL dataset.
-* [[hxl.filters.hxlsort (module)]] &mdash; sort a HXL dataset based on hashtagged columns.
-* [[hxl.filters.hxlvalidate (module)]] &mdash; validate a HXL dataset against a [[HXL-encoded schema|HXL schemas]] and report any rows which fail the validation tests.
+* [[hxl.filters.count (module)]] &mdash; aggregate a HXL dataset to produce higher-level statistics, including counts, sums, averages, and minimum/maximum values.
+* [[hxl.filters.cut (module)]] &mdash; selectively remove columns from a HXL dataset, for example, to remove personally-identifiable or irrelevant information.
+* [[hxl.filters.filter (module)]] &mdash; selectively remove rows from a HXL dataset, for example, to include only information for a single sector or region.
+* [[hxl.filters.merge (module)]] &mdash; look up information in one HXL dataset and add it to another, using shared keys.
+* [[hxl.filters.norm (module)]] &mdash; normalise the contents of a HXL dataset, optionally changing whitespace, character case, etc.
+* [[hxl.filters.rename (module)]] &mdash; change the hashtag on a column in a HXL dataset.
+* [[hxl.filters.sort (module)]] &mdash; sort a HXL dataset based on hashtagged columns.
+* [[hxl.filters.validate (module)]] &mdash; validate a HXL dataset against a [[HXL-encoded schema|HXL schemas]] and report any rows which fail the validation tests.
 
 The following submodules contain classes that are **sinks:** they can consume data from a HXL filter pipeline, but do not themselves produce HXL output:
 
-* [[hxl.filters.hxl2geojson (module)]] &mdash; produce a [GeoJSON](http://geojson.org/) layer, suitable for interactive Web mapping, from a HXL dataset containing #lat_deg and #lon_deg tags.
-* [[hxl.filters.hxlbounds (module)]] &mdash; report rows in a HXL dataset where the values of the #lat_deg and #lon_deg tags fall outside a supplied GeoJSON boundary, to validate location data.
+* [[hxl.filters.2geojson (module)]] &mdash; produce a [GeoJSON](http://geojson.org/) layer, suitable for interactive Web mapping, from a HXL dataset containing #lat_deg and #lon_deg tags.
+* [[hxl.filters.bounds (module)]] &mdash; report rows in a HXL dataset where the values of the #lat_deg and #lon_deg tags fall outside a supplied GeoJSON boundary, to validate location data.
 
 ## Using the filters
 
