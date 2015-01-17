@@ -4,11 +4,13 @@ When you install [[libhxl-python|Home]], the following commands are available fr
 
 The [[HXL cookbook]] contains a collection of recipes for using these tools together to accomplish simple and complex analysis, transformation, and validation tasks on HXL-encoded datasets.
 
-These commands are designed to work with very large datasets: they will perform efficiently even with hundreds of thousands of rows of data, with minimal memory overhead, so they are suitable for use in high-demand, multitasking environments.  (An exception is [[hxlcount (command)]], which can consume memory in linear proportion to the size of the dataset if asked to produce statistics for columns with too much variation, e.g. thousands of different values).
+These commands are designed to work with very large datasets: they will perform efficiently even with hundreds of thousands of rows of data, with minimal memory overhead, so they are suitable for use in high-demand, multitasking environments.  (The exceptions is [[hxlcount (command)]] and [[hxlsort (command)]], which can consume memory in linear proportion to the size of the dataset).
 
 To get a reminder of any command's usage, provide the "-h" option, e.g.
 
-    hxlvalidate -h
+```
+hxlvalidate -h
+```
 
 ## HXL commands
 
@@ -20,4 +22,5 @@ To get a reminder of any command's usage, provide the "-h" option, e.g.
 * [[hxlnorm|hxlnorm (command)]] &mdash; create a new version of a HXL dataset which is fully normalised (untagged columns and extra headers removed, all compact-disaggegated data expanded).
 * [[hxlfilter|hxlfilter (command)]] &mdash; create a new version of a HXL dataset with some rows removed (e.g. those not matching a specific sector or organisation).
 * [[hxlrename|hxlrename (command)]] &mdash; change the tags on one or more columns in a HXL dataset.
+* [[hxlsort|hxlsort (command)]] &mdash; sort a dataset based on one or more hashtagged columns.
 * [[hxlvalidate|hxlvalidate (command)]] &mdash; validate a HXL dataset against the default HXL schema or a customised one, and get a list of warnings and errors.
