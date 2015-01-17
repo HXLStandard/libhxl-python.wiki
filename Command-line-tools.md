@@ -15,6 +15,7 @@ hxlvalidate -h
 ## HXL commands
 
 * [[hxl2geojson|hxl2geojson (command)]] &mdash; create a GeoJSON layer from a HXL dataset containing lat/lon columns (e.g. for showing on a web map).
+* [[hxladd|hxladd (command)]] &mdash; add extra columns with constant values (e.g. to add a fixed country or reporting-date value to every row for interoperability).
 * [[hxlbounds|hxlbounds (command)]] &mdash; test whether locations in a HXL dataset appear within a boundary shape (e.g. are they all in the expected country?).
 * [[hxlcount|hxlcount (command)]] &mdash; produce simple aggregate statistics from a HXL dataset.
 * [[hxlcut|hxlcut (command)]] &mdash; create a new version of a HXL dataset with some columns removed (e.g. to strip personally-identifiable information).
