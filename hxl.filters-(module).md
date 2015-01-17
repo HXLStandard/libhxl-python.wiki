@@ -10,6 +10,7 @@ The following submodules contain classes that are **composable filters:** you ca
 * [[hxl.filters.hxlmerge (module)]] &mdash; look up information in one HXL dataset and add it to another, using shared keys.
 * [[hxl.filters.hxlnorm (module)]] &mdash; normalise the contents of a HXL dataset, optionally changing whitespace, character case, etc.
 * [[hxl.filters.hxlrename (module)]] &mdash; change the hashtag on a column in a HXL dataset.
+* [[hxl.filters.hxlsort (module)]] &mdash; sort a HXL dataset based on hashtagged columns.
 * [[hxl.filters.hxlvalidate (module)]] &mdash; validate a HXL dataset against a [[HXL-encoded schema|HXL schemas]] and report any rows which fail the validation tests.
 
 The following submodules contain classes that are **sinks:** they can consume data from a HXL filter pipeline, but do not themselves produce HXL output:
