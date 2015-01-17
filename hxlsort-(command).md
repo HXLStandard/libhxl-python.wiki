@@ -4,6 +4,7 @@ When you use the ``--tags`` (or ``-t``) option, the command applies some special
 
 * If the HXL hashtag ends in ``_num`` (e.g. #targeted_num) or ``_deg`` (e.g. #lat_deg), _hxlsort_ will attempt to use numeric sorting for that column, so that "80" sorts before "100".
 * If the HXL hashtag ends in ``_date`` (e.g. #report_date), _hxlsort_ will attempt to use normalised date sorting for the column, so that "July 1, 2014" sorts before "31/Dec/14".
+* Sorting will always be case-insensitive
 
 For use in computer programs, see [[hxl.filters.sort (module)]].
 
