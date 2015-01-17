@@ -11,10 +11,10 @@
   * [[hxlbounds (command)]]
   * [[hxlcount (command)]]
   * [[hxlcut (command)]]
-  * [[hxlfilter (command)]]
   * [[hxlmerge (command)]]
   * [[hxlnorm (command)]]
   * [[hxlrename (command)]]
+  * [[hxlselect (command)]]
   * [[hxlsort (command)]]
   * [[hxlvalidate (command)]]
 * **[[Library]]**

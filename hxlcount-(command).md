@@ -91,10 +91,10 @@ Result:
 
 ### Example 2: filter and then count
 
-This is a more-complex example, that shows chaining the [[hxlfilter|hxlfilter (command)]] command together with _hxlcount_ in a pipeline, to count only _part_ of a dataset (in this case, the number of activities for each organisation working in Tombouctou, Mali).
+This is a more-complex example, that shows chaining the [[hxlselect|hxlselect (command)]] command together with _hxlcount_ in a pipeline, to count only _part_ of a dataset (in this case, the number of activities for each organisation working in Tombouctou, Mali).
 
 ```
-hxlfilter -f adm1=Tombouctou MyData.cxv | hxlcount -t org
+hxlselect -q adm1=Tombouctou MyData.cxv | hxlcount -t org
 ```
 
 Result:
@@ -131,7 +131,7 @@ Result:
 This example counts the unique organisation/sector combinations for activities in Mali (note that an organisation appears twice if it's carrying out activities in two sectors):
 
 ```
-hxlfilter -f country=Mali MyData.csv | hxlcount -t org
+hxlselect -q country=Mali MyData.csv | hxlcount -t org
 ```
 
 Result:

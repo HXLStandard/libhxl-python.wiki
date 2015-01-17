@@ -6,10 +6,10 @@ The following submodules contain classes that are **composable filters:** you ca
 
 * [[hxl.filters.count (module)]] &mdash; aggregate a HXL dataset to produce higher-level statistics, including counts, sums, averages, and minimum/maximum values.
 * [[hxl.filters.cut (module)]] &mdash; selectively remove columns from a HXL dataset, for example, to remove personally-identifiable or irrelevant information.
-* [[hxl.filters.filter (module)]] &mdash; selectively remove rows from a HXL dataset, for example, to include only information for a single sector or region.
 * [[hxl.filters.merge (module)]] &mdash; look up information in one HXL dataset and add it to another, using shared keys.
 * [[hxl.filters.norm (module)]] &mdash; normalise the contents of a HXL dataset, optionally changing whitespace, character case, etc.
 * [[hxl.filters.rename (module)]] &mdash; change the hashtag on a column in a HXL dataset.
+* [[hxl.filters.select (module)]] &mdash; selectively remove rows from a HXL dataset, for example, to include only information for a single sector or region.
 * [[hxl.filters.sort (module)]] &mdash; sort a HXL dataset based on hashtagged columns.
 * [[hxl.filters.validate (module)]] &mdash; validate a HXL dataset against a [[HXL-encoded schema|HXL schemas]] and report any rows which fail the validation tests.
 
@@ -29,7 +29,7 @@ source = HXLReader(open('my-dataset.csv', 'r'))
 Next, create a filter that uses that reads from that source:
 
 ```
-filter_source = HXLFilterFilter(source, filters=[('#adm1', operator.eq, 'Coast')]) 
+filter_source = HXLSelectFilter(source, queries=[('#adm1', operator.eq, 'Coast')]) 
 ```
 
 To print out the filtered data, you use the [[writeHXL()|hxl.parser (module)]] function, as usual:

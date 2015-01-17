@@ -40,8 +40,8 @@ Check all rows in a dataset against the GeoJSON boundary data in "LBR.json":
 hxlbounds -b LBR.json my-data.csv
 ```
 
-Using [[hxlfilter|hxlfilter (command)]] in a processing pipeline to validate only rows in a specific district:
+Using [[hxlselect|hxlselect (command)]] in a processing pipeline to validate only rows in a specific district:
 
 ```
-hxlfilter -f adm1=Coast | hxlbounds -b Coast-bounds.json
+hxlselect -q adm1=Coast | hxlbounds -b Coast-bounds.json
 ```

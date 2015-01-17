@@ -27,7 +27,7 @@ Since most of the HXL [[command-line tools]] accept HXL data as their input _and
 3. Count the number of rows for each #org in that region.
 
 ```
-hxlfilter -f adm1=Coast my-data.csv | hxlfilter -f sector=WASH | hxlcount -t org
+hxlselect -q adm1=Coast my-data.csv | hxlselect -q sector=WASH | hxlcount -t org
 ```
 
 There is no single HXL command-line tool to produce a report counting organisations for a specific sector in a specific top-level administrative subdivision, but a simple pipeline of the utilities produces precisely that result.
@@ -44,8 +44,8 @@ adm1=$1
 sector=$2
 dataset=$3
 
-hxlfilter -f adm1="$adm1" $dataset | \
-  hxlfilter -f sector="$sector" | \
+hxlselect -q adm1="$adm1" $dataset | \
+  hxlselect -q sector="$sector" | \
   hxlcount -t org
 ```
 
@@ -81,7 +81,7 @@ For example, the following pipeline will read an online HXL file and pass it dir
 
 ```
 wget -q -O - http://example.org/hxl/3w-data.csv | \
-  hxlfilter -f adm1_id=010203 | \
+  hxlselect -q adm1_id=010203 | \
   hxlcount -t org,sector
 ```
 

@@ -25,10 +25,10 @@ Create a GeoJSON layer for all rows in a dataset:
 hxl2geojson my-data.csv map-layer.json
 ```
 
-Use the [[hxlfilter|hxlfilter (command)]] utility in a processing pipeline to map only the data rows where the sector is "WASH":
+Use the [[hxlselect|hxlselect (command)]] utility in a processing pipeline to map only the data rows where the sector is "WASH":
 
 ```
-hxlfilter -f sector=WASH | hxl2geojson > map-layer.json
+hxlselect -q sector=WASH | hxl2geojson > map-layer.json
 ```
 
 ## Output

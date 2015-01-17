@@ -69,16 +69,16 @@ There are clearly some typos in this dataset (like "Cinic"), some undocumented c
 
 **Problem:** an OCHA regional office is asked to provide a monthly report of how many aid activities are funded by DFID in each country/administrative-level-one/cluster combination.
 
-**Recipe:** use [[hxlfilter (command)]], [[hxlcount (command)]], and [[hxlrename (command)]] to filter and aggregate the regional 3W/4W data down to just a count of DFID activities in each #country/#adm1/#sector:
+**Recipe:** use [[hxlselect (command)]], [[hxlcount (command)]], and [[hxlrename (command)]] to filter and aggregate the regional 3W/4W data down to just a count of DFID activities in each #country/#adm1/#sector:
 
 ```
-hxlfilter --filter funder=DFID <3w-data-in.csv | \
+hxlselect --query funder=DFID <3w-data-in.csv | \
   hxlcount --tags country,adm1,sector | \
   hxlrename --rename x_count_num|activities_num \
   >dfid-report.csv
 ```
 
-1. The _hxlfilter_ command removes all rows from the dataset where the column tagged #funder does not have the value "DFID".
+1. The _hxlselect_ command removes all rows from the dataset where the column tagged #funder does not have the value "DFID".
 2. The _hxlcount_ command counts the number of times each unique combination of values in the #country, #adm1, and #sector columns appears, discarding all other columns, then adds a new column tagged #x_count_num with the total count for each combination.
 3. The _hxlrename_ command changes the generic hashtag #x_count_num to the more-descriptive #activities_num.
 
@@ -119,12 +119,12 @@ The resulting output (entirely made up for this recipe) might start like this:
 
 **Problem:** produce a report on annual refugee movements from Syria to Lebanon, Jordan, and Turkey beginning in 2010.
 
-**Solution:** use [[hxlfilter (command)]] to filter UNHCR's largerpopulation-movements dataset:
+**Solution:** use [[hxlselect (command)]] to filter UNHCR's largerpopulation-movements dataset:
 
 ```
-hxlfilter --filter 'period_date>=2010' < popstats-in.csv | \
-  hxlfilter --filter origin=SYR | \
-  hxlfilter --filter country=LEB --filter country=JOR --filter country=TUR \
+hxlselect --query 'period_date>=2010' < popstats-in.csv | \
+  hxlselect --query origin=SYR | \
+  hxlselect --query country=LEB --query country=JOR --query country=TUR \
   >refugee-report-out.csv
 ```
 
@@ -215,12 +215,12 @@ Here is the filtered result from a UNHCR dataset up to 2012:
 
 **Problem:** to satisfy a media request, the UN wants to publish an automatically-updating report listing the average, minimum, and maximum number of refugees from Syria hosted in Lebanon, Jordan, and Turkey annually from 2010 forward.
 
-**Solution:** use [[hxlfilter (command)]] to filter UNHCR's population-movements data as in the previous recipe, then [[hxlcount (command)]] to produce an aggregate report, and [[hxlcut (command)]] to remove unwanted columns:
+**Solution:** use [[hxlselect (command)]] to filter UNHCR's population-movements data as in the previous recipe, then [[hxlcount (command)]] to produce an aggregate report, and [[hxlcut (command)]] to remove unwanted columns:
 
 ```
-hxlfilter --filter 'period_date>=2010' < popstats-in.csv | \
-  hxlfilter --filter origin=SYR | \
-  hxlfilter --filter country=LEB --filter country=JOR --filter country=TUR | \
+hxlselect --query 'period_date>=2010' < popstats-in.csv | \
+  hxlselect --query origin=SYR | \
+  hxlselect --query country=LEB --query country=JOR --query country=TUR | \
   hxlcount --tags country --aggregate refugee_num | \
   hxlcut --exclude x_count_num,x_sum_num \
   >refugee-averages-out.csv

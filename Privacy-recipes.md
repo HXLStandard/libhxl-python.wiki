@@ -65,12 +65,12 @@ The script can then check the exit status of the _hxlvalidate_ command (e.g. usi
 
 **Problem:** an organisation has an internal contact list that includes work addresses for both its own employees and members of other, partner organisations. The organisation wants to share the only the contact information for its own employees.
 
-**Solution:** use [[hxlfilter (command)]] with a [regular-expression](https://docs.python.org/2/library/re.html#regular-expression-syntax) filter to remove any rows of data that contain email addresses from outside the organisation's domain.
+**Solution:** use [[hxlselect (command)]] with a [regular-expression](https://docs.python.org/2/library/re.html#regular-expression-syntax) filter to remove any rows of data that contain email addresses from outside the organisation's domain.
 
 For example, assume that all email addresses for the organisation belong to the "un.org" domain.  The regular expression matching that will be "@un\.org$", and the following command will create a new copy of the dataset containing only those addresses in the #email column:
 
 ```
-hxlfilter --filter 'email~@un\.org$' \
+hxlselect --query 'email~@un\.org$' \
   <contacts-in.csv >contacts-out.csv
 ```
 

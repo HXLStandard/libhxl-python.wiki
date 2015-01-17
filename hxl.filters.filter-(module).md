@@ -1,6 +1,6 @@
-This module includes **HXLFilterFilter,** a [[composable HXL filter class|hxl.filters (module)]].
+This module includes **HXLSelectFilter,** a [[composable HXL filter class|hxl.filters (module)]].
 
-The class reads input from a HXL data source, and then removes selected rows, e.g. to restrict data to a single sector or geographical region.  See [[hxlfilter (command)]] for more information on operations and outputs.
+The class reads input from a HXL data source, and then removes selected rows, e.g. to restrict data to a single sector or geographical region.  See [[hxlselect (command)]] for more information on operations and outputs.
 
 ## Constructor arguments
 
@@ -68,7 +68,7 @@ This example filters a HXL dataset to include only rows where the #sector is "WA
 ```
 import sys
 import operator
-from hxl.filters.filter import HXLFilterFilter
+from hxl.filters.filter import HXLSelectFilter
 from hxl.parser import HXLReader, writeHXL
 
 # read from standard input
@@ -78,7 +78,7 @@ source = HXLReader(sys.stdin)
 filter_exps = [('#sector', operator.eq, 'WASH')]
 
 # set up the filter
-filter = HXLFilterFilter(source, filter_exps)
+filter = HXLSelectFilter(source, filter_exps)
 
 # write to standard output
 writeHXL(sys.stdout, filter)
