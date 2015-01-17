@@ -8,6 +8,7 @@
   * [[Interoperability recipes]]
 * **[[Command-line tools]]**
   * [[hxl2geojson (command)]]
+  * [[hxladd (command)]]
   * [[hxlbounds (command)]]
   * [[hxlcount (command)]]
   * [[hxlcut (command)]]
