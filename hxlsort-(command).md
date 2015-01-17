@@ -1,5 +1,12 @@
 The **hxlsort** [[command-line tool|command-line tools]] creates a new sorted copy of a HXL dataset, optionally using specific hashtagged columns as keys. If you do not provide a ``--tags`` (or ``-t``) option, the command will sort based on all the columns, in the order in which they appear.  There is also an option to reverse the order of sorting.
 
+The command applies some special sort rules based on the hashtag name:
+
+* If the HXL hashtag ends in _num (e.g. #targeted_num) or _deg (e.g. #lat_deg), _hxlsort_ will attempt to use numeric sorting for that column, so that "80" sorts before "100".
+* If the HXL hashtag ends in _date (e.g. #report_date), _hxlsort_ will attempt to use normalised date sorting for the column, so that "July 1, 2014" sorts before "31/Dec/14".
+
+For use in computer programs, see [[hxl.filters.sort (module)]].
+
 ## Usage
 
 ```
