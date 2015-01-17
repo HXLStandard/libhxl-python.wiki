@@ -26,8 +26,12 @@ Since most of the HXL [[command-line tools]] accept HXL data as their input _and
 2. Filter the result of the above step to contain only the rows where #sector is "WASH".
 3. Count the number of rows for each #org in that region.
 
+(In these examples, the "\" character appears to split up long lines.)
+
 ```
-hxlselect -q adm1=Coast my-data.csv | hxlselect -q sector=WASH | hxlcount -t org
+hxlselect -q adm1=Coast my-data.csv | \
+  hxlselect -q sector=WASH | \
+  hxlcount -t org
 ```
 
 There is no single HXL command-line tool to produce a report counting organisations for a specific sector in a specific top-level administrative subdivision, but a simple pipeline of the utilities produces precisely that result.
