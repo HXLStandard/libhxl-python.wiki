@@ -22,5 +22,6 @@
   * [[hxl.model (module)]]
   * [[hxl.parser (module)]]
   * [[hxl.schema (module)]]
+  * [[hxl.taxonomy (module)]]
   * [[hxl.filters (module)]]
 * [[HXL schemas]]
