@@ -5,4 +5,5 @@ However, if you are developing a larger Python-based application, or writing ext
 * [[hxl.model (module)]] &mdash; a simple object-oriented data model for HXL (supports both in-memory and streaming processing).
 * [[hxl.parser (module)]] &mdash; support for reading HXL data from an input stream and transforming it into the internal data model.
 * [[hxl.schema (module)]] &mdash; support for validating HXL data against a user-contributed schema (also in HXL format).  Includes both a schema data model and I/O support.
+* [[hxl.taxonomy (module)]] &mdash; support for loading HXL-encoded taxonomies and testing data against them.
 * [[hxl.filters (module)]] &mdash; submodules supporting each of the [[command-line tools]], directly callable from a Python program. 
