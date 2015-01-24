@@ -1,4 +1,4 @@
-The **hxl.model.HXLRow** class in [[hxl.model (module)]] represents a single row of HXL data, and is the class that you will use most frequently in your code. It includes the raw data for the row, the column definitions, and methods to look up values by HXL hashtag.  
+The **HXLRow** class in [[hxl.model (module)]] represents a single row of HXL data, and is the class that you will use most frequently in your code. It includes the raw data for the row, the column definitions, and methods to look up values by HXL hashtag.  
 
 For example, to print the value of the (first) column tagged <var>#org</var> in each row of a HXL dataset, you could use code like this:
 
