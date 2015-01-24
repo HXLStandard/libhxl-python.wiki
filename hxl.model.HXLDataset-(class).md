@@ -54,4 +54,8 @@ dataset = readHXL(open('dataset-in', 'r'))
     <td><code>__init__(self, url=None, columns=[], rows=[])</code></td>
     <td>Constructor, optionally including the dataset's URL for the <var>url</var> property, and lists of columns and rows in the dataset.</td>
   </tr>
+  <tr>
+    <td><code>next()</code></td>
+    <td>Return the next [[HXLRow|hxl.model.HXLRow (class)]] in the dataset.</td>
+  </tr>
 </table>
