@@ -6,7 +6,7 @@ The **hxl.parser** module in [[libhxl-python|Home]] defines classes and a functi
 * [[readHXL()|hxl.parser.readHXL (function)]] &mdash; function to read a complete [[HXLDataset|hxl.model.HXLDataset (class)]] from a Python [File object](https://docs.python.org/2/library/stdtypes.html#file-objects) into memory.
 * [[writeHXL()|hxl.parser.writeHXL (function)]] &mdash; function to write a [[HXLDataset|hxl.model.HXLDataset (class)]] to a Python [File object](https://docs.python.org/2/library/stdtypes.html#file-objects).
 
-## _HXLReader_ vs _readHXL_
+## Best practice: _HXLReader_ vs _readHXL_
 
 Most of the time, you should use the [[HXLReader|hxl.parser.HXLReader (class)]] class rather than the [[readHXL|hxl.parser.readHXL (function)]] function. Especially when you're processing a very large dataset (e.g. tens or hundreds of thousands of rows), _HXLReader_ makes efficient use of memory by holding only one row at a time:
 
