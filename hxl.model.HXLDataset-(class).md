@@ -1,6 +1,6 @@
 The **hxl.model.HXLDataset** class in [[hxl.model (module)]] represents an in-memory HXL dataset. Normally, it is more efficient to process a HXL dataset row by row using [[HXLParser|hxl.parser.HXLReader (class)]], but some operations (such as sorting or lookup) require holding the whole dataset in memory at once.
 
-A _HXLDataset_ is a [[data provider|hxl.model.HXLDataProvider]], and will return [[HXLRow|hxl.model.HXLRow (class)]] objects if you iterate over it:
+A _HXLDataset_ is a [[HXLDataProvider|hxl.model.HXLDataProvider (class)]], and will return [[HXLRow|hxl.model.HXLRow (class)]] objects if you iterate over it:
 
 ```
 for row in dataset:
@@ -36,6 +36,14 @@ dataset = readHXL(open('dataset-in', 'r'))
   <tr>
     <td><code>tags</code></td>
     <td>A list of the tag strings extracted from the <var>columns</var> property (inherited from [[HXLDataProvider|hxl.model.HXLDataProvider (class)]]).</td>
+  </tr>
+  <tr>
+    <td><code>displayTags</code></td>
+    <td>A list of fully-rendered HXL tags (with language codes) extracted from the <var>columns</var> (inherited from [[HXLDataProvider|hxl.model.HXLDataProvider (class)]]).</td>
+  </tr>
+  <tr>
+    <td><code>hasHeaders</code></td>
+    <td><code>True</code> if any of the <var>columns</var> has a non-empty <var>headerString</var> (inherited from [[HXLDataProvider|hxl.model.HXLDataProvider (class)]]).</td>
   </tr>
 </table>
 
