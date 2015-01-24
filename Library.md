@@ -5,7 +5,7 @@ However, if you are developing a larger Python-based application, or writing ext
 <table>
   <tr>
     <th>[[hxl.model|hxl.model (module)]]</th>
-    <td>a simple object-oriented data model for HXL (supports both in-memory and streaming processing).</td>
+    <td>Data model for HXL (supports both in-memory and streaming processing).</td>
   </tr>
   <tr>
     <th>[[hxl.parser|hxl.parser (module)]]</th>
