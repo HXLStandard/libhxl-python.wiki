@@ -21,6 +21,6 @@ However, if you are developing a larger Python-based application, or writing ext
   </tr>
   <tr>
     <th>[[hxl.filters|hxl.filters (module)]]</th>
-    <td>Perform advanced operations on a stream of HXL data, as with the [[command-line tools]].</td>
+    <td>Transform HXL data, as with the [[command-line tools]].</td>
   </tr>
 </table>
