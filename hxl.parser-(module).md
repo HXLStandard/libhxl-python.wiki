@@ -2,6 +2,7 @@ The **hxl.parser** module in [[libhxl-python|Home]] defines classes and a functi
 
 * [[hxl.parser.HXLReader (class)]] &mdash; class to process a HXL resource line-by-line, without storing all of it in memory.
 * [[hxl.parser.readHXL (function)]] &mdash; function to read a complete [[HXLDataset|hxl.model.HXLDataset (class)]] into memory.
+* [[hxl.parser.writeHXL (function)]] &mdash; function to write [[HXLDataset|hxl.model.HXLDataset (class)]] to an output stream.
 * [[hxl.parser.HXLParseException (class)]] &mdash; exception thrown when there is an error in the HXL resource being read.
 
 ## _HXLReader_ vs _readHXL_
