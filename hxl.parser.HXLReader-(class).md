@@ -1,4 +1,4 @@
-The **hxl.parser.HXLReader** class in [[hxl.parser (module)]] parses HXL data from a file or file-like source (e.g. a web resource) and then allows the caller to iterate through a list of [[HXLRow|hxl.model.HXLRow (class)]] objects:
+The **HXLReader** class in [[hxl.parser (module)]] parses HXL data from a file or file-like source (e.g. a web resource) and then allows the caller to iterate through a list of [[HXLRow|hxl.model.HXLRow (class)]] objects:
 
 ```
 from hxl.parser import HXLReader
