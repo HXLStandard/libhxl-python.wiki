@@ -1,4 +1,4 @@
-The **writeHXL** function in [[hxl.parser (module)]] writes HXL data from any [[HXLDataProvider|hxl.model.HXLDataProvider (class)]] &mdash; such as a [[HXLDataset|hxl.model.HXLDataset (class)]], [[HXLReader|hxl.parser.HXLReader (class)]] or [[filter|hxl.filters (module)]] &mdash; to an output stream (a Python [File object](https://docs.python.org/2/library/stdtypes.html#bltin-file-objects):
+The **writeHXL** function in [[hxl.parser (module)]] writes HXL data from any [[HXLDataProvider|hxl.model.HXLDataProvider (class)]] &mdash; such as a [[HXLDataset|hxl.model.HXLDataset (class)]], [[HXLReader|hxl.parser.HXLReader (class)]] or [[filter|hxl.filters (module)]] &mdash; to an output stream (a Python [File object](https://docs.python.org/2/library/stdtypes.html#bltin-file-objects)):
 
 ```
 from hxl.parser import writeHXL
