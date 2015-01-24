@@ -17,7 +17,7 @@ However, if you are developing a larger Python-based application, or writing ext
   </tr>
   <tr>
     <th>[[hxl.taxonomy|hxl.taxonomy (module)]]</th>
-    <td>Load HXL-encoded taxonomies and testing data against them.</td>
+    <td>Load HXL-encoded taxonomies and test data against them.</td>
   </tr>
   <tr>
     <th>[[hxl.filters|hxl.filters (module)]]</th>
