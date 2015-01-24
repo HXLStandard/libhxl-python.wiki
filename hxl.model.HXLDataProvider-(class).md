@@ -1,0 +1,27 @@
+The **hxl.model.HXLDataProvider** class is the [abstract base class](https://docs.python.org/2/library/abc.html) for all HDX classes that can provide rows of HXL data. You cannot instantiate this class itself, but it defines basic operations that all HXL data sources share:
+
+* The ability to [iterate](https://docs.python.org/2/library/stdtypes.html#iterator-types) over the object itself to get a sequence of [[HXLRow|hxl.model.HXLRow (class)]] objects containing the HXL data.
+* The ability to get a list of [[HXLColumn|hxl.model.HXLColumn (class)]] definitions for the data in the rows.
+
+## Properties
+
+<table>
+  <tr>
+    <td><code>columns</code></td>
+    <td>A list of [[HXLColumn|hxl.model.HXLColumn (class)]] objects with hashtags and other information for the data.</td>
+  </tr>
+</table>
+
+## Methods
+
+<table>
+  <tr>
+    <td><code>__iter__()</code></td>
+    <td>Return this object as its own [iterator](https://docs.python.org/2/library/stdtypes.html#iterator-types).</td>
+  </tr>
+  <tr>
+    <td><code>next()</code></td>
+    <td>Return the next [[HXLRow|hxl.model.HXLRow (class)]] in the dataset.</td>
+  </tr>
+</table>
+
