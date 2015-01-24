@@ -10,6 +10,22 @@ The **hxl.model.HXLDataProvider** class in [[hxl.model (module)]] is the [abstra
     <td><code>columns</code></td>
     <td>A list of [[HXLColumn|hxl.model.HXLColumn (class)]] objects with hashtags and other information for the data.</td>
   </tr>
+  <tr>
+    <td><code>headers</code></td>
+    <td>A list of header strings extracted from the <var>columns</var>.</td>
+  </tr>
+  <tr>
+    <td><code>tags</code></td>
+    <td>A list of HXL hashtags extracted from the <var>columns</var>.</td>
+  </tr>
+  <tr>
+    <td><code>displayTags</code></td>
+    <td>A list of fully-rendered HXL tags (with language codes) extracted from the <var>columns</var>.</td>
+  </tr>
+  <tr>
+    <td><code>hasHeaders</code></td>
+    <td><code>True</code> if any of the <var>columns</var> has a non-empty <var>headerString</var>.</td>
+  </tr>
 </table>
 
 ## Methods
@@ -22,22 +38,6 @@ The **hxl.model.HXLDataProvider** class in [[hxl.model (module)]] is the [abstra
   <tr>
     <td><code>next()</code></td>
     <td>Return the next [[HXLRow|hxl.model.HXLRow (class)]] in the dataset.</td>
-  </tr>
-  <tr>
-    <td><code>headers()</code></td>
-    <td>Return a list of header strings extracted from the <var>columns</var>.</td>
-  </tr>
-  <tr>
-    <td><code>tags()</code></td>
-    <td>Return a list of HXL hashtags extracted from the <var>columns</var>.</td>
-  </tr>
-  <tr>
-    <td><code>displayTags()</code></td>
-    <td>Return a list of fully-rendered HXL tags (with language codes) extracted from the <var>columns</var>.</td>
-  </tr>
-  <tr>
-    <td><code>hasHeaders()</code></td>
-    <td>Return <code>True</code> if any of the <var>columns</var> has a non-empty <var>headerString</var>.</td>
   </tr>
 </table>
 
