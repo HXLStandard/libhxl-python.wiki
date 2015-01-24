@@ -18,23 +18,23 @@ dataset = readHXL(open('dataset-in', 'r'))
 
 <table>
   <tr>
-    <th>columns</th>
+    <td><code>columns</code></td>
     <td>A list of the [[HXLColumn|hxl.model.HXLColumn (class)]] objects defining the columns in the dataset.</td>
   </tr>
   <tr>
-    <th>rows</th>
+    <td><code>rows</code></td>
     <td>A list of the [[HXLRow|hxl.model.HXLRow (class)]]</a> objects that make up the dataset.</td>
   </tr>
   <tr>
-    <th>url</th>
+    <td><code>url</code></td>
     <td>The URL of the dataset (if available).</td>
   </tr>
   <tr>
-    <th>headers</th>
+    <td><code>headers</code></td>
     <td>A list of the header strings extracted from the <var>columns</var> property (inherited from [[HXLDataProvider|hxl.model.HXLDataProvider (class)]]).</td>
   </tr>
   <tr>
-    <th>tags</th>
+    <td><code>tags</code></td>
     <td>A list of the tag strings extracted from the <var>columns</var> property (inherited from [[HXLDataProvider|hxl.model.HXLDataProvider (class)]]).</td>
   </tr>
 </table>
@@ -43,8 +43,7 @@ dataset = readHXL(open('dataset-in', 'r'))
 
 <table>
   <tr>
-    <th>__init__(self, url=None, columns=[], rows=[])</th>
+    <td><code>__init__(self, url=None, columns=[], rows=[])</code></td>
     <td>Constructor, optionally including the dataset's URL for the <var>url</var> property, and lists of columns and rows in the dataset.</td>
   </tr>
 </table>
-
