@@ -2,8 +2,25 @@ The **HXL Python library** ([[libhxl-python|Home]]) consists of four Python modu
 
 However, if you are developing a larger Python-based application, or writing extensions for existing Python applications like [CKAN](http://ckan.org/), [GeoNode](http://geonode.org/), or [pandas](http://pandas.pydata.org/), then these library modules will help you add HXL support:
 
-* [[hxl.model (module)]] &mdash; a simple object-oriented data model for HXL (supports both in-memory and streaming processing).
-* [[hxl.parser (module)]] &mdash; support for reading HXL data from an input stream and transforming it into the internal data model.
-* [[hxl.schema (module)]] &mdash; support for validating HXL data against a user-contributed schema (also in HXL format).  Includes both a schema data model and I/O support.
-* [[hxl.taxonomy (module)]] &mdash; support for loading HXL-encoded taxonomies and testing data against them.
-* [[hxl.filters (module)]] &mdash; submodules supporting each of the [[command-line tools]], directly callable from a Python program. 
+<table>
+  <tr>
+    <th>[[hxl.model|hxl.model (module)]]</th>
+    <td>a simple object-oriented data model for HXL (supports both in-memory and streaming processing).</td>
+  </tr>
+  <tr>
+    <th>[[hxl.parser|hxl.parser (module)]]</th>
+    <td>Read HXL data from an input stream and transform it into the internal data model.</td>
+  </tr>
+  <tr>
+    <th>[[hxl.schema|hxl.schema (module)]]</th>
+    <td>Validate HXL data against a user-contributed schema (also in HXL format).  Includes both a schema data model and I/O support.</td>
+  </tr>
+  <tr>
+    <th>[[hxl.taxonomy|hxl.taxonomy (module)]]</th>
+    <td>Load HXL-encoded taxonomies and testing data against them.</td>
+  </tr>
+  <tr>
+    <th>[[hxl.filters|hxl.filters (module)]]</th>
+    <td>Perform advanced operations on a stream of HXL data, as with the [[command-line tools]].</td>
+  </tr>
+</table>
