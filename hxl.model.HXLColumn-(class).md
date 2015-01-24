@@ -1,6 +1,6 @@
 The **hxl.model.HXLColumn** class in [[hxl.model (module)]] represents the definition of a column in a HXL dataset, including the HXL tag, the language code, the original text header (if any), and debugging information.
 
-The usual way to get information about a HXL column is through the _columns_ property of [[HXLRow|hxl.model.HXLRow (class)]] or any [[HXLDataProvider|hxl.model.HXLDataProvider (class)]] (such as [[HXLReader|hxl.parser.HXLReader]] or [[HXLDataset|hxl.model.HXLDataset]]):
+The usual way to get information about a HXL column is through the _columns_ property of [[HXLRow|hxl.model.HXLRow (class)]] or any [[HXLDataProvider|hxl.model.HXLDataProvider (class)]] (such as [[HXLReader|hxl.parser.HXLReader (class)]] or [[HXLDataset|hxl.model.HXLDataset (class)]]):
 
 ```
 # From a HXLRow object
