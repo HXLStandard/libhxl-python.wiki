@@ -31,11 +31,11 @@ dataset = readHXL(open('dataset-in', 'r'))
   </tr>
   <tr>
     <th>headers</th>
-    <td>A list of the header strings extracted from the <var>columns</var> property (inherited from [[hxl.model.HXLDataProvider (class)]]).</td>
+    <td>A list of the header strings extracted from the <var>columns</var> property (inherited from [[HXLDataProvider|hxl.model.HXLDataProvider (class)]]).</td>
   </tr>
   <tr>
     <th>tags</th>
-    <td>A list of the tag strings extracted from the <var>columns</var> property (inherited from [[hxl.model.HXLDataProvider (class)]]).</td>
+    <td>A list of the tag strings extracted from the <var>columns</var> property (inherited from [[HXLDataProvider|hxl.model.HXLDataProvider (class)]]).</td>
   </tr>
 </table>
 
