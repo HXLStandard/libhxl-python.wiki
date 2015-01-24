@@ -2,7 +2,7 @@ The **hxl.model** module in [[libhxl-python|Home]] describes the structure of an
 
 <table>
   <tr>
-    <th>[[HXLDataProvider|hxl.model.HXLDataProvider (class)]]</th>
+    <th><i>[[HXLDataProvider|hxl.model.HXLDataProvider (class)]]</i></th>
     <td>abstract base class for any source of HXL column/row data (such as a parser, a filter, or a database-export module).</td>
   </tr>
   <tr>
