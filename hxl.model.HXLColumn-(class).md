@@ -36,6 +36,10 @@ for row.columns as column:
     <td><code>sourceColumnNumber</code></td>
     <td>The zero-based <em>original</em> column number in the HXL dataset, before omitting untagged columns and expanding compact disaggregated syntax (use this to provide the user with error messages).</td>
   </tr>
+  <tr>
+    <td><code>displayTag</code></td>
+    <td>A complete HXL tag instance for this column, adding the language code (if any), e.g. "#adm1/fr". This property is useful mainly for producing formatted HXL output.</td>
+  </tr>
 </table>
 
 ### Methods
@@ -44,9 +48,5 @@ for row.columns as column:
   <tr>
     <td><code>__init__(self, columnNumber=None, sourceColumnNumber=None, hxlTag=None, languageCode=None, headerText=None)</code></td>
     <td>Constructor, optionally defining the properties of a _HXLColumn_ object. Use this if you need to create your own columns programatically.</td>
-  </tr>
-  <tr>
-    <td><code>getDisplayTag()</code></td>
-    <td>Generate a complete HXL tag instance for this column by adding the language code, if any, e.g. "#adm1/fr". This method is useful mainly for producing HXL output.</td>
   </tr>
 </table>
