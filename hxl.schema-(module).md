@@ -24,6 +24,7 @@ The **hxl.schema** module in [[libhxl-python|Home]] defines classes and a functi
 Typical usage is like this:
 
 ```
+from hxl.parser import HXLReader
 from hxl.schema import readHXLSchema
 
 def callback(e):
