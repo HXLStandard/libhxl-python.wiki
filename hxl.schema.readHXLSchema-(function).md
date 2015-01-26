@@ -14,6 +14,8 @@ schema = readHXLSchema(schema_source)
 readHXLSchema(source=None)
 ```
 
+If you do not specify the <var>source</var> parameter, the function will read an internal default schema.
+
 Returns a [[HXLSchema|hxl.schema.HXLSchema (class)]] object or raises a [[HXLParseException|hxl.parser.HXLParseException (class)]] if there is an error in the source.
 
 ## Parameters
