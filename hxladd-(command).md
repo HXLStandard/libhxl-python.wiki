@@ -7,7 +7,7 @@ To use this filter in Python program, see [[hxl.filters.add (module)]].
 ## Usage
 
 ```
-usage: hxladd [-h] -v tag=value [-b] [infile] [outfile]
+usage: hxladd [-h] -v [[Text header]#]<tag>=<value> [-b] [infile] [outfile]
 
 Add new columns with constant values to a HXL dataset.
 
@@ -17,13 +17,13 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  -v tag=value, --value tag=value
+  -v [[Text header]#]<tag>=<value>, --value [[Text header]#]<tag>=<value>
                         Constant value to add to each row
   -b, --before          Add new columns before existing ones rather than after
                         them.
 ```
 
-## Example
+## Examples
 
 Add the #report_date "2015-03-31" to the beginning of every row in a dataset:
 
@@ -70,6 +70,56 @@ After:
 
 <table>
   <thead>
+    <tr>
+      <th>#report_date</th>
+      <th>#org</th>
+      <th>#sector</th>
+      <th>#adm1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2015-03-31</td>
+      <td>Org A</td>
+      <td>WASH</td>
+      <td>Coast District</td>
+    </tr>
+    <tr>
+      <td>2015-03-31</td>
+      <td>Org B</td>
+      <td>Health</td>
+      <td>Mountain District</td>
+    </tr>
+    <tr>
+      <td>2015-03-31</td>
+      <td>Org C</td>
+      <td>Education</td>
+      <td>Plains District</td>
+    </tr>
+    <tr>
+      <td>2015-03-31</td>
+      <td>Org D</td>
+      <td>WASH</td>
+      <td>Coast District</td>
+    </tr>
+  </tbody>
+</table>
+
+You can also optionally include a text header to show above the new tag:
+
+```
+hxladd --before --values "Report Date#report_date=2015-03-31" \
+  <dataset-in.csv >dataset-out.csv
+```
+
+<table>
+  <thead>
+    <tr>
+      <th>Report Date</th>
+      <th></th>
+      <th></th>
+      <th></th>
+    </tr>
     <tr>
       <th>#report_date</th>
       <th>#org</th>
