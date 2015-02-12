@@ -8,9 +8,10 @@ hxlrename --rename x_recipients:beneficiaries_num \
 ## Usage
 
 ```
-usage: hxlrename [-h] [-r original_tag:new_tag] [infile] [outfile]
+usage: hxlrename [-h] [-r #?<original_tag>:<Text header>?#?<new_tag>]
+                 [infile] [outfile]
 
-Cut columns from a HXL dataset.
+Rename and retag columns in a HXL dataset
 
 positional arguments:
   infile                HXL file to read (if omitted, use standard input).
@@ -18,8 +19,9 @@ positional arguments:
 
 optional arguments:
   -h, --help            show this help message and exit
-  -r original_tag:new_tag, --rename original_tag:new_tag
-                        Rename an old tag to a new one
+  -r #?<original_tag>:<Text header>?#?<new_tag>, --rename #?<original_tag>:<Text header>?#?<new_tag>
+                        Rename an old tag to a new one (with an optional new
+                        text header).
 ```
 
 ## Examples
@@ -31,3 +33,12 @@ hxlcount --tags org,adm1 <dataset-in.csv | \
   hxlrename --rename x_count_num:x_activities_num \
   >dataset-out.csv
 ```
+
+You can optionally include a text header to show above the renamed tag:
+
+```
+hxlcount --tags org,adm1 <dataset-in.csv | \
+  hxlrename --rename "x_count_num:Activity count#x_activities_num" \
+  >dataset-out.csv
+```
+
