@@ -1,5 +1,13 @@
 This article describes how to install [[libhxl-python|Home]] on your local computer system. The process will install both the [[library]] and a collection of [[command-line tools]].
 
+If you already have Python 2.7+ and [pip](http://en.wikipedia.org/wiki/Pip_%28package_manager%29) on your system, the easiest way to install libhxl is simply
+
+```
+pip install libhxl
+```
+
+That will pull in the latest version and all dependencies from PyPi, and the [[Command line tools]] will be available on your system immediately. Otherwise, continue with the following ...
+
 ## Prerequisites
 
 You need to have Python 2.7+ and the _setuptools_ package installed on your system. Visit https://pypi.python.org/pypi/setuptools for instructions on how to install setuptools in your operating system.
