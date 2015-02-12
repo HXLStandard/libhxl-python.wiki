@@ -1,7 +1,7 @@
 The **hxlnorm** [[command-line tool|command-line tools]] creates a normalised version of a HXL dataset:
 
 * It removes any columns that don't have [HXL hashtags](http://hxlstandard.org/standard/dictionary/).
-* It strips out all headers before the HXL hashtags (there is an option to preserve the last one before the hashtags).
+* It optionally strips out all text headers before the HXL hashtags.
 * It expands any use of [compact disaggregated syntax](http://hxlstandard.org/standard/tagging/#conventions.compact).
 * It optionally normalises whitespace for the whole dataset or for specific columns.
 * It optionally converts values to uppercase or lowercase based on HXL hashtags (must be encoded in UTF-8 or ASCII).
@@ -14,7 +14,7 @@ This command is especially useful for converting time-series or demographically-
 
 ```
 usage: hxlnorm [-h] [-W] [-w tag,tag...] [-u tag,tag...] [-l tag,tag...] [-D]
-               [-d tag,tag...] [-N] [-n tag,tag...] [-H]
+               [-d tag,tag...] [-N] [-n tag,tag...] [-r]
                [infile] [outfile]
 
 Normalize a HXL file.
@@ -39,7 +39,7 @@ optional arguments:
   -N, --number-all      Normalise all numbers.
   -n tag,tag..., --number tag,tag...
                         Comma-separated list of tags for number normalisation.
-  -H, --headers         Preserve text header row above HXL hashtags
+  -r, --remove-headers  Remove text header row above HXL hashtags
 ```
 
 ## Whitespace normalisation
@@ -125,6 +125,11 @@ hxlnorm my-data.csv
 
 <table>
   <tr>
+    <th>District</th>
+    <th>Agesex</th>
+    <th>People</th>
+  </tr>
+  <tr>
     <th>#adm1</th>
     <th>#agesex</th>
     <th>#people_num</th>
@@ -191,20 +196,15 @@ hxlnorm my-data.csv
   </tr>
 </table>
 
-### Example 2: preserving headers
+### Example 2: dropping headers
 
-Only the original headers not involved in [compact disaggregation](http://hxlstandard.org/standard/tagging/#conventions.compact) are preserved (in this case, just "District"); the others are constructed from the tags.
+Only the original headers not involved in [compact disaggregation](http://hxlstandard.org/standard/tagging/#conventions.compact) are preserved (in this case, just "District"); the others are constructed from the tags. If you wish to omit the headers, use the ``-r`` (or ``--remove-headers``) option:
 
 ```
-hxlnorm -H my-data.csv
+hxlnorm --remove-headers my-data.csv
 ```
 
 <table>
-  <tr>
-    <th>District</th>
-    <th>Agesex</th>
-    <th>People</th>
-  </tr>
   <tr>
     <th>#adm1</th>
     <th>#agesex</th>
