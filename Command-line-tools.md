@@ -17,10 +17,10 @@ hxlvalidate -h
 * [[hxl2geojson|hxl2geojson (command)]] &mdash; create a GeoJSON layer from a HXL dataset containing lat/lon columns (e.g. for showing on a web map).
 * [[hxladd|hxladd (command)]] &mdash; add extra columns with constant values (e.g. to add a fixed country or reporting-date value to every row for interoperability).
 * [[hxlbounds|hxlbounds (command)]] &mdash; test whether locations in a HXL dataset appear within a boundary shape (e.g. are they all in the expected country?).
+* [[hxlclean|hxlclean (command)]] &mdash; create a new version of a HXL dataset which is fully normalised (untagged columns and extra headers removed, all compact-disaggegated data expanded).
 * [[hxlcount|hxlcount (command)]] &mdash; produce simple aggregate statistics from a HXL dataset.
 * [[hxlcut|hxlcut (command)]] &mdash; create a new version of a HXL dataset with some columns removed (e.g. to strip personally-identifiable information).
 * [[hxlmerge|hxlmerge (command)]] &mdash; merge fields from one HXL dataset into another one, based on common keys (like a code).
-* [[hxlclean|hxlclean (command)]] &mdash; create a new version of a HXL dataset which is fully normalised (untagged columns and extra headers removed, all compact-disaggegated data expanded).
 * [[hxlrename|hxlrename (command)]] &mdash; change the tags on one or more columns in a HXL dataset.
 * [[hxlselect|hxlselect (command)]] &mdash; create a new version of a HXL dataset with some rows removed (e.g. those not matching a specific sector or organisation).
 * [[hxlsort|hxlsort (command)]] &mdash; sort a dataset based on one or more hashtagged columns.
