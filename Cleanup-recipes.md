@@ -13,7 +13,7 @@ Normally, you will put these recipes in a [[script or batchfile|HXL cookbook#22-
 
 **Problem:** your dataset sometimes has extra spaces, which makes sorting and analysis difficult.
 
-**Recipe:** use [[hxlnorm (command)]] to normalise whitespace, either for specific columns or for the entire dataset.
+**Recipe:** use [[hxlclean (command)]] to normalise whitespace, either for specific columns or for the entire dataset.
 
 (Note: this recipe uses the character "&#x02423;" in examples to represent spaces.)
 
@@ -22,28 +22,28 @@ Whitespace normalisation involves removing all leading and trailing space from a
 The first way to normalise whitespace is with the ``-W`` or ``--whitespace-all`` option, which applies to every field in the dataset:
 
 ```
-hxlnorm -W <dataset-in.csv >dataset-out.csv
+hxlclean -W <dataset-in.csv >dataset-out.csv
 ```
 
 Sometimes, however, you'll want to be more selective, and normalise only specific columns. In that case, you use the ``-w`` or ``--whitespace`` option followed by a comma-separate list of HXL tags:
 
 ```
-hxlnorm --whitespace sector,org,adm1 \
+hxlclean --whitespace sector,org,adm1 \
   <dataset-in.csv >dataset-out.csv
 ```
 
-In this example, _hxlnorm_ will normalise whitespace only in columns with the #sector, #org, or #adm1 tags.  In either case, sorting and analysis become much simpler when &ldquo;<code>Coastal&#x02423;region</code>&rdquo; and &ldquo;<code>Coastal&#x02423;&#x02423;&#x02423;region</code>&rdquo; no longer sort as different values.
+In this example, _hxlclean_ will normalise whitespace only in columns with the #sector, #org, or #adm1 tags.  In either case, sorting and analysis become much simpler when &ldquo;<code>Coastal&#x02423;region</code>&rdquo; and &ldquo;<code>Coastal&#x02423;&#x02423;&#x02423;region</code>&rdquo; no longer sort as different values.
 
 ### C.2. Normalise codes
 
 **Problem:** your dataset contains codes or standard terms for sorting, but they've been entered inconsistently, e.g. "Hospital" and "HOspital".
 
-**Recipe:** use [[hxlnorm (command)]] to normalise both whitespace and character case for the columns affected.
+**Recipe:** use [[hxlclean (command)]] to normalise both whitespace and character case for the columns affected.
 
 For example, if your dataset has a "Cluster or sector" column (tagged #sector), you can both normalise the whitespace _and_ convert everything to uppercase, so that "&nbsp;fOod&nbsp;&nbsp;Security&nbsp;", "food security", and "FOOD Security" all end up as "food security" and sort together for analysis, graphs, etc:
 
 ```
-hxlnorm --whitespace sector --lower sector \
+hxlclean --whitespace sector --lower sector \
   <dataset-in.csv >dataset-out.csv
 ```
 
@@ -51,12 +51,12 @@ hxlnorm --whitespace sector --lower sector \
 
 **Problem:** users have entered dates inconsistently in a dataset, and they're difficult to sort or analyse.
 
-**Recipe:** use [[hxlnorm (command)]] to attempt to normalise the dates.
+**Recipe:** use [[hxlclean (command)]] to attempt to normalise the dates.
 
-_hxlnorm_ has a ``--date`` (or ``-d``) option that will **attempt** to parse dates and normalise them to the form YYYY-MM-DD:
+_hxlclean_ has a ``--date`` (or ``-d``) option that will **attempt** to parse dates and normalise them to the form YYYY-MM-DD:
 
 ```
-hxlnorm --date period_date <dataset-in.csv >dataset-out.csv
+hxlclean --date period_date <dataset-in.csv >dataset-out.csv
 ```
 
 This command will take dates like "March 31, 2015", "03-31-15", "31/03/2015", etc, and normalise them all to ISO 8601 standard format "2015-03-31."
@@ -64,25 +64,25 @@ This command will take dates like "March 31, 2015", "03-31-15", "31/03/2015", et
 Alternatively, you can use the ``--date-all`` (or ``-D``) option to normalise dates in columns under _any_ HXL hashtag ending with "_date":
 
 ```
-hxlnorm --date-all <dataset-in.csv >dataset-out.csv
+hxlclean --date-all <dataset-in.csv >dataset-out.csv
 ```
 
-**Caution:** With the ``--date`` option, you should still review the output carefully. _hxlnorm_ will attempt to use your local computer's language/locale and time to make the best guesses possible, and will fill in a missing month or year, but sometimes it simply will be unable to guess: for example, "3/4/15" might mean "2014-03-04" (4 March) or "2014-04-03" (3 April). The only way to be certain about dates is to encourage people to enter them unambiguously in the first place, and it's **strongly recommended** always to use the international standard ISO 8601 format.
+**Caution:** With the ``--date`` option, you should still review the output carefully. _hxlclean_ will attempt to use your local computer's language/locale and time to make the best guesses possible, and will fill in a missing month or year, but sometimes it simply will be unable to guess: for example, "3/4/15" might mean "2014-03-04" (4 March) or "2014-04-03" (3 April). The only way to be certain about dates is to encourage people to enter them unambiguously in the first place, and it's **strongly recommended** always to use the international standard ISO 8601 format.
 
 ## C.4. Normalise numbers
 
 **Problem:** numbers in your dataset are written inconsistently (for example, a spreadsheet might add two spurious decimal places to every number, so that there are 2500.00 people affected, or human authors might add commas, writing a million as "1,000,000").
 
-**Recipe:** use [[hxlnorm (command)]] with the ``--number`` (or ``-n``) option to simplify and standardise numbers:
+**Recipe:** use [[hxlclean (command)]] with the ``--number`` (or ``-n``) option to simplify and standardise numbers:
 
 ```
-hxlnorm --number affected_num <dataset-in.csv >dataset-out.csv
+hxlclean --number affected_num <dataset-in.csv >dataset-out.csv
 ```
 
 Alternatively, you can use the ``--number-all`` (or ``-N``) option to normalise numbers in any column under a HXL hashtag ending in "_num":
 
 ```
-hxlnorm --number-all <dataset-in.csv >dataset-out.csv
+hxlclean --number-all <dataset-in.csv >dataset-out.csv
 ```
 
 Number normalisation works as follows:

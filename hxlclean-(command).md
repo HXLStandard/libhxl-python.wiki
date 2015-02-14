@@ -1,4 +1,4 @@
-The **hxlnorm** [[command-line tool|command-line tools]] creates a normalised version of a HXL dataset:
+The **hxlclean** [[command-line tool|command-line tools]] creates a normalised version of a HXL dataset:
 
 * It removes any columns that don't have [HXL hashtags](http://hxlstandard.org/standard/dictionary/).
 * It optionally strips out all text headers before the HXL hashtags.
@@ -13,11 +13,11 @@ This command is especially useful for converting time-series or demographically-
 ## Usage
 
 ```
-usage: hxlnorm [-h] [-W] [-w tag,tag...] [-u tag,tag...] [-l tag,tag...] [-D]
-               [-d tag,tag...] [-N] [-n tag,tag...] [-r]
-               [infile] [outfile]
+usage: hxlclean [-h] [-W] [-w tag,tag...] [-u tag,tag...] [-l tag,tag...] [-D]
+                [-d tag,tag...] [-N] [-n tag,tag...] [-r]
+                [infile] [outfile]
 
-Normalize a HXL file.
+Clean data in a HXL file.
 
 positional arguments:
   infile                HXL file to read (if omitted, use standard input).
@@ -70,7 +70,7 @@ So, for example, "010000.00", "10,000", and "+10,000.00" all become "10000". "-1
 
 The ``-d`` or ``--date`` option normalises dates under specific tags, while the ``-D`` or ``--date-all`` option normalises dates under all tags ending with "_date".  The resulting date is always in the ISO 8601 format YYYY-MM-DD, e.g. "2015-03-31" for March 31, 2015.
 
-_hxlnorm_ uses the current date and computer locale to attempt to fill in missing parts of a date or to puzzle out different formats.  For example, it will expand "31 Mar" to "2015-03-31" if the cleanup is run in 2015.  In some cases, there will be ambiguity: for example, "3/31/15" is clearly meant to represent "2015-03-31", but "3/4/15" could represent either "2015-03-04" or "2015-04-03". As a result, this option should be used with care, and it is not a substitute for putting clear date information in a dataset at initial creation.
+_hxlclean_ uses the current date and computer locale to attempt to fill in missing parts of a date or to puzzle out different formats.  For example, it will expand "31 Mar" to "2015-03-31" if the cleanup is run in 2015.  In some cases, there will be ambiguity: for example, "3/31/15" is clearly meant to represent "2015-03-31", but "3/4/15" could represent either "2015-03-04" or "2015-04-03". As a result, this option should be used with care, and it is not a substitute for putting clear date information in a dataset at initial creation.
 
 ## Examples
 
@@ -120,7 +120,7 @@ Starting dataset:
 ### Example 1: default normalisation:
 
 ```
-hxlnorm my-data.csv
+hxlclean my-data.csv
 ```
 
 <table>
@@ -201,7 +201,7 @@ hxlnorm my-data.csv
 Only the original headers not involved in [compact disaggregation](http://hxlstandard.org/standard/tagging/#conventions.compact) are preserved (in this case, just "District"); the others are constructed from the tags. If you wish to omit the headers, use the ``-r`` (or ``--remove-headers``) option:
 
 ```
-hxlnorm --remove-headers my-data.csv
+hxlclean --remove-headers my-data.csv
 ```
 
 <table>

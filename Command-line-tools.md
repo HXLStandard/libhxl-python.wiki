@@ -20,7 +20,7 @@ hxlvalidate -h
 * [[hxlcount|hxlcount (command)]] &mdash; produce simple aggregate statistics from a HXL dataset.
 * [[hxlcut|hxlcut (command)]] &mdash; create a new version of a HXL dataset with some columns removed (e.g. to strip personally-identifiable information).
 * [[hxlmerge|hxlmerge (command)]] &mdash; merge fields from one HXL dataset into another one, based on common keys (like a code).
-* [[hxlnorm|hxlnorm (command)]] &mdash; create a new version of a HXL dataset which is fully normalised (untagged columns and extra headers removed, all compact-disaggegated data expanded).
+* [[hxlclean|hxlclean (command)]] &mdash; create a new version of a HXL dataset which is fully normalised (untagged columns and extra headers removed, all compact-disaggegated data expanded).
 * [[hxlrename|hxlrename (command)]] &mdash; change the tags on one or more columns in a HXL dataset.
 * [[hxlselect|hxlselect (command)]] &mdash; create a new version of a HXL dataset with some rows removed (e.g. those not matching a specific sector or organisation).
 * [[hxlsort|hxlsort (command)]] &mdash; sort a dataset based on one or more hashtagged columns.

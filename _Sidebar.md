@@ -13,7 +13,7 @@
   * [[hxlcount (command)]]
   * [[hxlcut (command)]]
   * [[hxlmerge (command)]]
-  * [[hxlnorm (command)]]
+  * [[hxlclean (command)]]
   * [[hxlrename (command)]]
   * [[hxlselect (command)]]
   * [[hxlsort (command)]]

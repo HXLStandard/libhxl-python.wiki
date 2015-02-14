@@ -46,10 +46,10 @@ $ sudo python setup.py install
 
 ## Confirm
 
-To confirm that the package is installed, run the command ``hxlnorm -h`` — you should see output like this:
+To confirm that the package is installed, run the command ``hxlclean -h`` — you should see output like this:
 
 ```
-usage: hxlnorm [-h] [-H] [infile] [outfile]
+usage: hxlclean [-h] [-H] [infile] [outfile]
 
 Normalize a HXL file.
 
