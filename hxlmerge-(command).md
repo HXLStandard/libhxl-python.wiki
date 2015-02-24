@@ -5,7 +5,7 @@ Along with [[hxlcount (command)]], this is one of the most difficult of the tool
 ## Usage
 
 ```
-usage: hxlmerge [-h] -m filename -k tag,tag... -t tag,tag... [-b]
+usage: hxlmerge [-h] -m filename -k tag,tag... -t tag,tag... [-r] [-O]
                 [infile] [outfile]
 
 Merge part of one HXL dataset into another.
@@ -23,8 +23,9 @@ optional arguments:
   -t tag,tag..., --tags tag,tag...
                         Comma-separated list of column tags to include from
                         the merge dataset.
-  -b, --before          Add new columns before existing ones rather than after
-                        them.
+  -r, --replace         Replace empty values in existing columns (when
+                        available) instead of adding new ones.
+  -O, --overwrite       Used with --replace, overwrite existing values.
 ```
 
 ## Keys
@@ -36,6 +37,14 @@ The command will take the _first_ value for each tag provided in the ``--keys`` 
 ```
 
 This would include values from the merge dataset where both the #sector and #subsector tags have the same value in the primary dataset.
+
+## Overwriting
+
+By default, this command adds _new_ columns to the right side of a dataset. There are, however, two options that allow replacing values in existing columns.
+
+By itself, the ``--replace`` (or ``-r``) option will fill in empty values, but leave non-empty values alone. For example, in a row that has a value for #adm1, nothing will happen; in a row that has a blank cell for #adm1, the command will fill in the value from the merge dataset. This is useful for a multi-stage merge (try merge dataset 1, then merge dataset 2 if nothing found, etc.).
+
+With the ``--overwrite`` (or ``-O``) option, this command will _always_ overwrite the value in an existing cell, even if the value from the merge dataset is empty.
 
 ## Examples
 
