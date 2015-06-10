@@ -1,7 +1,7 @@
-The **HXLParseException** in [[hxl.parser (module)]] is a [Python exception class](https://docs.python.org/2/tutorial/errors.html#exceptions) containing information about an encoding error in the source file/resource for a HXL dataset: both [[hxl.parser.HXLReader (class)]] and [[hxl.parser.readHXL (function)]] raise the exception if they are unable to process a HXL file:
+The **HXLParseException** in [[hxl.io (module)]] is a [Python exception class](https://docs.python.org/2/tutorial/errors.html#exceptions) containing information about an encoding error in the source file/resource for a HXL dataset: both [[hxl.io.HXLReader (class)]] and [[hxl.io.readHXL (function)]] raise the exception if they are unable to process a HXL file:
 
 ```
-from hxl.parser import HXLReader, HXLParseException
+from hxl.io import HXLReader, HXLParseException
 
 source = HXLReader(open('my-dataset.csv', 'r'))
 try:
