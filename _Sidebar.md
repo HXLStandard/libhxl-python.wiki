@@ -20,7 +20,7 @@
   * [[hxlvalidate (command)]]
 * **[[Library]]**
   * [[hxl.model (module)]]
-  * [[hxl.parser (module)]]
+  * [[hxl.io (module)]]
   * [[hxl.schema (module)]]
   * [[hxl.taxonomy (module)]]
   * [[hxl.filters (module)]]
