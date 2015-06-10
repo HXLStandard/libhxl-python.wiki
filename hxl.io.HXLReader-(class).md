@@ -1,14 +1,14 @@
-The **HXLReader** class in [[hxl.parser (module)]] parses HXL data from a file or file-like source (e.g. a web resource) and then allows the caller to iterate through a list of [[HXLRow|hxl.model.HXLRow (class)]] objects:
+The **HXLReader** class in [[hxl.io (module)]] parses HXL data from a file or file-like source (e.g. a web resource) and then allows the caller to iterate through a list of [[HXLRow|hxl.model.HXLRow (class)]] objects:
 
 ```
-from hxl.parser import HXLReader
+from hxl.io import HXLReader
 
 source = HXLReader(open('my-dataset.csv', 'r'))
 for row in source:
     do_something(row)
 ```
 
-As a [[HXLDataProvider|hxl.model.HXLDataProvider (class)]], _HXLReader_ offers a very memory-efficient way to process HXL data. Even if a dataset contains tens or hundreds of thousands of rows, the class holds only one row in memory at a time. If you need to read an entire HXL dataset into memory at once, use [[hxl.parser.readHXL (function)]] instead.
+As a [[HXLDataProvider|hxl.model.HXLDataProvider (class)]], _HXLReader_ offers a very memory-efficient way to process HXL data. Even if a dataset contains tens or hundreds of thousands of rows, the class holds only one row in memory at a time. If you need to read an entire HXL dataset into memory at once, use [[hxl.io.readHXL (function)]] instead.
 
 ## Properties
 
