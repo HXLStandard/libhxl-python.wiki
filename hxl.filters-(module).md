@@ -1,4 +1,18 @@
-This module contains a collection of composable **filter classes** for cleaning, transforming, and validating HXL-encoded datasets.
+The **hxl.filters** module contains a collection of composable filter classes for transforming a stream of HXL data.  Normally, there is no need to invoke these classes directly; instead, you use the helper methods from the _hxl.model.Dataset_ class, which the _hxl.hxl()_ function returns.  The following are exactly equivalent.
+
+Short version:
+
+```
+source = hxl.hxl('http://example.org/data.csv').with_rows('adm1=Coastal').without_columns('contact+email')
+```
+
+Long version:
+
+```
+source = HXLReader(make_input('http://example.org/data.csv'))
+source = RowFilter(source, 'adm1=Coastal')
+source = ColumnFilter(source, 'contact+email', True)
+```
 
 ## Submodules
 
