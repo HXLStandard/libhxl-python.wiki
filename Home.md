@@ -3,7 +3,7 @@
 * [[Installation]]
 * [[HXL cookbook]]
 * [[Command-line tools]]
-* [[Library]]
+* [[For coders]]
 * [[HXL schemas]]
 
 
