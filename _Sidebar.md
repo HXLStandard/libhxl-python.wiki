@@ -18,7 +18,7 @@
   * [[hxlselect (command)]]
   * [[hxlsort (command)]]
   * [[hxlvalidate (command)]]
-* **[[Library]]**
+* **[[For coders]]**
   * [[hxl.model (module)]]
   * [[hxl.io (module)]]
   * [[hxl.schema (module)]]
