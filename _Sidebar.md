@@ -15,6 +15,7 @@
 * **[[For coders]]**
   * [[Quick start]]
 * **Special topics**
+  * [[Tag patterns]]
   * [[HXL schemas]]
   * [[Text replacement maps]]
   * [[Row queries]]
