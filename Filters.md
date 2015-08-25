@@ -31,4 +31,6 @@ source = hxl.data(url) \
     .rename_columns('meta+count:output+activities')
 ```
 
+### Online filters
+
 The [HXL Proxy](http://proxy.hxlstandard.org) is a web application that lets you define these filter chains in your browser, then apply them to any online HXL dataset.
