@@ -11,7 +11,7 @@ The most-common way of working with HXL-tagged datasets in libhxl is through the
 * [[Rename columns filter]]
 * [[Replace data filter]]
 * [[Select rows filter]]
-* [[Sort filter]]
+* [[Sort rows filter]]
 
 ## Filter chains
 
