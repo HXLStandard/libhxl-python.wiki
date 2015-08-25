@@ -1,16 +1,16 @@
 [[Home]]
 * **For everyone**
   * [[Installation]]
-  * [[Filters]]
   * [[Command-line tools]]
 * **For coders**
   * [[Quick start]]
   * [API docs](http://hxlstandard.github.io/libhxl-python/)
-* **Background stuff**
+* **Building blocks**
   * [[Tag patterns]]
   * [[HXL schemas]]
   * [[Replacement maps]]
   * [[Queries]]
+  * [[Filters]]
 * **[[HXL cookbook]]**
   * [[Cleanup recipes]]
   * [[Privacy recipes]]
