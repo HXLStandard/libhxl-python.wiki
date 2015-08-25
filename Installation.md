@@ -33,12 +33,12 @@ If necessary, unzip the package (you don't need to do that with the _git_ approa
 If you are using a Unix-type system (such as MacOS or Linux), change to the directory containing the code, and run the following command:
 
 ```
-sh run-tests.sh
+python setup.py test
 ```
 
 ## Build and install
 
-The script ``setup.py`` will install [[libhxl-python|Home]] on your system. You may need administrative permissions to run it on your system.  In Ubuntu Linux (and possibly other Unix-type operating systems), the following command will install the package:
+The script ``setup.py`` will install [[libhxl-python|Home]] on your system. You may need administrative permissions to run it on your system.  In Ubuntu Linux (and possibly other Unix-type operating systems), the following command will install the package ("sudo" is required only for system-wide installation; if you're installing into a Python virtual environment, you can usually omit it):
 
 ```
 $ sudo python setup.py install
@@ -46,20 +46,27 @@ $ sudo python setup.py install
 
 ## Confirm
 
-To confirm that the package is installed, run the command ``hxlclean -h`` — you should see output like this:
+To confirm that the package is installed, run the command ``hxlcount -h`` — you should see output like this:
 
 ```
-usage: hxlclean [-h] [-H] [infile] [outfile]
+usage: hxlcount [-h] [--sheet [number]] [--strip-tags] [-t tag,tag...]
+                [-a tag]
+                [infile] [outfile]
 
-Normalize a HXL file.
+Generate aggregate counts for a HXL dataset
 
 positional arguments:
-  infile         HXL file to read (if omitted, use standard input).
-  outfile        HXL file to write (if omitted, use standard output).
+  infile                HXL file to read (if omitted, use standard input).
+  outfile               HXL file to write (if omitted, use standard output).
 
 optional arguments:
-  -h, --help     show this help message and exit
-  -H, --headers  Preserve text header row above HXL hashtags
+  -h, --help            show this help message and exit
+  --sheet [number]      Select sheet from a workbook (1 is first sheet)
+  --strip-tags          Strip HXL tags from the CSV output
+  -t tag,tag..., --tags tag,tag...
+                        Comma-separated list of column tags to count.
+  -a tag, --aggregate tag
+                        Hashtag to aggregate.
 ```
 
 You are now ready to us the HXL [[command-line tools]] on your system.
