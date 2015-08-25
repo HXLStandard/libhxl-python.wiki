@@ -18,7 +18,9 @@ The most-common way of working with HXL-tagged datasets in libhxl is through the
 Filters often work in chains.  For example, the following command-line sequence selects rows where ``#org`` is "Red Cross", counts the number of rows for each ``#adm1``, then renames the generic ``#meta+count`` column to ``#output+activities`` (assuming that each row represents an activity):
 
 ```
-hxlselect -q 'org=Red Cross' | hxlcount -t adm1 | hxlrename -r 'meta+count:output+activities'
+hxlselect -q 'org=Red Cross' \
+  | hxlcount -t adm1 \
+  | hxlrename -r 'meta+count:output+activities'
 ```
 
 Here is the same sequence inside a Python program:
