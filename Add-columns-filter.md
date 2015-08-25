@@ -1,38 +1,18 @@
-The **hxladd** [[command-line tool|command-line tools]] creates a new HXL dataset that adds columns with constant values before or after existing columns. 
+This [[HXL filter|Filters]] adds new columns to a dataset, with a fixed value for each row.
 
-For example, if you collect a dataset where every row applies to Kenya, you probably won't add a #country column and enter "Kenya" in every row under it; however, when you exchange that dataset with others, they may need to know the country. _hxladd_ can add the column as part of your export process to make your data more interoperable.
+For example, if you collect a 500-row dataset where every row applies to Kenya, you probably won't add a ``#country`` column and type "Kenya" in 500 times under it; however, when you exchange that dataset with others, they may need that information, since they may be working with datasets from several countries.  Other fixed values &mdash; like the date or the reporting organisation &mdash; are also good candidates for this filter.
 
-To use this filter in Python program, see [[hxl.filters.add (module)]].
+## Options
 
-## Usage
+The filter takes one or more _new-columns specifications._  The specification can be as simple as a regular HXL tag spec (with or without the leading ``#``) followed by ``=`` and a value, like ``#org+reporting=CRS`` or ``date=2015-10-01``.  You can also include a new text header by placing it before the ``#``; for example, this specification adds the tag ``#country`` and the text header "Country name": ``Country name#country=Kenya``
 
-```
-usage: hxladd [-h] -v [[Text header]#]<tag>=<value> [-b] [infile] [outfile]
-
-Add new columns with constant values to a HXL dataset.
-
-positional arguments:
-  infile                HXL file to read (if omitted, use standard input).
-  outfile               HXL file to write (if omitted, use standard output).
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -v [[Text header]#]<tag>=<value>, --value [[Text header]#]<tag>=<value>
-                        Constant value to add to each row
-  -b, --before          Add new columns before existing ones rather than after
-                        them.
-```
+The filter also allows you to specify whether new columns should appear after existing columns (the default) or before them.
 
 ## Examples
 
-Add the #report_date "2015-03-31" to the beginning of every row in a dataset:
+**Goal:** add the date "2015-03-31" to the beginning of every row in a dataset.  Use the new-column specification ``date=2015-03-31`` and set the flag to place the column before existing ones.
 
-```
-hxladd --before --values report_date=2015-03-31 \
-  <dataset-in.csv >dataset-out.csv
-```
-
-Before:
+Original dataset:
 
 <table>
   <thead>
@@ -66,12 +46,12 @@ Before:
   </tbody>
 </table>
 
-After: 
+Filtered dataset: 
 
 <table>
   <thead>
     <tr>
-      <th>#report_date</th>
+      <th>#date</th>
       <th>#org</th>
       <th>#sector</th>
       <th>#adm1</th>
@@ -105,53 +85,33 @@ After:
   </tbody>
 </table>
 
-You can also optionally include a text header to show above the new tag:
+## Usage
+
+### From the command line
+
+From the command line, use the _hxladd_ program (``hxladd -h`` for help):
 
 ```
-hxladd --before --values "Report Date#report_date=2015-03-31" \
-  <dataset-in.csv >dataset-out.csv
+hxladd -b -s 'date=2015-03-31'
 ```
 
-<table>
-  <thead>
-    <tr>
-      <th>Report Date</th>
-      <th></th>
-      <th></th>
-      <th></th>
-    </tr>
-    <tr>
-      <th>#report_date</th>
-      <th>#org</th>
-      <th>#sector</th>
-      <th>#adm1</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>2015-03-31</td>
-      <td>Org A</td>
-      <td>WASH</td>
-      <td>Coast District</td>
-    </tr>
-    <tr>
-      <td>2015-03-31</td>
-      <td>Org B</td>
-      <td>Health</td>
-      <td>Mountain District</td>
-    </tr>
-    <tr>
-      <td>2015-03-31</td>
-      <td>Org C</td>
-      <td>Education</td>
-      <td>Plains District</td>
-    </tr>
-    <tr>
-      <td>2015-03-31</td>
-      <td>Org D</td>
-      <td>WASH</td>
-      <td>Coast District</td>
-    </tr>
-  </tbody>
-</table>
+### From a Python program
+
+Inside a Python program, use the _[add_columns](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#add_columns)_ method:
+
+```
+hxl.data(url).add_columns('date=2015-03-31', before=True)
+```
+
+You can also include a list of new-column specifications:
+
+```
+hxl.data(url).add_columns(['date=2015-03-31', 'country=Kenya'], before=True)
+```
+
+### From the HXL Proxy
+
+From the [HXL Proxy](http://proxy.hxlstandard.org), choose the "Add columns" filter type.  You will enter only a single new column in each instance, with separate fields for the new tag, value, and header (and a checkbox to place the new column at the front).
+
+![Add column dialog from HXL Proxy.](http://www.clipular.com/c/5666736182394880.png?k=TBMDYoJUPy3nFMRDcwRkylV6vOw)
 
