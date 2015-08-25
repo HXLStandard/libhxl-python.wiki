@@ -19,9 +19,5 @@
   * [[hxlsort (command)]]
   * [[hxlvalidate (command)]]
 * **[[For coders]]**
-  * [[hxl.model (module)]]
-  * [[hxl.io (module)]]
-  * [[hxl.schema (module)]]
-  * [[hxl.taxonomy (module)]]
-  * [[hxl.filters (module)]]
+  * [[Quick start]]
 * [[HXL schemas]]
