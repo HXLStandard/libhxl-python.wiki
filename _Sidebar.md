@@ -1,11 +1,5 @@
 [[Home]]
 * [[Installation]]
-* **[[HXL cookbook]]**
-  * [[Cleanup recipes]]
-  * [[Privacy recipes]]
-  * [[Reporting recipes]]
-  * [[Quality-assurance recipes]]
-  * [[Interoperability recipes]]
 * **[[Command-line tools]]**
   * [[hxl2geojson (command)]]
   * [[hxladd (command)]]
@@ -20,4 +14,13 @@
   * [[hxlvalidate (command)]]
 * **[[For coders]]**
   * [[Quick start]]
-* [[HXL schemas]]
+* **Special topics**
+  * [[HXL schemas]]
+  * [[Text replacement maps]]
+  * [[Row queries]]
+* **[[HXL cookbook]]**
+  * [[Cleanup recipes]]
+  * [[Privacy recipes]]
+  * [[Reporting recipes]]
+  * [[Quality-assurance recipes]]
+  * [[Interoperability recipes]]
