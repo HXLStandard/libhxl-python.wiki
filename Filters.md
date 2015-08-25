@@ -1,4 +1,4 @@
-The most-common way of working with HXL-tagged datasets in libhxl is through the use of **filters.**  A filter is a mini-program that performs a single operation on incoming HXL data, then passes it on, possibly to other filters.  HXL supports the following filters:
+The most-common way of working with HXL-tagged datasets in libhxl is through the use of **filters.**  A filter is a mini-program that performs a single operation on incoming HXL data, then passes it on, possibly to other filters.  libhxl supports the following filters:
 
 * [[Add columns filter]]
 * [[Append datasets filter]]
