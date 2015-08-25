@@ -37,15 +37,24 @@ The most-interesting thing to do with HXL data, however, is to transform it.  Th
 
 ```
 import hxl
-source = hxl.data('http://example.org/hxl-data.csv').with_rows('org=UNICEF')
+url = 'http://example.org/hxl-data.csv'
+source = hxl.data(url).with_rows('org=UNICEF')
 ```
 
 This example produces a new dataset counting the number of rows for each unique combination of ``#sector`` and ``#adm1``:
 
 ```
 import hxl
-source = hxl.data('http://example.org/hxl-data.csv').count(['sector', 'adm1'])
+url = 'http://example.org/hxl-data.csv'
+source = hxl.data(url).count(['sector', 'adm1'])
 ```
 
+You can string multiple filters together to create complex transformations:
+
+```
+import hxl
+url = 'http://example.org/hxl-data.csv'
+source = hxl.data(url).with_rows('org=UNICEF').count('adm1').sort()
+```
 
 
