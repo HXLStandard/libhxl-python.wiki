@@ -12,8 +12,9 @@
   * [[hxlselect (command)]]
   * [[hxlsort (command)]]
   * [[hxlvalidate (command)]]
-* **[[For coders]]**
+* **For coders**
   * [[Quick start]]
+  * [API docs](http://hxlstandard.github.io/libhxl-python/)
 * **Special topics**
   * [[Tag patterns]]
   * [[HXL schemas]]
