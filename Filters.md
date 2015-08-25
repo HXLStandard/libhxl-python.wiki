@@ -26,7 +26,9 @@ hxlselect -q 'org=Red Cross' \
 Here is the same sequence inside a Python program:
 
 ```
-source = hxl.data(url).count('adm1').rename_columns('meta+count:output+activities')
+source = hxl.data(url) \
+    .count('adm1') \
+    .rename_columns('meta+count:output+activities')
 ```
 
 The [HXL Proxy](http://proxy.hxlstandard.org) is a web application that lets you define these filter chains in your browser, then apply them to any online HXL dataset.
