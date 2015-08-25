@@ -99,8 +99,8 @@ Note the following for regular expressions:
 
 ## Summary of special tags
 
-* ```#x_pattern``` &mdash; the literal text or regular expression to replace
-* ```#x_substitution``` &mdash; the replacement text.
-* ```#x_tag``` &mdash; one or more HXL [[tag patterns]] to select the columns where replacement will take place (if not provided, replace text in all columns).
-* ```#x_regex``` &mdash; if _truthy_ (e.g. ``1`` or ``True``), then ``#x_pattern`` is a [regular expression](https://docs.python.org/2/howto/regex.html), and ``#x_substitution`` can make references to matching groups in the regular expression (e.g. ``\3``).
+* **```#x_pattern```** &mdash; the literal text or regular expression to replace
+* **```#x_substitution```** &mdash; the replacement text.
+* **```#x_tag```** &mdash; one or more HXL [[tag patterns]] to select the columns where replacement will take place (if not provided, replace text in all columns).
+* **```#x_regex```** &mdash; if _truthy_ (e.g. ``1`` or ``True``), then ``#x_pattern`` is a [regular expression](https://docs.python.org/2/howto/regex.html), and ``#x_substitution`` can make references to matching groups in the regular expression (e.g. ``\3``).
 
