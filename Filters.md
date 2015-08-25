@@ -4,14 +4,14 @@ The most-common way of working with HXL-tagged datasets in libhxl is through the
 * [[Append datasets filter]]
 * [[Bounds check filter]]
 * [[Clean data filter]]
-* [[Count filter]]
+* [[Count rows filter]]
 * [[Cut columns filter]]
 * [[Deduplicate filter]]
 * [[Merge values filter]]
 * [[Rename columns filter]]
 * [[Replace data filter]]
 * [[Select rows filter]]
-* [[Sort filter]]
+* [[Sort rows filter]]
 
 ## Filter chains
 
