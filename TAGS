@@ -1,0 +1,188 @@
+
+HXL schemas.md,195
+The [[hxlvalidate|hxlvalidate (command)]] command-line tool validates a HXL dataset against a simple,1,0
+The schema is itself a HXL dataset,5,191
+    <td>(Required) The name of the tag,10,293
+
+hxladd-(command).md,19
+For example,3,157
+
+hxl.filters-(module).md,2083
+The **hxl.filters** module contains a collection of composable filter classes for transforming a stream of HXL data.  Normally, there is no need to invoke these classes directly; instead,1,0
+The **hxl.filters** module contains a collection of composable filter classes for transforming a stream of HXL data.  Normally, there is no need to invoke these classes directly; instead, you use the helper methods from the _hxl.model.Dataset_ class, which the _hxl.hxl(hxl1,0
+* [[hxl.filters.count (module)]] &mdash; aggregate a HXL dataset to produce higher-level statistics,22,970
+* [[hxl.filters.count (module)]] &mdash; aggregate a HXL dataset to produce higher-level statistics, including counts,22,970
+* [[hxl.filters.count (module)]] &mdash; aggregate a HXL dataset to produce higher-level statistics, including counts, sums,22,970
+* [[hxl.filters.count (module)]] &mdash; aggregate a HXL dataset to produce higher-level statistics, including counts, sums, averages,22,970
+* [[hxl.filters.cut (module)]] &mdash;mdash23,1133
+* [[hxl.filters.cut (module)]] &mdash; selectively remove columns from a HXL dataset,23,1133
+* [[hxl.filters.merge (module)]] &mdash; look up information in one HXL dataset and add it to another,24,1293
+* [[hxl.filters.clean (module)]] &mdash;mdash25,1415
+* [[hxl.filters.clean (module)]] &mdash; normalise the contents of a HXL dataset,25,1415
+* [[hxl.filters.clean (module)]] &mdash; normalise the contents of a HXL dataset, optionally changing whitespace,25,1415
+* [[hxl.filters.clean (module)]] &mdash; normalise the contents of a HXL dataset, optionally changing whitespace, character case,25,1415
+* [[hxl.filters.rename (module)]] &mdash;mdash26,1550
+* [[hxl.filters.select (module)]] &mdash;mdash27,1641
+* [[hxl.filters.select (module)]] &mdash; selectively remove rows from a HXL dataset,27,1641
+* [[hxl.filters.validate (module)]] &mdash;mdash29,1887
+The following submodules contain classes that are **sinks:** they can consume data from a HXL filter pipeline,31,2053
+* [[hxl.filters.2geojson (module)]] &mdash;mdash33,2207
+
+hxl.io.writeHXL-(function).md,580
+The **writeHXL** function in [[hxl.io (module)]] writes HXL data from any [[HXLDataProvider|hxl.model.HXLDataProvider (class)]] &mdash;mdash1,0
+The **writeHXL** function in [[hxl.io (module)]] writes HXL data from any [[HXLDataProvider|hxl.model.HXLDataProvider (class)]] &mdash; such as a 1,0
+The **writeHXL** function in [[hxl.io (module)]] writes HXL data from any [[HXLDataProvider|hxl.model.HXLDataProvider (class)]] &mdash; such as a [[HXLDataset|hxl.model.HXLDataset (class)]], [[HXLReader|hxl.io.HXLReader (class)]] or [[filter|hxl.filters (module)]] &mdash;mdash1,0
+
+For-coders.md,38
+The **HXL Python library*library1,0
+
+Interoperability-recipes.md,128
+These recipes are part of the [[HXL cookbook]]. Each recipe describes a general problem related to **data interoperability,1,0
+
+hxl.model-(module).md,280
+    <td>Definition of a column in a HXL dataset,14,653
+    <td>Definition of a column in a HXL dataset, including the HXL tag,14,653
+    <td>Definition of a column in a HXL dataset, including the HXL tag, the language code,14,653
+    <td>A row of data in a HXL dataset,18,875
+
+Command-line-tools.md,1179
+When you install 1,0
+When you install [[libhxl-python|Home]], the following commands are available from your regular command line (e.g. the Linux shell prompt). Most of the commands accept HXL datasets on standard input and write them to standard output,1,0
+When you install [[libhxl-python|Home]], the following commands are available from your regular command line (e.g. the Linux shell prompt). Most of the commands accept HXL datasets on standard input and write them to standard output, so you can combine them in a processing pipeline,1,0
+    hxlselect -q adm1=3,296
+* [[hxladd|hxladd (command)]] &mdash;mdash18,1218
+* [[hxlbounds|hxlbounds (command)]] &mdash;mdash19,1384
+* [[hxlclean|hxlclean (command)]] &mdash;mdash20,1545
+* [[hxlcount|hxlcount (command)]] &mdash;mdash21,1737
+* [[hxlcut|hxlcut (command)]] &mdash;mdash22,1835
+* [[hxlmerge|hxlmerge (command)]] &mdash;mdash23,1990
+* [[hxlmerge|hxlmerge (command)]] &mdash; merge fields from one HXL dataset into another one,23,1990
+* [[hxlrename|hxlrename (command)]] &mdash;mdash24,2120
+* [[hxlselect|hxlselect (command)]] &mdash;mdash25,2221
+* [[hxlsort|hxlsort (command)]] &mdash;mdash26,2387
+
+hxlbounds-(command).md,53
+There are many tools to convert other formats 3,337
+
+hxl.schema.readHXLSchema-(function).md,140
+The **readHXLSchema** function in [[hxl.schema (module)]] reads a [[HXLSchema|hxl.schema.HXLSchema (class)]] object into memory from a 1,0
+
+hxl.io.HXLReader-(class).md,100
+The **HXLReader** class in [[hxl.io (module)]] parses HXL data from a file or file-like source 1,0
+
+Reporting-recipes.md,121
+These recipes are part of the [[HXL cookbook]]. Each recipe describes a general problem related to **data reporting,1,0
+
+hxl.filters.cut-(module).md,191
+This module includes **HXLCutFilter,HXLCutFilter1,0
+The class reads input from a HXL data source,3,96
+The class reads input from a HXL data source, and then removes selected columns,3,96
+
+hxl.filters.filter-(module).md,194
+This module includes **HXLSelectFilter,HXLSelectFilter1,0
+The class reads input from a HXL data source,3,99
+The class reads input from a HXL data source, and then removes selected rows,3,99
+
+Installation.md,43
+If you already have Python 2.7+ and 3,183
+
+hxl.model.HXLRow-(class).md,88
+The **HXLRow** class in [[hxl.model (module)]] represents a single row of HXL data,1,0
+
+hxlrename-(command).md,15
+  -h,h21,599
+
+hxlsort-(command).md,303
+The **hxlsort** [[command-line tool|command-line tools]] creates a new sorted copy of a HXL dataset,1,0
+The **hxlsort** [[command-line tool|command-line tools]] creates a new sorted copy of a HXL dataset, optionally using specific hashtagged columns as keys. If you do not provide a ``--tags`tags1,0
+
+hxl.io-(module).md,552
+In some cases, however &mdash; such as sorting,34,1538
+In some cases, however &mdash; such as sorting, or when you need the whole dataset in memory for lookups &mdash; you can read an entire [[HXLDataset|hxl.model.HXLDataset (class)]] into memory at once. In general,34,1538
+In some cases, however &mdash; such as sorting, or when you need the whole dataset in memory for lookups &mdash; you can read an entire [[HXLDataset|hxl.model.HXLDataset (class)]] into memory at once. In general, you should do this only with relative-small datasets 34,1538
+
+hxlselect (command).md,387
+The **hxlselect** [[command-line tool|command line tools]] creates a new copy of a HXL dataset including only the rows that match certain criteria.  You can use this tool to create 1,0
+For example,5,542
+For example, to create a GeoJSON map layer of only rows related to the WASH sector,5,542
+hxlselect --query sector=8,659
+    <th><code>&lt;lt54,2102
+    <th><code>&gt;gt62,2430
+
+hxl.filters.merge-(module).md,109
+This module includes **HXLMergeFilter,HXLMergeFilter1,0
+The class reads input from a HXL data source,3,98
+
+HXL-cookbook.md,276
+This section contains a series of [[libhxl-python|Home]] **recipes** &mdash;mdash1,0
+* [[Privacy recipes]] &mdash;mdash6,623
+* [[Reporting recipes]] &mdash;mdash7,731
+* [[Quality-assurance recipes]] &mdash;mdash8,830
+* [[Interoperability recipes]] &mdash;mdash9,918
+
+hxl.io.readHXL-(function).md,15
+dataset 6,194
+
+Quality-assurance-recipes.md,127
+These recipes are part of the [[HXL cookbook]]. Each recipe describes a general problem related to **data quality control,1,0
+
+hxl.model.HXLDataset-(class).md,498
+The **HXLDataset** class in [[hxl.model (module)]] represents an in-memory HXL dataset. Normally,1,0
+The **HXLDataset** class in [[hxl.model (module)]] represents an in-memory HXL dataset. Normally, it is more efficient to process a HXL dataset row by row using 1,0
+The **HXLDataset** class in [[hxl.model (module)]] represents an in-memory HXL dataset. Normally, it is more efficient to process a HXL dataset row by row using [[HXLParser|hxl.parser.HXLReader (class)]], but some operations 1,0
+
+Privacy-recipes.md,119
+These recipes are part of the [[HXL cookbook]]. Each recipe describes a general problem related to **data privacy,1,0
+
+hxlmerge-(command).md,1535
+The **hxlmerge** [[command-line tool|command-line tools]] creates a new HXL dataset that combines two other datasets. It starts with a _primary_ dataset,1,0
+The **hxlmerge** [[command-line tool|command-line tools]] creates a new HXL dataset that combines two other datasets. It starts with a _primary_ dataset, then adds fields from another based on shared keys.  For example,1,0
+The **hxlmerge** [[command-line tool|command-line tools]] creates a new HXL dataset that combines two other datasets. It starts with a _primary_ dataset, then adds fields from another based on shared keys.  For example, you could extract the #adm1 field from a second dataset listing administrative subdivisions,1,0
+The **hxlmerge** [[command-line tool|command-line tools]] creates a new HXL dataset that combines two other datasets. It starts with a _primary_ dataset, then adds fields from another based on shared keys.  For example, you could extract the #adm1 field from a second dataset listing administrative subdivisions, and add it the a 3W dataset,1,0
+Along with 3,387
+Along with [[hxlcount (command)]], this is one of the most difficult of the tools to learn,3,387
+Along with [[hxlcount (command)]], this is one of the most difficult of the tools to learn, but also one of the most powerful,3,387
+usage: hxlmerge [-h] -m filename -k tag,8,580
+usage: hxlmerge [-h] -m filename -k tag,tag... -t tag,8,580
+  -h,h18,927
+  -m filename,19,983
+  -k tag,21,1092
+  -k tag,tag..., --keys tag,21,1092
+                        HXL tag(22,1127
+
+hxlcut-(command).md,231
+The **hxlcut** [[command-line tool|command-line tools]] creates a new copy of a HXL dataset with some of the columns removed. You can use this tool in an batch script to remove columns with personally-identifiable information 1,0
+
+hxl.filters.count-(module).md,131
+This module includes **HXLCountFilter,HXLCountFilter1,0
+The class reads input from a HXL data source,3,98
+# define the 37,1640
+
+hxl.model.HXLColumn-(class).md,534
+The **HXLColumn** class in [[hxl.model (module)]] represents the definition of a column in a HXL dataset,1,0
+The **HXLColumn** class in [[hxl.model (module)]] represents the definition of a column in a HXL dataset, including the HXL tag,1,0
+The **HXLColumn** class in [[hxl.model (module)]] represents the definition of a column in a HXL dataset, including the HXL tag, the language code,1,0
+The usual way to get information about a HXL column is through the _columns_ property of [[HXLRow|hxl.model.HXLRow (class)]] or any 3,211
+
+Cleanup-recipes.md,119
+These recipes are part of the [[HXL cookbook]]. Each recipe describes a general problem related to **data cleanup,1,0
+
+hxlvalidate-(command).md,0
+
+hxlcount-(command).md,0
+
+_Footer.md,0
+
+hxl.model.HXLDataProvider-(class).md,0
+
+hxl.schema-(module).md,0
+
+hxl2geojson-(command).md,0
+
+hxl.io.HXLParseException-(class).md,0
+
+_Sidebar.md,0
+
+Home.md,0
+
+hxlclean-(command).md,0
