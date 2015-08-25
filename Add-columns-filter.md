@@ -1,4 +1,4 @@
-This [[HXL filter|Filters]] adds new columns to a dataset, with a fixed value for each row.
+This [[filter|Filters]] adds new columns to a dataset, with a fixed value for each row.
 
 For example, if you collect a 500-row dataset where every row applies to Kenya, you probably won't add a ``#country`` column and type "Kenya" in 500 times under it; however, when you exchange that dataset with others, they may need that information, since they may be working with datasets from several countries.  Other fixed values &mdash; like the date or the reporting organisation &mdash; are also good candidates for this filter.
 
