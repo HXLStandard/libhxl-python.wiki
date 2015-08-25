@@ -2,7 +2,6 @@ The most-common way of working with HXL-tagged datasets in libhxl is through the
 
 * [[Add columns filter]]
 * [[Append datasets filter]]
-* [[Bounds check filter]]
 * [[Clean data filter]]
 * [[Count rows filter]]
 * [[Cut columns filter]]
