@@ -1,19 +1,5 @@
 The _hxlreplace_ command-line script and the _replace_text()_ filter can both use **replacement maps** to automate large numbers of changes to a dataset.
 
-Command-line usage:
-
-```
-$ hxlreplace -m replacement-map.csv original-data.csv
-```
-
-Python usage:
-
-```
-import hxl
-map = hxl.data('replacement-map.csv', True)
-source = hxl.data('original-data.csv', True).replace_data_map(map)
-```
-
 ## Basic replacement maps
 
 A simple replacement map looks like this:
