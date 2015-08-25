@@ -1,8 +1,7 @@
 [[Home]]
 * **[[Installation]]**
-* **[[Command-line tools]]**
 * **For users**
-  * [[Command-line scripts]]
+  * [[Command-line tools]]
 * **For coders**
   * [[Quick start]]
   * [API docs](http://hxlstandard.github.io/libhxl-python/)
