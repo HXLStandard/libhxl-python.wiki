@@ -5,7 +5,7 @@ The most-common way of working with HXL-tagged datasets in libhxl is through the
 * [[Clean data filter]]
 * [[Count rows filter]]
 * [[Cut columns filter]]
-* [[Deduplicate filter]]
+* [[Deduplicate rows filter]]
 * [[Merge values filter]]
 * [[Rename columns filter]]
 * [[Replace data filter]]
