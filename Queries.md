@@ -51,12 +51,12 @@ The following operators are available:
     <tr>
       <td><b><code>~</code></b></td>
       <td>The content of the column matches the regular expression provided.</td>
-      <td></td>
+      <td>activity.name~vaccination</td>
     </tr>
     <tr>
       <td><b><code>!~</code></b></td>
       <td>The content of the column does <em>not</em> match the regular expression provided.</td>
-      <td></td>
+      <td>status!~(planned|completed)</td>
     </tr>
   </tbody>
 </table>
