@@ -17,8 +17,8 @@
 * **Special topics**
   * [[Tag patterns]]
   * [[HXL schemas]]
-  * [[Text replacement maps]]
-  * [[Row queries]]
+  * [[Replacement maps]]
+  * [[Queries]]
 * **[[HXL cookbook]]**
   * [[Cleanup recipes]]
   * [[Privacy recipes]]
