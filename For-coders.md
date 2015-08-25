@@ -9,7 +9,7 @@ import hxl
 source = hxl.data('http://example.org/hxl-data.csv')
 ```
 
-If you want to load from a local file (rather than a URL), you can do that as well, but you have to supply a second argument to tell the _hxl_ function that it's OK to load from local files (this is a safeguard to avoid accidentally letting the library read sensitive local files in a web application):
+If you want to load from a local file (rather than a URL), you can do that as well, but you have to supply a second argument to tell the _hxl.data_ function that it's OK to load from local files (this is a safeguard to avoid accidentally letting the library read sensitive local files in a web application):
 
 ```
 import hxl
