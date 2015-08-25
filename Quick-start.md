@@ -29,7 +29,7 @@ with open('new-hxl-data.csv', 'w') as output:
     hxl.write_hxl(output, source)
 ```
 
-The most-interesting thing to do with HXL data, however, is to transform it.  This example produces a new HXL dataset including only the rows from the original where ``#org`` is "UNICEF":
+The most-interesting thing to do with HXL data, however, is to transform it.  This example produces a new HXL dataset including only the rows from the original where ``#org`` is "UNICEF" (see [[Queries]]):
 
 ```
 import hxl
