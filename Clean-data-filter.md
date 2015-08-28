@@ -95,3 +95,8 @@ You can also include lists of tag patterns:
 hxl.data(url).clean_data(whitespace=['status', 'sector'], upper='status')
 ```
 
+## HXL Proxy
+
+From the [HXL Proxy](http://proxy.hxlstandard.org), choose the "Clean data" filter type.  Note that the proxy does not have an option to apply the filters to all values; you must always specify lists of tag patterns:
+
+![Clean data filter form in the HXL Proxy.](http://www.clipular.com/c/6671666993168384.png?k=SOVwGGSSjGf2o1ntpyqQGmRauRM)
