@@ -1,0 +1,76 @@
+This [[filter|Filters]] performs various operations to clean individual values in a HXL dataset:
+
+* Normalise **whitespace** &mdash; remove leading and trailing space, and collapse all internal whitespace (including tabs and newlines) to a single space character, so that <code>"&nbsp;Shelter&nbsp;&nbsp;kits"</code>, <code>"Shelter&nbsp;kits&nbsp;&nbsp;"</code> and <code>"&nbsp;&nbsp;&nbsp;Shelter&nbsp;&nbsp;&nbsp;kits&nbsp;"</code> all become <code>"Shelter&nbsp;kits"</code>.
+* Normalise **character case** &mdash; convert values to upper or lower case, so that <code>"wash"</code>, <code>"Wash"</code>, and <code>"WaSh"</code> all become <code>"WASH"</code> (or <code>"wash"</code>).
+* Normalise **numbers** &mdash; convert numbers to standard computer format, so that <code>"2,000.00"</code> and <code>"2 000,00"</code> both become <code>"2000.00"</code>.
+* Normalise **dates** &mdash; attempt to parse and convert dates in different formats to the ISO 8601 date standard, so that <code>"20 May, 2015"</code>, <code>"5/20/15"</code>, and <code>"20-5-2015"</code> all become <code>"2015-05-20"</code>. (Note that dates are sometimes ambiguous, as in 3/4/15 &mdash; 3 April 2015 or 4 March 2015 &mdash;, so it's important to review the output of this function.)
+
+## Options
+
+For each of the four cleanups &mdash; whitespace, character case, numbers, and dates &mdash; you can specify whether it applies to all columns, or only to columns that match specific tag patterns (like <code>#output+num</code> or <code>#date</code>).  If you do not specify patterns, the filter will attempt to apply the cleanups to all values in the dataset.
+
+## Example
+
+**Goal:** in the <code>#status</code> column, standardise all whitespace and convert values to uppercase.
+
+Original dataset:
+
+<table>
+  <thead>
+    <tr>
+      <th>#org</th>
+      <th>#adm1</th>
+      <th>#status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>UNICEF</td>
+      <td>Coast</td>
+      <td>in Progress</td>
+    </tr>
+    <tr>
+      <td>Red Cross</td>
+      <td>Coast</td>
+      <td>&nbsp;&nbsp;IN&nbsp;&nbsp;PRoGRESS</td>
+    </tr>
+    <tr>
+      <td>WHO</td>
+      <td>Mountains</td>
+      <td>in&nbsp;&nbsp;progress&nbsp;&nbsp;</td>
+    </tr>
+  </tbody>
+</table>
+
+Filtered dataset:
+
+<table>
+  <thead>
+    <tr>
+      <th>#org</th>
+      <th>#adm1</th>
+      <th>#status</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>UNICEF</td>
+      <td>Coast</td>
+      <td>IN PROGRESS</td>
+    </tr>
+    <tr>
+      <td>Red Cross</td>
+      <td>Coast</td>
+      <td>IN PROGRESS</td>
+    </tr>
+    <tr>
+      <td>WHO</td>
+      <td>Mountains</td>
+      <td>IN PROGRESS</td>
+    </tr>
+  </tbody>
+</table>
+
+
+
+
