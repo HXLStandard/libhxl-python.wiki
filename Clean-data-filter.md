@@ -71,6 +71,27 @@ Filtered dataset:
   </tbody>
 </table>
 
+## Usage
 
+### From the command line
 
+From the command line, use the _hxlclean_ program (``hxlclean -h`` for help):
+
+```
+hxlclean -w status -u status
+```
+
+### From a Python program
+
+Inside a Python program, use the _[clean_data](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#clean_data)_ method:
+
+```
+hxl.data(url).clean_data(whitespace='status', upper='status')
+```
+
+You can also include lists of tag patterns:
+
+```
+hxl.data(url).clean_data(whitespace=['status', 'sector'], upper='status')
+```
 
