@@ -8,7 +8,7 @@ The filter takes one or more _new-columns specifications._  The specification ca
 
 The filter also allows you to specify whether new columns should appear after existing columns (the default) or before them.
 
-## Examples
+## Example
 
 **Goal:** add the date "2015-03-31" to the beginning of every row in a dataset.  Use the new-column specification ``date=2015-03-31`` and set the flag to place the column before existing ones.
 
