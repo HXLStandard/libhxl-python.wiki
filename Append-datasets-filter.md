@@ -167,3 +167,28 @@ Combined _excluding_ extra columns from second dataset:
     </tr>
   </tbody>
 </table>
+
+## Usage
+
+### From the command line
+
+From the command line, use the _hxlappend_ program (``hxlappend -h`` for help):
+
+```
+hxlappend -x -a file2.csv -a file3.csv file1.csv
+```
+
+### From a Python program
+
+Inside a Python program, use the _[append](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#append)_ method:
+
+```
+source = hxl.data(url).append(url2).append(url3)
+```
+
+### HXL Proxy
+
+From the [HXL Proxy](http://proxy.hxlstandard.org), choose the "Append datasets" filter type, then add the URLs of up to 10 HXL datasets to append to the current one. Use the checkbox to exclude columns that don't appear in the current dataset.
+
+!["Append datasets" filter from HXL Proxy.](http://www.clipular.com/c/4586661563334656.png?k=zyIKAPjoRpHc0kaQNVHy1iGoE7I)
+
