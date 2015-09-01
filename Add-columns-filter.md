@@ -1,4 +1,4 @@
-This [[filter|Filters]] adds new columns to a dataset, with a fixed value for each row.
+The **Add columns** [[HXL filter|Filters]] adds new columns to a dataset, with a fixed value for each row.
 
 For example, if you collect a 500-row dataset where every row applies to Kenya, you probably won't add a ``#country`` column and type "Kenya" in 500 times under it; however, when you exchange that dataset with others, they may need that information, since they may be working with datasets from several countries.  Other fixed values &mdash; like the date or the reporting organisation &mdash; are also good candidates for this filter.
 
@@ -89,7 +89,7 @@ Filtered dataset:
 
 ### On the command line
 
-From the command line, use the _hxladd_ program (``hxladd -h`` for help):
+Use the _hxladd_ program (``hxladd -h`` for help):
 
 ```
 hxladd -b -s 'date=2015-03-31'
@@ -97,7 +97,7 @@ hxladd -b -s 'date=2015-03-31'
 
 ### In a Python program
 
-Inside a Python program, use the _[add_columns](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#add_columns)_ method:
+Use the _[add_columns](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#add_columns)_ method:
 
 ```
 hxl.data(url).add_columns('date=2015-03-31', before=True)
