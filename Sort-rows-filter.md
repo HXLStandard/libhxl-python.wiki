@@ -1,14 +1,74 @@
-**TODO: update to include Python and the HXL Proxy as well.**
+The _Sort rows_ [[HXL filter|Filters]] reorders the rows in a HXL dataset, into ascending or descending order, based on all columns or specific ones that you select.  
 
-The **hxlsort** [[command-line tool|command-line tools]] creates a new sorted copy of a HXL dataset, optionally using specific hashtagged columns as keys. If you do not provide a ``--tags`` (or ``-t``) option, the command will sort based on all the columns, in the order in which they appear.  There is also an option to reverse the order of sorting.
+* All comparisons are case- and whitespace-insensitive.
+* If two values look like numbers, the will try to compare them as numbers rather than strings (so that "20" sorts before "1000" instead of after it).
 
-When you use the ``--tags`` (or ``-t``) option, the command applies some special sort rules based on the hashtag name:
+## Options
 
-* If the HXL hashtag ends in ``_num`` (e.g. #targeted_num) or ``_deg`` (e.g. #lat_deg), _hxlsort_ will attempt to use numeric sorting for that column, so that "80" sorts before "100".
-* If the HXL hashtag ends in ``_date`` (e.g. #report_date), _hxlsort_ will attempt to use normalised date sorting for the column, so that "July 1, 2014" sorts before "31/Dec/14".
-* Sorting will always be case-insensitive
+* You may specify a list of tag patterns to act as sort keys, e.g. ``#adm1+name,#adm2+name``
+* You may specify whether the sort should be reversed (descending order).
 
-For use in computer programs, see [[hxl.filters.sort (module)]].
+## Example
+
+**Goal:** sort the dataset in ascending order by ``#sector``:
+
+Input:
+
+<table>
+  <thead>
+    <tr>
+      <th>#org</th>
+      <th>#sector</th>
+      <th>#adm1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Org A</td>
+      <td>WASH</td>
+      <td>Coast District</td>
+    </tr>
+    <tr>
+      <td>Org B</td>
+      <td>Health</td>
+      <td>Mountain District</td>
+    </tr>
+    <tr>
+      <td>Org C</td>
+      <td>Education</td>
+      <td>Plains District</td>
+    </tr>
+  </tbody>
+</table>
+
+Output:
+
+<table>
+  <thead>
+    <tr>
+      <th>#org</th>
+      <th>#sector</th>
+      <th>#adm1</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>Org C</td>
+      <td>Education</td>
+      <td>Plains District</td>
+    </tr>
+    <tr>
+      <td>Org B</td>
+      <td>Health</td>
+      <td>Mountain District</td>
+    </tr>
+    <tr>
+      <td>Org A</td>
+      <td>WASH</td>
+      <td>Coast District</td>
+    </tr>
+  </tbody>
+</table>
 
 ## Usage
 
