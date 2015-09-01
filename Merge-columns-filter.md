@@ -1,3 +1,5 @@
+**TODO: update to include Python and the HXL Proxy as well.**
+
 The **hxlmerge** [[command-line tool|command-line tools]] creates a new HXL dataset that combines two other datasets. It starts with a _primary_ dataset, then adds fields from another based on shared keys.  For example, you could extract the #adm1 field from a second dataset listing administrative subdivisions, and add it the a 3W dataset, based on a shared #adm1_id (e.g. a p-code).
 
 Along with [[hxlcount (command)]], this is one of the most difficult of the tools to learn, but also one of the most powerful, because it lets you create something entirely new.
