@@ -1,4 +1,4 @@
-This [[filter|Filters]] combines multiple datasets end-to-end, so that two 500-row datasets will create a new 1,000-row dataset (not to be confused with the [[Merge columns filter]], which combines datasets side-by-side, e.g. by adding new columns).  A typical use case would be combining 3W (activity) data from different clusters into a single, merged report.
+The **Append datasets** [[HXL filter|Filters]] combines multiple datasets end-to-end, so that two 500-row datasets will create a new 1,000-row dataset (not to be confused with the [[Merge columns filter]], which combines datasets side-by-side, e.g. by adding new columns).  A typical use case would be combining 3W (activity) data from different clusters into a single, merged report.
 
 * The order of columns in the result will always be the same as the columns in the first dataset (even if it is empty).
 * Any additional columns that appear in subsequent datasets may be appended or ignored, depending on your requirements.
@@ -170,23 +170,23 @@ Combined _excluding_ extra columns from second dataset:
 
 ## Usage
 
-### From the command line
+### On the command line
 
-From the command line, use the _hxlappend_ program (``hxlappend -h`` for help):
+Use the _hxlappend_ program (``hxlappend -h`` for help):
 
 ```
 hxlappend -x -a file2.csv -a file3.csv file1.csv
 ```
 
-### From a Python program
+### In a Python program
 
-Inside a Python program, use the _[append](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#append)_ method:
+Use the _[append](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#append)_ method:
 
 ```
 source = hxl.data(url).append(url2).append(url3)
 ```
 
-### HXL Proxy
+### In the HXL Proxy
 
 From the [HXL Proxy](http://proxy.hxlstandard.org), choose the "Append datasets" filter type, then add the URLs of up to 10 HXL datasets to append to the current one. Use the checkbox to exclude columns that don't appear in the current dataset.
 
