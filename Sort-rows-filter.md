@@ -1,4 +1,4 @@
-The _Sort rows_ [[HXL filter|Filters]] reorders the rows in a HXL dataset, into ascending or descending order, based on all columns or specific ones that you select.  
+The **Sort rows** [[HXL filter|Filters]] reorders the rows in a HXL dataset, into ascending or descending order, based on all columns or specific ones that you select.  
 
 * All comparisons are case- and whitespace-insensitive.
 * If two values look like numbers, the will try to compare them as numbers rather than strings (so that "20" sorts before "1000" instead of after it).
@@ -72,42 +72,34 @@ Output:
 
 ## Usage
 
-```
-usage: hxlsort [-h] [-t tag,tag...] [-r] [infile] [outfile]
+### From the command line
 
-Sort a HXL dataset.
-
-positional arguments:
-  infile                HXL file to read (if omitted, use standard input).
-  outfile               HXL file to write (if omitted, use standard output).
-
-optional arguments:
-  -h, --help            show this help message and exit
-  -t tag,tag..., --tags tag,tag...
-                        Comma-separated list of tags to for columns to use as
-                        sort keys.
-  -r, --reverse         Flag to reverse sort order.
-```
-
-## Example
-
-Sort a dataset using all columns:
+Use the _hxlsort_ program (``hxlsort -h`` for help):
 
 ```
-hxlsort <dataset-in.csv >dataset-out.csv
+hxlsort --tags sector dataset-in.csv
 ```
 
-Sort a dataset by #country first, then by #sector (when the country is the same):
+### In a Python program
+
+Use the _[sort](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#sort)_ filter method:
 
 ```
-hxlsort --tags country,sector \
-  <dataset-in.csv >dataset-out.csv
+hxl.data(url).sort()
 ```
 
-Sort a dataset by #targeted_num in reverse order (highest first):
+You can supply a single tag or a list of tags:
 
 ```
-hxlsort --reverse --tags targeted_num \
-  <dataset-in.csv >dataset-out.csv
+hxl.data(url).sort('sector')
 ```
 
+```
+hxl.data(url).sort(['sector', 'org'])
+```
+
+### In the HXL Proxy
+
+In the [HXL Proxy](http://proxy.hxlstandard.org), choose the "Sort rows" filter type.  You can (optionally) enter a comma-separate list of column tags for sorting, and flag for reverse sort order.
+
+![Sort rows dialog from HXL Proxy.](http://www.clipular.com/c/5110206265556992.png?k=RJjSh_UEJDkvBCTInDcNxncAsp0)
