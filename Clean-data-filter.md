@@ -1,4 +1,4 @@
-This [[filter|Filters]] performs various operations to clean individual values in a HXL dataset:
+The **Clean data** [[HXL filter|Filters]] performs various operations to clean individual values in a HXL dataset:
 
 * Normalise **whitespace** &mdash; remove leading and trailing space, and collapse all internal whitespace (including tabs and newlines) to a single space character, so that <code>"&nbsp;Shelter&nbsp;&nbsp;kits"</code>, <code>"Shelter&nbsp;kits&nbsp;&nbsp;"</code> and <code>"&nbsp;&nbsp;&nbsp;Shelter&nbsp;&nbsp;&nbsp;kits&nbsp;"</code> all become <code>"Shelter&nbsp;kits"</code>.
 * Normalise **character case** &mdash; convert values to upper or lower case, so that <code>"wash"</code>, <code>"Wash"</code>, and <code>"WaSh"</code> all become <code>"WASH"</code> (or <code>"wash"</code>).
@@ -147,7 +147,7 @@ The Python library will try very hard to make sense of different date formats an
 
 ## Usage
 
-### From the command line
+### Command line
 
 From the command line, use the _hxlclean_ program (``hxlclean -h`` for help):
 
@@ -155,7 +155,7 @@ From the command line, use the _hxlclean_ program (``hxlclean -h`` for help):
 hxlclean -w status -u status
 ```
 
-### From a Python program
+### Python
 
 Inside a Python program, use the _[clean_data](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#clean_data)_ method:
 
