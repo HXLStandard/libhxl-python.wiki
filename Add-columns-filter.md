@@ -87,7 +87,7 @@ Filtered dataset:
 
 ## Usage
 
-### From the command line
+### On the command line
 
 From the command line, use the _hxladd_ program (``hxladd -h`` for help):
 
@@ -95,7 +95,7 @@ From the command line, use the _hxladd_ program (``hxladd -h`` for help):
 hxladd -b -s 'date=2015-03-31'
 ```
 
-### From a Python program
+### In a Python program
 
 Inside a Python program, use the _[add_columns](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#add_columns)_ method:
 
@@ -109,7 +109,7 @@ You can also include a list of new-column specifications:
 hxl.data(url).add_columns(['date=2015-03-31', 'country=Kenya'], before=True)
 ```
 
-### From the HXL Proxy
+### In the HXL Proxy
 
 From the [HXL Proxy](http://proxy.hxlstandard.org), choose the "Add columns" filter type.  You will enter only a single new column in each instance, with separate fields for the new tag, value, and header (and a checkbox to place the new column at the front).
 
