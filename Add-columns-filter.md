@@ -113,5 +113,5 @@ hxl.data(url).add_columns(['date=2015-03-31', 'country=Kenya'], before=True)
 
 From the [HXL Proxy](http://proxy.hxlstandard.org), choose the "Add columns" filter type.  You will enter only a single new column in each instance, with separate fields for the new tag, value, and header (and a checkbox to place the new column at the front).
 
-![Add column dialog from HXL Proxy.](http://www.clipular.com/c/5666736182394880.png?k=TBMDYoJUPy3nFMRDcwRkylV6vOw)
+![Add column dialog from HXL Proxy.](http://www.clipular.com/c/5951996099035136.png?k=3btiwLaowjvBK7ydoNozTIrgSgM)
 
