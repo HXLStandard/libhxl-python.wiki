@@ -1,3 +1,5 @@
+**TODO: update to include Python and the HXL Proxy as well.**
+
 The **hxlsort** [[command-line tool|command-line tools]] creates a new sorted copy of a HXL dataset, optionally using specific hashtagged columns as keys. If you do not provide a ``--tags`` (or ``-t``) option, the command will sort based on all the columns, in the order in which they appear.  There is also an option to reverse the order of sorting.
 
 When you use the ``--tags`` (or ``-t``) option, the command applies some special sort rules based on the hashtag name:
