@@ -9,7 +9,9 @@ This [[filter|Filters]] performs various operations to clean individual values i
 
 For each of the four cleanups &mdash; whitespace, character case, numbers, and dates &mdash; you can specify whether it applies to all columns, or only to columns that match specific tag patterns (like <code>#output+num</code> or <code>#date</code>).  If you do not specify patterns, the filter will attempt to apply the cleanups to all values in the dataset.
 
-## Example
+## Examples
+
+### Character case and whitespace
 
 **Goal:** in the <code>#status</code> column, standardise all whitespace and convert values to uppercase.
 
@@ -70,6 +72,78 @@ Filtered dataset:
     </tr>
   </tbody>
 </table>
+
+### Dates
+
+**Goal:** convert all dates to ISO 8601 YYYY-MM-DD format.
+
+Original dataset:
+
+<table>
+  <thead>
+    <tr>
+      <th>#org</th>
+      <th>#adm1</th>
+      <th>#status</th>
+      <th>#date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>UNICEF</td>
+      <td>Coast</td>
+      <td>in Progress</td>
+      <td>15 Jan</td>
+    </tr>
+    <tr>
+      <td>Red Cross</td>
+      <td>Coast</td>
+      <td>&nbsp;&nbsp;IN&nbsp;&nbsp;PRoGRESS</td>
+      <td>13-2-15</td>
+    </tr>
+    <tr>
+      <td>WHO</td>
+      <td>Mountains</td>
+      <td>in&nbsp;&nbsp;progress&nbsp;&nbsp;</td>
+      <td>2/17/2015</td>
+    </tr>
+  </tbody>
+</table>
+
+Filtered dataset:
+
+<table>
+  <thead>
+    <tr>
+      <th>#org</th>
+      <th>#adm1</th>
+      <th>#status</th>
+      <th>#date</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>UNICEF</td>
+      <td>Coast</td>
+      <td>in Progress</td>
+      <td>2015-01-15</td>
+    </tr>
+    <tr>
+      <td>Red Cross</td>
+      <td>Coast</td>
+      <td>&nbsp;&nbsp;IN&nbsp;&nbsp;PRoGRESS</td>
+      <td>2015-02-13</td>
+    </tr>
+    <tr>
+      <td>WHO</td>
+      <td>Mountains</td>
+      <td>in&nbsp;&nbsp;progress&nbsp;&nbsp;</td>
+      <td>2015-02-17</td>
+    </tr>
+  </tbody>
+</table>
+
+The Python library will try very hard to make sense of different date formats and partial dates (filling in the current year when missing, etc.).  Some cases, however, are ambiguous: "1/2/15" would normally mean 1 February 2015 in Europe and Canada, but 2 January 2015 in the United States. In these cases, libhxl will use the current locale of your computer, which may or may not give an accurate result.  You should _always_ review any cleaned dates in a dataset.
 
 ## Usage
 
