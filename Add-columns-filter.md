@@ -1,4 +1,4 @@
-The **Add columns** [[HXL filter|Filters]] adds new columns to a dataset, with a fixed value for each row.
+The **Add columns** [[HXL filter|Filters]] expands a dataset with new columns, adding the same fixed value in every row.
 
 For example, if you collect a 500-row dataset where every row applies to Kenya, you probably won't add a ``#country`` column and type "Kenya" in 500 times under it; however, when you exchange that dataset with others, they may need that information, since they may be working with datasets from several countries.  Other fixed values &mdash; like the date or the reporting organisation &mdash; are also good candidates for this filter.
 
@@ -87,17 +87,17 @@ Filtered dataset:
 
 ## Usage
 
-### On the command line
+### Command line
 
-Use the _hxladd_ program (``hxladd -h`` for help):
+On the command line, use the _hxladd_ program (``hxladd -h`` for help):
 
 ```
 hxladd -b -s 'date=2015-03-31'
 ```
 
-### In a Python program
+### Python
 
-Use the _[add_columns](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#add_columns)_ method:
+In a Python script, use the _[add_columns](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#add_columns)_ method:
 
 ```
 hxl.data(url).add_columns('date=2015-03-31', before=True)
@@ -109,9 +109,9 @@ You can also include a list of new-column specifications:
 hxl.data(url).add_columns(['date=2015-03-31', 'country=Kenya'], before=True)
 ```
 
-### In the HXL Proxy
+### HXL Proxy
 
-From the [HXL Proxy](http://proxy.hxlstandard.org), choose the "Add columns" filter type.  You will enter only a single new column in each instance, with separate fields for the new tag, value, and header (and a checkbox to place the new column at the front).
+In the [HXL Proxy](http://proxy.hxlstandard.org), choose the "Add columns" filter type.  You will enter only a single new column in each instance, with separate fields for the new tag, value, and header (and a checkbox to place the new column at the front).
 
 ![Add column dialog from HXL Proxy.](http://www.clipular.com/c/5951996099035136.png?k=3btiwLaowjvBK7ydoNozTIrgSgM)
 
