@@ -1,3 +1,5 @@
+**TODO: update to include Python and the HXL Proxy as well.**
+
 The **hxlselect** [[command-line tool|command line tools]] creates a new copy of a HXL dataset including only the rows that match certain criteria.  You can use this tool to create (for example) a dataset containing only information for a specific geographical region, sector, beneficiary group, etc.
 
 This command is especially useful in pipelines: you can use it to select only certain rows for other commands to act on.  If you provide multiple filters, they act as a logical OR; use _hxlselect_ again in a pipeline to get a logical AND.
