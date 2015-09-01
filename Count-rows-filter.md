@@ -1,3 +1,5 @@
+**TODO: update to include Python and the HXL Proxy as well.**
+
 The **hxlcount** [[command-line tool|command-line tools]] creates a new HXL dataset that is an _aggregation_ of a larger dataset: it counts how often certain combinations of values appear for the [HXL tags](http://hxlstandard.org/standard/dictionary) you specify. This command is especially useful for three purposes:
 
 1. To generate reports (e.g. how many activities are taking place in each district for each sector).
