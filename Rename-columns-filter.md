@@ -1,3 +1,5 @@
+**TODO: update to include Python and the HXL Proxy as well.**
+
 The **hxlrename** [[command-line tool|command-line tools]] create a copy of a HXL dataset with one or more of the columns renamed with different tags:
 
 ```
