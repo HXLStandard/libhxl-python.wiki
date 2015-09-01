@@ -55,3 +55,4 @@ url = 'http://example.org/hxl-data.csv'
 source = hxl.data(url).with_rows('org=UNICEF').count('adm1').sort()
 ```
 
+Dive into the [API docs](http://hxlstandard.github.io/libhxl-python/) for more details, or take a look at the [[list of filters|Filters]] available.
