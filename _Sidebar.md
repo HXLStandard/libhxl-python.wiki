@@ -3,7 +3,7 @@
   * [[Installation]]
   * [[Command-line tools]]
 * **For coders**
-  * [[Quick start]]
+  * [[Coding quick start]]
   * [API docs](http://hxlstandard.github.io/libhxl-python/)
 * **Building blocks**
   * [[Tag patterns]]
