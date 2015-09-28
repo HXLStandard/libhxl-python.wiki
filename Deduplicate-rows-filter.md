@@ -319,3 +319,9 @@ source = hxl.data(url).dedup('id')
 ```
 source = hxl.data(url).dedup(['org', 'sector', 'date'])
 ```
+
+### HXL Proxy
+
+In the [HXL Proxy](http://proxy.hxlstandard.org), choose the "Deduplicate rows" filter type. You can optionally enter a comma-separated list of tag patterns for row matching:
+
+![Screenshot of deduplicate filter form in the HXL Proxy.](http://www.clipular.com/c/6596902979108864.png?k=efV98GzctQarJBEZa2hsnv8y2Zw)
