@@ -307,5 +307,15 @@ optional arguments:
 In a Python script, use the _[dedup](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#dedup)_ method:
 
 ```
-source = hxl.data(url).dedup(['id'])
+source = hxl.data(url).dedup()
+```
+
+You can specify one or more tag patterns to use for deduplication:
+
+```
+source = hxl.data(url).dedup('id')
+```
+
+```
+source = hxl.data(url).dedup(['org', 'sector', 'date'])
 ```
