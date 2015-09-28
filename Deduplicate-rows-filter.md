@@ -302,4 +302,10 @@ optional arguments:
                         deduplication (by default, use all values).
 ```
 
-### 
+### Python
+
+In a Python script, use the _[dedup](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html#dedup)_ method:
+
+```
+source = hxl.data(url).dedup(['id'])
+```
