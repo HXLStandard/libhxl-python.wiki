@@ -68,16 +68,18 @@ Here is a simple sample schema:
 <th>#valid_required+max</th>
 <th>#valid_datatype</th>
 <th>#valid_value+list</th>
+<th>#description</th>
 </thead>
 <tbody>
 
 <tr>
 <td>#org</td>
-<td>warning</td>
+<td>error</td>
 <td>1</td>
 <td></td>
 <td>text</td>
 <td></td>
+<td>You must provide the name of the organisation doing the work.</td>
 </tr>
 
 <tr>
@@ -87,6 +89,7 @@ Here is a simple sample schema:
 <td>1</td>
 <td>text</td>
 <td>WASH|Health|Education|CCCM|Protection</td>
+<td>You must provide the primary cluster for the activity.</td>
 </tr>
 
 <tr>
@@ -96,6 +99,7 @@ Here is a simple sample schema:
 <td></td>
 <td>text</td>
 <td></td>
+<td>Adding a subsector allows better aid coordination.</td>
 </tr>
 
 <tr>
@@ -105,15 +109,17 @@ Here is a simple sample schema:
 <td>1</td>
 <td>text</td>
 <td>Guinea|Liberia|Sierra Leone</td>
+<td>You must specify the country where the work is taking place.</td>
 </tr>
 
 <tr>
 <td>#adm1</td>
-<td>info</td>
-<td></td>
+<td>warning</td>
+<td>1</td>
 <td></td>
 <td>text</td>
 <td></td>
+<td>We strongly encourage specifying the administrative subdivision as well as the country.</td>
 </tr>
 
 </tbody>
