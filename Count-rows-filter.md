@@ -133,7 +133,7 @@ Result:
 This example counts the unique organisation/sector combinations for activities in Mali (note that an organisation appears twice if it's carrying out activities in two sectors):
 
 ```
-hxlselect -q country=Mali MyData.csv | hxlcount -t org
+hxlselect -q country=Mali MyData.csv | hxlcount -t org,sector
 ```
 
 Result:
