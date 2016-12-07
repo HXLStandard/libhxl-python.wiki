@@ -1,4 +1,4 @@
-This is a high-level walkthrough of the [libhxl-python](https://github.com/HXLStandard/libhxl-python/) code base, to help new contributors find their way around. For library _users_ (rather than contributors), a [high-level introduction](https://github.com/HXLStandard/libhxl-python/tree/master/README.md) and detailed [API documentation](http://hxlstandard.github.io/libhxl-python/) are also available. 
+This is a high-level walkthrough of the [libhxl-python](https://github.com/HXLStandard/libhxl-python/) code base, to help new contributors find their way around. For library _users_ (rather than contributors), a [high-level introduction](https://github.com/HXLStandard/libhxl-python/tree/master/README.md), a [[coding quick start]], and detailed [API documentation](http://hxlstandard.github.io/libhxl-python/) are also available. 
 
 ## Top level
 
