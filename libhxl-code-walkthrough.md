@@ -109,6 +109,30 @@ Both of the functions have options for showing or removing both the text headers
 
 The [``hxl.filters``](http://hxlstandard.github.io/libhxl-python/hxl.filters-module.html) module defines the operations that the user can perform on the data defined in ``hxl.model``. It is comparable to the Controller part of a web-development ['Model-View-Controller'](https://en.wikipedia.org/wiki/Model%E2%80%93view%E2%80%93controller) (MVC) design.
 
+You can find documentation on all of the filter classes in the [API docs](http://hxlstandard.github.io/libhxl-python/hxl.filters-module.html). Each filter class has a corresponding method in the [``hxl.model.Dataset``](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html) class, and most users will use those convenience classes rather than creating the classes in this module directly.
+
+To add a new filter class, follow these steps:
+
+1. Create the class itself, deriving it from one of the appropriate filter base classes (see below), including a ``from_recipe`` method to construct a filter object from a JSON recipe.
+2. Add a helper method to [``hxl.model.Dataset``](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html) to invoke the filter.
+3. Edit the [``hxl.filters.from_recipe``](http://hxlstandard.github.io/libhxl-python/hxl.filters-module.html#from_recipe) method to recognise a JSON-encoding of the filter and pass it off to your filter class's ``from_recipe`` method.
+4. Add a new command-line script in ``hxl.scripts``
+
+#### Filter base classes
+
+If you plan to add a new filter, then you should derive it from one of these base classes:
+
+* [``hxl.filters.AbstractBaseFilter``](http://hxlstandard.github.io/libhxl-python/hxl.filters.AbstractBaseFilter-class.html) — this is the lowest-level base class, extending [``hxl.model.Dataset``](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html) (so that a filter looks like a dataset to the client). Most new filter classes should extend ``AbstractStreamingFilter`` or ``AbstractCachingFilter`` to get extra functionality for free, but occasionally, an unusual type of filter class need to extend this one directly (as is the case for [``hxl.filters.AppendFilter``](http://hxlstandard.github.io/libhxl-python/hxl.filters.AppendFilter-class.html) and [``hxl.filters.ExplodeFilter``](http://hxlstandard.github.io/libhxl-python/hxl.filters.ExplodeFilter-class.html)).
+* [``hxl.filters.AbstractStreamingFilter``](http://hxlstandard.github.io/libhxl-python/hxl.filters.AbstractStreamingFilter-class.html) — base class for filters that modify the contents of rows but do not change the number of rows returned (e.g. [``hxl.filters.ReplaceDataFilter``](http://hxlstandard.github.io/libhxl-python/hxl.filters.ReplaceDataFilter-class.html)). These filters tend to be highly efficient, and can handle datasets hundreds of thousands of rows in length without placing heavy demands on a server.
+* [``hxl.filters.AbstractCachingFilter``](http://hxlstandard.github.io/libhxl-python/hxl.filters.AbstractCachingFilter-class.html) — base class for filters that need to read the entire source dataset before producing any results (e.g. [``hxl.filters.CountFilter``](http://hxlstandard.github.io/libhxl-python/hxl.filters.CountFilter-class.html). These are less efficient than streaming filters, and you need to use them with care on large datasets.
+
+#### Helper items
+
+* Function: [``hxl.filters.from_recipe``](http://hxlstandard.github.io/libhxl-python/hxl.filters-module.html#from_recipe) — construct a chain of filter objects from a [JSON recipe](https://github.com/HXLStandard/hxl-proxy/wiki/JSON-recipes), using each filter class's ``from_recipe`` method.
+* Functions: ``hxl.filters.opt_arg`` and ``hxl.filters.req_arg`` — helper checking arguments in class ``from_recipe`` methods.
+* Exception: [``hxl.filters.HXLFilterException``](http://hxlstandard.github.io/libhxl-python/hxl.filters.HXLFilterException-class.html) — derived from [``hxl.common.HXLException``](http://hxlstandard.github.io/libhxl-python/hxl.common.HXLException-class.html) solely to make it easier to distinguish filter-related exceptions in client code. Your filters should throw this exception when there is a problem with their parameters or input.
+* Class: [``hxl.filters.Aggregator``](http://hxlstandard.github.io/libhxl-python/hxl.filters.Aggregator-class.html) — class for tracking an aggregate value, currently used by [``hxl.filters.CountFilter``](http://hxlstandard.github.io/libhxl-python/hxl.filters.CountFilter-class.html).
+
 ### [``hxl/converters.py``](https://github.com/HXLStandard/libhxl-python/tree/master/hxl/converters.py)
 
 TODO
