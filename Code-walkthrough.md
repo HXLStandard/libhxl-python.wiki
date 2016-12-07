@@ -15,6 +15,30 @@ Files:
 
 ## Main library code
 
+The library has three primary modules:
+
+1. Classes in ``hxl.model`` define the _representation_ of HXL data.
+2. Classes in ``hxl.filters`` define _operations_ on the data defined by ``hxl.model``.
+3. Classes and functions in ``hxl.io`` define how to _load_ and _save_ the data defined by ``hxl.model``.
+
+There are other modules under ``hxl``, but these three are the heart of the library. 
+
+**Design caveat:**
+
+The [``hxl.model.Dataset``](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html) class is aware of (some of) the operations in ``hxl.filter``: for example, the ``hxl.model.Dataset.count`` method creates and returns a [``hxl.filters.CountFilter``](http://hxlstandard.github.io/libhxl-python/hxl.filters.CountFilter-class.html) embedding the original dataset. That creates a two-way dependency between ``hxl.model.Dataset`` and ``hxl.filters.CountFilter``, which is usually a bad choice in software design; however, doing so allows libhxl to use the _JQuery_ coding style of chained filters as methods, which is both popular and elegant for the code user. That means that instead of writing
+
+```
+AddColumnsFilter(CountFilter(data(url), '#org'), "#country=Malaysia")
+```
+
+users can write:
+
+```
+hxl.data(url).count('#org').add_columns("#country=Malaysia")
+```
+
+Making the library itself less elegant so that users can make their code more elegant is a fair trade-off.
+
 ### [``hxl/__init__.py``](https://github.com/HXLStandard/libhxl-python/tree/master/hxl/__init__.py)
 
 This is the top-level file that identifies ``hxl/`` as a Python module. It imports several names to the top-level for convenience, including (most importantly) ``hxl.io.data``, so that someone can load a HXL dataset using simple
