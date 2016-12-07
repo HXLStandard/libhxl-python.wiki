@@ -15,15 +15,21 @@ Files:
 
 ## Main library code
 
-TODO
-
 ### [``hxl/__init__.py``](https://github.com/HXLStandard/libhxl-python/tree/master/hxl/__init__.py)
 
-TODO
+This is the top-level file that identifies ``hxl/`` as a Python module. It imports several names to the top-level for convenience, including (most importantly) ``hxl.io.data``, so that someone can load a HXL dataset using simple
+
+    hxl.data('http://example.org/data.csv')
 
 ### [``hxl/model.py``](https://github.com/HXLStandard/libhxl-python/tree/master/hxl/model.py)
 
-TODO
+The [``hxl.model``](http://hxlstandard.github.io/libhxl-python/hxl.model-module.html) module defines the classes that make up the main data model for HXL, independent of filters, I/O, and so on. You always start working with a _dataset,_, then move on to specific _columns_ and _rows_ as needed. There are also classes that let you construct patterns for matching hashtags, and for constructing queries for matching rows.
+
+* [``hxl.model.Dataset``](http://hxlstandard.github.io/libhxl-python/hxl.model.Dataset-class.html) — abstract base class for any HXL dataset, defining the basic operations that are available (``hxl.data(url)`` returns an object implementing this class or a subclass of it). A _dataset_ contains multiple _column_ definitions and _row_ objects.
+* [``hxl.model.Column``](http://hxlstandard.github.io/libhxl-python/hxl.model.Column-class.html) — definition of a single _column_ in a _dataset,_ including a text header and a HXL hashtag (possibly with attributes).
+* [``hxl.model.Row``](http://hxlstandard.github.io/libhxl-python/hxl.model.Row-class.html) — a row of data in _dataset,_ with references to the _columns_ for convenience, and methods for finding information in the row.
+* [``hxl.model.TagPattern``](http://hxlstandard.github.io/libhxl-python/hxl.model.TagPattern-class.html) — a class representing a [pattern](https://github.com/HXLStandard/hxl-proxy/wiki/Tag-patterns) for matching a _column_ by HXL hashtag. You can use tag pattern objects to search or query columns to find matches, much like a regular expression pattern with text.
+* [``hxl.model.RowQuery``](http://hxlstandard.github.io/libhxl-python/hxl.model.RowQuery-class.html) — a class representing a [query](https://github.com/HXLStandard/hxl-proxy/wiki/Row-queries) for matching a _row_ based on its contents. You can use row query objects to search or query rows of data, much like a regular expression pattern with text. 
 
 ### [``hxl/io.py``](https://github.com/HXLStandard/libhxl-python/tree/master/hxl/io.py)
 
