@@ -5,6 +5,7 @@
 * **For coders**
   * [[Coding quick start]]
   * [API docs](http://hxlstandard.github.io/libhxl-python/)
+  * [[Code walkthrough]] (for contributors)
 * **Building blocks**
   * [[Tag patterns]]
   * [[HXL schemas]]
