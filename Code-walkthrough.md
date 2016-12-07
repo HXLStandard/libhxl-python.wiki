@@ -12,3 +12,11 @@ Files:
 * [README.md](https://github.com/HXLStandard/libhxl-python/tree/master/README.md) — a short overview of the package in Markdown format. Keep this up to date for major changes in usage or installation (even higher level than in the CHANGELOG).
 * [requirements.txt](https://github.com/HXLStandard/libhxl-python/tree/master/requirements.txt) — list of other python packages required by libhxl-python.
 * [setup.py](https://github.com/HXLStandard/libhxl-python/tree/master/setup.py) — a standard Python [setup file](https://docs.python.org/2/distutils/setupscript.html) for installing the library, building and uploading distributions, running tests, etc.
+
+## Main library code
+
+TODO
+
+## Unit tests
+
+TODO
