@@ -68,7 +68,7 @@ The [``hxl.io``](http://hxlstandard.github.io/libhxl-python/hxl.io-module.html) 
 
 The library can read data over the Internet or from a local file system, and can also parse data structures like Python arrays. It has special support for extracting data from Excel files, Google Sheets, Dropbox resources, or [HDX](https://data.humdata.org) resources—for example, given the URL of a Google Sheet tab, the module will automatically construct the correct URL for generating a CSV version of that tab.
 
-**Warning:** this module contains many kludges to help users extract data from different kinds of sources (see, for example, ``hxl.io.munge_url`` and ``hxl.io.make_input``). Revise with care—it's the most complex, and obfuscated part of the library.
+**Warning:** this module contains many kludges to help users extract data from different kinds of sources (see, for example, ``hxl.io.munge_url`` and [``hxl.io.make_input``](http://hxlstandard.github.io/libhxl-python/hxl.io-module.html#make_input)). Revise with care—it's the most complex, and obfuscated part of the library.
 
 This section gives an overview of only the most-important functions and classes. See the [API docs](http://hxlstandard.github.io/libhxl-python/hxl.io-module.html) for full details.
 
@@ -83,7 +83,7 @@ These items help extract raw input from various types of sources for HXL parsing
 
 If you want to add a new kind of source (e.g. reading attributes from a GIS shape file), you need to efine a new subclass of ``hxl.io.AbstractInput`` to extract tabular-like data from the source, then edit ``hxl.io.make_input`` to detect your new type of data source and return an instance of your new class.
 
-* Function: [``hxl.io.make_input``]() — this function takes a URL (or other input source), tries to figure out what kind of input it represents (e.g. CSV? an Excel sheet? a Python array?), and then creates and returns the right kind of input handler derived from ``hxl.io.AbstractInput``. It is one of the trickiest and most obfuscated parts of the library, and needs constant attention during testing.
+* Function: [``hxl.io.make_input``](http://hxlstandard.github.io/libhxl-python/hxl.io-module.html#make_input) — this function takes a URL (or other input source), tries to figure out what kind of input it represents (e.g. CSV? an Excel sheet? a Python array?), and then creates and returns the right kind of input handler derived from ``hxl.io.AbstractInput``. It is one of the trickiest and most obfuscated parts of the library, and needs constant attention during testing.
 * Class: [``hxl.io.AbstractInput``](http://hxlstandard.github.io/libhxl-python/hxl.io.AbstractInput-class.html) — base class for different types of input.
 * Class: [``hxl.io.CSVInput``](http://hxlstandard.github.io/libhxl-python/hxl.io.CSVInput-class.html) — raw input handler for basic CSV data (including that extracted from a Google Sheet).
 * Class: [``hxl.io.ExcelInput``](http://hxlstandard.github.io/libhxl-python/hxl.io.ExcelInput-class.html) — raw input handler for Excel .xls or .xlsx data.
