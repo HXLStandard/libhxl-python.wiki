@@ -9,7 +9,7 @@
   * [[Tag patterns]]
   * [[HXL schemas]]
   * [[Replacement maps]]
-  * [[Queries]]
+  * [[Row queries]]
   * [[Filters]]
 * **[[HXL cookbook]]**
   * [[Cleanup recipes]]
