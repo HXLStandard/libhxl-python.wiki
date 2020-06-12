@@ -1,4 +1,4 @@
-The [[Coding quick start]] introduces the _hxl.data()_ function for loading HXL-hashtagged data from a file or URL:
+The [[Coding quick start]] introduced the _hxl.data()_ function for loading HXL-hashtagged data from a file or URL:
 
     import hxl
     source = hxl.data("http://www.example.org/data.csv")
