@@ -13,6 +13,7 @@ If you want to load from a local file (rather than a URL), you can do that as we
 import hxl
 source = hxl.data('local-data.csv', allow_local=True)
 ```
+(For additional options, see [[Data loading]].)
 
 You can iterate over the dataset like this:
 
