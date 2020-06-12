@@ -30,3 +30,6 @@ Load the second sheet from a local Excel file:
 
     source = hxl.data("dataset.xlsx", allow_local=True, sheet=2)
 
+Read HXL data from the value of the top-level "results" property in a JSON file:
+
+    source = hxl.data("http://example.org/dataset.json", selector="results")
