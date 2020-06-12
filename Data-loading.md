@@ -14,3 +14,18 @@ verify_ssl | If True, allow secure HTTPS: connections only for verified TLS/SSL 
 http_headers | A Python dictionary of HTTP headers and values to send with your request (e.g. "Authorization"). Has no effect when loading data from local files | dict | None
 selector | A top-level property name or [JSONPath expression](https://goessner.net/articles/JsonPath/) pointing to the top of the HXL dataset inside a JSON. If not specified, the library will search through the JSON data for something that looks like a dataset. Has no effect when loading data from non-JSON sources. | JSONPath (string) | None
 encoding | Specify the character encoding for CSV data. If not specified, the library will use the encoding provided by the web server (for an HTTP connection), or assume UTF-8. Has no effect for non-CSV files. | Encoding (string) | None
+
+## Examples
+
+Load data from a web server with a timeout of 60 seconds:
+
+    source = hxl.data("http://example.org/data.csv", timeout=60)
+
+Send the HTTP authorisation header "FOOBAR" with the request:
+
+    source = hxl.data("http://example.org/data.csv", http_headers={"Authorization": "FOOBAR"})
+
+Load the second sheet from a local Excel file:
+
+    source = hxl.data("dataset.xlsx", allow_local=True, sheet=2)
+
