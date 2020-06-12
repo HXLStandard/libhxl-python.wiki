@@ -23,7 +23,8 @@ Load data from a web server with a timeout of 60 seconds:
 
 Send the HTTP authorisation header "FOOBAR" with the request:
 
-    source = hxl.data("http://example.org/data.csv", http_headers={"Authorization": "FOOBAR"})
+    headers = { "Authorization": "FOOBAR" }
+    source = hxl.data("http://example.org/data.csv", http_headers=headers)
 
 Load the second sheet from a local Excel file:
 
