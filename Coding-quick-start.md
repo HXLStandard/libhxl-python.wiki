@@ -5,7 +5,7 @@ import hxl
 source = hxl.data('http://example.org/hxl-data.csv')
 ```
 
-The HXL Proxy can work with CSV, XLS, or XLSX files, and knows how to extract CSV from a Google Sheet URL.
+The HXL Proxy can work with CSV, XLS, XLSX, or JSON files, and knows how to extract CSV from a top-level Google Sheet URL, or how to download data from a top-level [HDX dataset](https://data.humdata.org).
 
 If you want to load from a local file (rather than a URL), you can do that as well, but you have to supply a second argument to tell the _hxl.data_ function that it's OK to load from local files (this is a safeguard to avoid accidentally letting the library read sensitive local files in a web application):
 
@@ -13,7 +13,7 @@ If you want to load from a local file (rather than a URL), you can do that as we
 import hxl
 source = hxl.data('local-data.csv', allow_local=True)
 ```
-(For additional options, see [[Data loading]].)
+(For additional loading options, see [[Data loading]].)
 
 You can iterate over the dataset like this:
 
