@@ -11,7 +11,7 @@ If you want to load from a local file (rather than a URL), you can do that as we
 
 ```
 import hxl
-source = hxl.data('local-data.csv', True)
+source = hxl.data('local-data.csv', allow_local=True)
 ```
 
 You can iterate over the dataset like this:
