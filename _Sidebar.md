@@ -4,6 +4,7 @@
   * [[Command-line tools]]
 * **For coders**
   * [[Coding quick start]]
+  * [[Data loading]]
   * [API docs](http://hxlstandard.github.io/libhxl-python/)
   * [[libhxl code walkthrough]]
 * **Building blocks**
