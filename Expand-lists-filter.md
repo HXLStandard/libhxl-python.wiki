@@ -2,6 +2,8 @@ The **expand lists filter** expands an in-cell list in a dataset by repeating th
 
 ## Usage
 
+(If you omit the _--tags_ option / __patterns__ parameter, the filter will operate on every column with a _+list_ attribute.)
+
 Command line: 
 
     $ hxlexpand --correlate --tags '#adm1+name+list,#adm1+code+list' dataset.csv
