@@ -12,7 +12,10 @@ hxl.model.Dataset helper method:
 
 Filter class:
 
-    filter = hxl.filters.ExpandListsFilter(dataset, patterns="#adm1+name+list,#adm1+code+list', correlate=True)
+    filter = hxl.filters.ExpandListsFilter(
+        dataset, 
+        patterns="#adm1+name+list,#adm1+code+list',
+        correlate=True)
 
 ## Parameters
 
