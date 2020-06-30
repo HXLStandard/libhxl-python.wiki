@@ -113,8 +113,18 @@ hxl.data(url).add_columns(['date=2015-03-31', 'country=Kenya'], before=True)
 
 To create an **add columns filter** in a [[JSON spec|JSON specs]], use the following properties:
 
-Property | Required? | Value | Example
--- | -- | -- | --
-filter | yes | always "add_columns" |
-specs | yes | list of new-column specs (see above) | ["#country+name=Uganda", "#country+code=UGA"]
-before | no | boolean |
+Property | Required? | Value
+-- | -- | --
+filter | yes | always "add_columns"
+specs | yes | list of new-column specs (see above)
+before | no | boolean
+
+Example:
+
+```
+{
+    "filter": "add_columns",
+    "specs":  ["#country+name=Uganda", "#country+code=UGA"],
+    "before": true
+}
+```
