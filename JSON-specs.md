@@ -76,31 +76,31 @@ In this case, there are no extra properties, so the filter will simply do a defa
 }
 ```
 
-The _filter_ property is the only required one. See each [[filter|Filters]]'s wiki page for more information about the properties that it supports:
+The _filter_ property is the only required one. See each [[filter|Filters]]'s wiki page for more information about the properties that it supports (additional required properties in **bold**):
 
 _filter_ property | Filter | Additional properties
 -- | -- | --
-add_columns | [[Add columns filter]] | specs, before
-append | [[Append datasets filter]] | append_sources, add_columns, queries
-append_external_list | [[Append datasets filter (external list)]] | source_list_url, add_columns, queries
+add_columns | [[Add columns filter]] | **specs**, before
+append | [[Append datasets filter]] | **append_sources**, add_columns, queries
+append_external_list | [[Append datasets filter (external list)]] | **source_list_url**, add_columns, queries
 cache | [[Cache filter]] | max_rows
 clean_data | [[Clean data filter]] | whitespace, upper, lower, date, date_format, number, number_format, latlon, purge, queries
 count | [[Count rows filter]] | patterns, aggregators, queries
 dedup | [[Deduplicate rows filter]] | patterns, queries
 expand_lists | [[Expand lists filter]] | patterns, separator, correlate, queries
-explode | [[Explode data filter]] | header_attribute, value_attribute
+explode | [[Explode data filter]] | **header_attribute**, **value_attribute**
 fill_data | [[Fill data filter]] | patterns, queries
-implode | [[Implode data filter]] | label_pattern, value_pattern
-jsonpath | [[JSONPath filter]] | path, patterns, queries
-merge_data | [[Merge columns filter]] | merge_source, keys, tags, replace, overwrite, queries
-rename_columns | [[Rename columns filter]] | specs
-replace_data | [[Replace data filter]] | original, replacement, pattern, use_regex, queries
-replace_data_map | [[Replace data filter (external map)]] | map_source, queries
+implode | [[Implode data filter]] | **label_pattern**, **value_pattern**
+jsonpath | [[JSONPath filter]] | **path**, patterns, queries
+merge_data | [[Merge columns filter]] | **merge_source**, **keys**, **tags**, replace, overwrite, queries
+rename_columns | [[Rename columns filter]] | **specs**
+replace_data | [[Replace data filter]] | **original**, **replacement**, pattern, use_regex, queries
+replace_data_map | [[Replace data filter (external map)]] | **map_source**, queries
 sort | [[Sort rows filter]] | keys, reverse
-with_columns | [[Cut columns filter]] | includes
-with_rows | [[Select rows filter]] | queries, mask
-without_columns | [[Cut columns filter]] | excludes, skip_untagged
-without_rows | [[Select rows filter]] | queries, mask
+with_columns | [[Cut columns filter]] | **includes**
+with_rows | [[Select rows filter]] | **queries**, mask
+without_columns | [[Cut columns filter]] | **excludes**, skip_untagged
+without_rows | [[Select rows filter]] | **queries**, mask
 
 
 
