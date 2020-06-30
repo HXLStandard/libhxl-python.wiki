@@ -8,6 +8,7 @@
   * [API docs](http://hxlstandard.github.io/libhxl-python/)
   * [[libhxl code walkthrough]]
 * **Building blocks**
+  * [[JSON specs]]
   * [[Tag patterns]]
   * [[HXL schemas]]
   * [[Replacement maps]]
