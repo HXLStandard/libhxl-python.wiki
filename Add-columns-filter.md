@@ -109,9 +109,12 @@ You can also include a list of new-column specifications:
 hxl.data(url).add_columns(['date=2015-03-31', 'country=Kenya'], before=True)
 ```
 
-### HXL Proxy
+### JSON filter properties
 
-In the [HXL Proxy](http://proxy.hxlstandard.org), choose the "Add columns" filter type.  You will enter only a single new column in each instance, with separate fields for the new tag, value, and header (and a checkbox to place the new column at the front).
+To create an **add columns filter** in a [[JSON spec|JSON specs]], use the following properties:
 
-![Add column dialog from HXL Proxy.](http://www.clipular.com/c/5951996099035136.png?k=3btiwLaowjvBK7ydoNozTIrgSgM)
-
+Property | Required? | Value | Example
+-- | -- | -- | --
+filter | yes | always "add_columns" |
+specs | yes | list of new-column specs (see above) | ["#country+name=Uganda", "#country+code=UGA"]
+before | no | boolean |
