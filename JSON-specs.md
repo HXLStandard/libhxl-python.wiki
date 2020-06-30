@@ -79,7 +79,7 @@ In this case, there are no extra properties, so the filter will simply do a defa
 The _filter_ property is the only required one. See each [[filter|Filters]]'s wiki page for more information about the properties that it supports:
 
 _filter_ property | Filter | Additional properties
--- | --
+-- | -- | --
 add_columns | [[Add columns filter]] | specs, before
 append | [[Append datasets filter]] | append_sources, add_columns, queries
 append_external_list | [[Append datasets filter (external list)]] | source_list_url, add_columns, queries
@@ -100,7 +100,7 @@ sort | [[Sort rows filter]] | keys, reverse
 with_columns | [[Cut columns filter]] | includes
 with_rows | [[Select rows filter]] | queries, mask
 without_columns | [[Cut columns filter]] | excludes, skip_untagged
-without_columns | [[Select rows filter]]
+without_rows | [[Select rows filter]] | queries, mask
 
 
 
