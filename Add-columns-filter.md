@@ -6,6 +6,8 @@ For example, if you collect a 500-row dataset where every row applies to Kenya, 
 
 The filter takes one or more _new-columns specifications._  The specification can be as simple as a regular HXL tag spec (with or without the leading ``#``) followed by ``=`` and a value, like ``#org+reporting=CRS`` or ``date=2015-10-01``.  You can also include a new text header by placing it before the ``#``; for example, this specification adds the tag ``#country`` and the text header "Country name": ``Country name#country=Kenya``
 
+TODO: row formulas
+
 The filter also allows you to specify whether new columns should appear after existing columns (the default) or before them.
 
 ## Example
@@ -14,76 +16,21 @@ The filter also allows you to specify whether new columns should appear after ex
 
 Original dataset:
 
-<table>
-  <thead>
-    <tr>
-      <th>#org</th>
-      <th>#sector</th>
-      <th>#adm1</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Org A</td>
-      <td>WASH</td>
-      <td>Coast District</td>
-    </tr>
-    <tr>
-      <td>Org B</td>
-      <td>Health</td>
-      <td>Mountain District</td>
-    </tr>
-    <tr>
-      <td>Org C</td>
-      <td>Education</td>
-      <td>Plains District</td>
-    </tr>
-    <tr>
-      <td>Org D</td>
-      <td>WASH</td>
-      <td>Coast District</td>
-    </tr>
-  </tbody>
-</table>
+#org | #sector | #adm1
+-- | -- | --
+Org A | WASH | Coast District
+Org B | Health | Mountain District
+Org C | Education | Plains District
+Org D | WASH | Coast District
 
 Filtered dataset: 
 
-<table>
-  <thead>
-    <tr>
-      <th>#date</th>
-      <th>#org</th>
-      <th>#sector</th>
-      <th>#adm1</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>2015-03-31</td>
-      <td>Org A</td>
-      <td>WASH</td>
-      <td>Coast District</td>
-    </tr>
-    <tr>
-      <td>2015-03-31</td>
-      <td>Org B</td>
-      <td>Health</td>
-      <td>Mountain District</td>
-    </tr>
-    <tr>
-      <td>2015-03-31</td>
-      <td>Org C</td>
-      <td>Education</td>
-      <td>Plains District</td>
-    </tr>
-    <tr>
-      <td>2015-03-31</td>
-      <td>Org D</td>
-      <td>WASH</td>
-      <td>Coast District</td>
-    </tr>
-  </tbody>
-</table>
+#date | #org | #sector | #adm1
+-- | -- | -- | --
+2015-03-31 | Org A | WASH | Coast District
+2015-03-31 | Org B | Health | Mountain District
+2015-03-31 | Org C | Education | Plains District
+2015-03-31 | Org D | WASH | Coast District
 
 ## Usage
 
@@ -109,7 +56,7 @@ You can also include a list of new-column specifications:
 hxl.data(url).add_columns(['date=2015-03-31', 'country=Kenya'], before=True)
 ```
 
-### JSON filter properties
+### JSON
 
 To create an **add columns filter** in a [[JSON spec|JSON specs]], use the following properties:
 
